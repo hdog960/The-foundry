@@ -34,3 +34,7 @@ Runegrave runtime confirmed 25 authored rooms, eight relics and six enemy types 
 - FAST, FULL and RELEASE entrypoints distinguish targeted checks, the complete local suite and open qualification gates. The local release gate stays closed.
 
 The integrated release preflight executed 35 tests with zero failures or skips. The readiness command correctly returned exit 1 for the eight open phases. Exact committed-head results are recorded in the qualification receipt.
+
+## FoldFarer browser persistence
+
+The exact compatibility pin also passed a loopback Chromium offline reload with the actual service worker, real touch movement and synthetic Folio checkpoint preservation in three runs. The six required caches were present and no request reached the server while offline. See MOBILE_WORKSHOP.md.

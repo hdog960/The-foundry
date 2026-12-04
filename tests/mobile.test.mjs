@@ -51,3 +51,14 @@ test('pinned native staging verifies bytes, rejects replacement, and detects cor
       assert.deepEqual(check.issues,[{rule:'packaged-web-file-mismatch',path:'game.js'}]);
     } finally { rmSync(work,{recursive:true,force:true}); }
   });
+
+test('FoldFarer reloads through its real service worker offline and preserves progress',
+  {skip:!(process.env.FOUNDRY_TEST_CHROMIUM && process.env.FOUNDRY_TEST_FOLDFARER) &&
+    'Set FOUNDRY_TEST_CHROMIUM and FOUNDRY_TEST_FOLDFARER.'},async()=>{
+    const report = await run(['offline-foldfarer',process.env.FOUNDRY_TEST_FOLDFARER,
+      '--browser',process.env.FOUNDRY_TEST_CHROMIUM]);
+    assert.equal(report.pass,true);
+    assert.equal(report.cache.resources.length,6);
+    assert.equal(report.receivedDuringOffline,0);
+    assert.ok(report.progress.x > report.movement.initialX + 7);
+  });

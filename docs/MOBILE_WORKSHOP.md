@@ -37,3 +37,7 @@ Android SDK was unavailable on this Windows host and native iOS compilation requ
 ## Maintain
 
 The browser audit uses Chromium's experimental safe-area override and evaluates modeled geometry independently. Treat the insets as repeatable test inputs. Extend a reviewed scenario to add controller, keyboard, physical device or native qualification. Recheck asset references at any new source pin. Set `FOUNDRY_TEST_FOLDFARER` to the existing pinned checkout to include the staging integrity integration test. The unit layout and rejected-source tests run offline without the game checkout.
+
+## Offline service-worker pilot
+
+Run `node bin/foundry.mjs mobile offline-foldfarer <foldfarer-root> --browser <chromium>`. It starts an ephemeral IPv4 loopback server serving only the nine pinned web assets. A fresh browser context initializes a synthetic save once, waits for the actual service worker, verifies all six shell cache entries, and moves Tavi before forcing an offline reload. After reload it checks the active worker, companion flag, area and restored position. No offline request reached the server in three passing runs. Interrupted updates and stale cache migration remain separate checks. [Offline evidence](../evidence/mobile/foldfarer-offline.json)

@@ -1,6 +1,6 @@
 # Foundry development handoff · 2026-12-04
 
-Repository **hdog960/The-Foundry**, branch **development/toolkit**, assignment owner **Sol**. Resume with the exact SHA in the latest checkpoint JSON. The original foundation transition was `138eca6f28808cb7bcdb3adbe4cbc10acf841b14`. The browser replay checkpoint was `4bf0473e8c5a9ecbe4076debe0012ab8521bf79d`. The content, visual and Runegrave simulation checkpoint was `f914e74100f6cf116c338dee79bfc34ece019099`.
+Repository **hdog960/The-Foundry**, branch **development/toolkit**, assignment owner **Sol**. Resume with the exact SHA in the latest checkpoint JSON. The original foundation transition was `138eca6f28808cb7bcdb3adbe4cbc10acf841b14`. The browser replay checkpoint was `4bf0473e8c5a9ecbe4076debe0012ab8521bf79d`. The content, visual and Runegrave simulation checkpoint was `f914e74100f6cf116c338dee79bfc34ece019099`. The integrated modules checkpoint was `23d1b1c879f343185b69e78a3304660ae5f6ea59`.
 
 ## Resume
 
@@ -11,7 +11,7 @@ Repository **hdog960/The-Foundry**, branch **development/toolkit**, assignment o
 
 ## Next work
 
-Complete Phase I by extending the replay layer beyond the FoldFarer ACT scenario. Add failure reduction that preserves required actions, a representative integrated gameplay scenario with save/reload and a controlled offline lifecycle, and a same-scenario baseline for diagnosis effort. Record exact revision, expected and actual behavior and retained replay inputs. Use a disposable browser profile. Evaluate Phase I acceptance against the full master requirements before awarding points.
+Complete Phase I by extending the replay layer beyond the FoldFarer ACT scenario. Add failure reduction that preserves required actions, a representative integrated gameplay scenario with save/reload and an interrupted service-worker update scenario building on the verified offline reload, and a same-scenario baseline for diagnosis effort. Record exact revision, expected and actual behavior and retained replay inputs. Use a disposable browser profile. Evaluate Phase I acceptance against the full master requirements before awarding points.
 
 Continue isolated pilots for the later modules. Integrate Foundry's draft output with a real isolated content build and validate reachability and original artwork provenance. Extend simulation to actual Runegrave combat and Hearth economy or generational hooks. Preserve historical saves while adding a browser profile for interrupted caching and save migration. Expand Dominion and Primal Knight tests from discovery to approved mock integration. Android SDK access, a supported Mac with Xcode, physical devices, creator artwork signoff and store sandboxes are external qualification gates.
 

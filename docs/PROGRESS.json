@@ -77,7 +77,8 @@
     "evidence/mobile/foldfarer-layout.json",
     "evidence/mobile/foldfarer-native.json",
     "evidence/commerce/purchase-sandbox.json",
-    "evidence/commerce/season-boundaries.json"
+    "evidence/commerce/season-boundaries.json",
+    "evidence/mobile/foldfarer-offline.json"
   ],
   "nextOwner": "Sol"
 }

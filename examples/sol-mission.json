@@ -7,7 +7,8 @@
     "Phase 0 foundation",
     "FoldFarer historical red/green ACT replay and diagnostic package",
     "Runegrave and Bit Bazaar content pilots and deterministic local simulations",
-    "Visual, persistence, mobile and offline commerce pilot commands"
+    "Visual, persistence, mobile and offline commerce pilot commands",
+    "Real FoldFarer offline reload through the service worker and pinned save preservation"
   ],
   "remaining": [
     "Complete Phase I release-wide Diagnostic Engine acceptance.",

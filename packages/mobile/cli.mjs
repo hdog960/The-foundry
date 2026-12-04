@@ -6,6 +6,7 @@ import { nativeToolchain, prepareFoldFarer, verifyShell } from './native.mjs';
 const commands = [
   'mobile doctor',
   'mobile audit-foldfarer <repo> --browser <chromium> [--profile <name>] [--screenshot <new-png>]',
+  'mobile offline-foldfarer <repo> --browser <chromium>',
   'mobile prepare-foldfarer <repo> --output <new-directory> --app-id <reverse-dns> --app-name <name>',
   'mobile verify-shell <staging-directory> [--platform android|ios]',
 ];
@@ -23,12 +24,18 @@ export async function run(args) {
     return verifyShell(positionals[0],values.platform);
   }
   const options = action === 'audit-foldfarer' ? ['browser','profile','screenshot'] :
+    action === 'offline-foldfarer' ? ['browser'] :
     action === 'prepare-foldfarer' ? ['output','app-id','app-name'] : null;
   if (!options) throw Error('Unknown mobile action. Run mobile help.');
   const {positionals,values} = parseArgs({args:rest,allowPositionals:true,
     options:Object.fromEntries(options.map(name=>[name,{type:'string'}]))});
   if (positionals.length !== 1) throw Error('Supply one reviewed game checkout.');
   const snap = foldFarerSnapshot(positionals[0]);
+  if (action === 'offline-foldfarer') {
+    if (!values.browser) throw Error('Supply the trusted Chromium executable with --browser.');
+    const { auditFoldFarerOffline } = await import('./offline.mjs');
+    return auditFoldFarerOffline(snap,resolve(values.browser));
+  }
   if (action === 'prepare-foldfarer') {
     if (!values.output || !values['app-id'] || !values['app-name']) throw Error('Supply --output, --app-id and --app-name.');
     return prepareFoldFarer(snap,{output:values.output,appId:values['app-id'],appName:values['app-name']});
