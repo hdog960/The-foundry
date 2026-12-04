@@ -1,0 +1,63 @@
+name: iOS simulator qualification
+on:
+  push:
+    branches: ['qualification/ios-*']
+    paths: ['.github/workflows/ios-simulator.yml']
+permissions:
+  contents: read
+concurrency:
+  group: foundry-ios-pilot
+  cancel-in-progress: true
+jobs:
+  simulator:
+    runs-on: xcode-27
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '24'
+      - name: Stage the pinned offline bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          npm ci --ignore-scripts --no-audit --no-fund
+          git init "$RUNNER_TEMP/foldfarer"
+          git -C "$RUNNER_TEMP/foldfarer" remote add origin https://github.com/hdog960/Fold-farer.git
+          git -C "$RUNNER_TEMP/foldfarer" fetch --depth=1 origin 020caae8478deb0e8543355ae6f87d2efbe0917b
+          git -C "$RUNNER_TEMP/foldfarer" checkout --detach FETCH_HEAD
+          node bin/foundry.mjs mobile prepare-foldfarer "$RUNNER_TEMP/foldfarer" --output "$RUNNER_TEMP/shell" --app-id com.example.foundryios --app-name "Foundry iOS Pilot"
+          cd "$RUNNER_TEMP/shell"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/cap add ios --packagemanager SPM
+      - name: Compile for iOS Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          node bin/foundry.mjs mobile verify-shell "$RUNNER_TEMP/shell" --platform ios
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          SIM_ID=$(node -e 'const j=require(process.argv[1]); for (const row of Object.entries(j.devices).reverse()) if(row[0].includes(".iOS-")) { const match=row[1].find(x=>x.isAvailable && x.name.startsWith("iPhone")); if (match) {console.log(match.udid);process.exit(0);} } process.exit(1);' "$RUNNER_TEMP/devices.json")
+          echo "SIM_ID=$SIM_ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$SIM_ID"
+          xcodebuild -project "$RUNNER_TEMP/shell/ios/App/App.xcodeproj" -scheme App -configuration Debug -sdk iphonesimulator -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Install, launch and capture the simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl bootstatus "$SIM_ID" -b
+          APP="$RUNNER_TEMP/derived/Build/Products/Debug-iphonesimulator/App.app"
+          xcrun simctl status_bar "$SIM_ID" override --time 09:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          xcrun simctl install "$SIM_ID" "$APP"
+          xcrun simctl launch "$SIM_ID" com.example.foundryios
+          sleep 5
+          xcrun simctl io "$SIM_ID" screenshot "$RUNNER_TEMP/foldfarer-ios.png"
+          test "$(wc -c < "$RUNNER_TEMP/foldfarer-ios.png")" -gt 16000
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: foldfarer-ios-simulator
+          path: ${{ runner.temp }}/foldfarer-ios.png
+          retention-days: 7
+          if-no-files-found: error
