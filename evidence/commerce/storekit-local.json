@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "scope": "StoreKit Testing in Xcode with a bundled fictional non-consumable and an app-hosted simulator XCTest target",
-  "status": "native execution unverified",
-  "observedAt": "2026-12-04T18:39:14Z",
+  "status": "partial native simulator evidence",
+  "observedAt": "2026-12-04T19:09:03Z",
   "fixture": "templates/commerce/storekit-local",
   "checksPlanned": [
     "Xcode-local verified purchase and entitlement recovery before and after finishing",
@@ -26,7 +26,9 @@
       "runnerStartedAt": "2026-12-04T18:17:27Z",
       "completedAt": "2026-12-04T18:18:17Z",
       "status": "build failed; simulator step skipped",
-      "failure": "StoreKitLocalTests.swift:51: the installed StoreKitTest overlay requires UInt for the refund identifier; the fixture supplied Int."
+      "failure": "StoreKitLocalTests.swift:51: the installed StoreKitTest overlay requires UInt for the refund identifier; the fixture supplied Int.",
+      "url": "https://github.com/hdog960/The-Foundry/actions/runs/47395572889",
+      "lastObservedJobStatus": "completed"
     },
     {
       "run": 47396376576,
@@ -35,15 +37,20 @@
       "revision": "f077afb26fce5b8bfc4c636877a6b90308a72806",
       "runner": "xcode-27",
       "createdAt": "2026-12-04T18:18:51Z",
-      "status": "queued"
+      "status": "queued",
+      "url": "https://github.com/hdog960/The-Foundry/actions/runs/47396376576",
+      "lastObservedJobStatus": "queued"
     },
     {
       "run": 47398194137,
       "job": 145269251412,
+      "branch": "qualification/storekit-local-stable",
       "revision": "dc0b8abe4fbafff3843504c8cc7d2aa31adfd673",
       "runner": "macos-26",
       "createdAt": "2026-12-04T18:29:04Z",
-      "status": "queued"
+      "status": "cancelled before runner execution",
+      "url": "https://github.com/hdog960/The-Foundry/actions/runs/47398194137",
+      "lastObservedJobStatus": "completed"
     },
     {
       "run": 47399963586,
@@ -52,7 +59,34 @@
       "revision": "c6af59996957108b154a81994d218b08a060172c",
       "runner": "macos-26-intel",
       "createdAt": "2026-12-04T18:38:59Z",
-      "status": "queued"
+      "status": "fixture compiled; simulator executed two tests; one passed and one failed",
+      "url": "https://github.com/hdog960/The-Foundry/actions/runs/47399963586",
+      "lastObservedJobStatus": "completed",
+      "xcode": "26.6",
+      "testResults": {
+        "executed": 2,
+        "passed": 1,
+        "failed": 1,
+        "assertionFailures": 2,
+        "passingTest": "testDeclinedAskToBuyDoesNotGrantEntitlement",
+        "failingTest": "testPurchaseFinishRestoreAndRefund",
+        "failingAssertions": "Current entitlements did not return the fixture transaction before or after finish. The reported identifier was 0.",
+        "otherAssertions": "The product, Xcode-local environment, refund event, and revoked eligibility assertions had no reported failures."
+      },
+      "artifact": {
+        "id": 15877788063,
+        "name": "foundry-local-storekit",
+        "sizeInBytes": 72045688,
+        "sha256": "8e9bc004712081ed6e6133ea4965b3ba472e53a6ab9f97140965ea60b3b7328f"
+      }
+    },
+    {
+      "run": 47405192749,
+      "branch": "qualification/storekit-local-intel-v2",
+      "revision": "8c3c679549964d13aeec16700d485100653135f6",
+      "url": "https://github.com/hdog960/The-Foundry/actions/runs/47405192749",
+      "runner": "macos-26-intel",
+      "status": "queued following fixture repair"
     }
   ],
   "correctedFixture": {
@@ -60,5 +94,6 @@
     "catalogBlob": "73e59282ba957ffb55f68ff2b3553e66b4b60cdd",
     "refundIdentifier": "UInt(exactly: purchase.id)",
     "pendingCase": "asserts the local StoreKit pending confirmation clears after decline"
-  }
+  },
+  "appStoreSandboxTested": false
 }

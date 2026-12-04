@@ -16,7 +16,7 @@
     {
       "id": "storekit-sandbox",
       "status": "blocked",
-      "availableEvidence": "Offline bridge checks passed. A separate Xcode-local fixture is awaiting native simulator results.",
+      "availableEvidence": "Offline bridge checks passed. The Xcode local fixture confirmed decline without entitlement on iOS Simulator and identified a purchase entitlement recovery failure.",
       "requires": "Test app registered in App Store Connect, Sandbox Apple Account and authorized provider verification"
     },
     {
