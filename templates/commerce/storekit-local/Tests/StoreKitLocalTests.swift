@@ -47,7 +47,7 @@ final class StoreKitLocalTests: XCTestCase {
         let restoredAfterFinish = await entitlement()
         XCTAssertEqual(restoredAfterFinish?.originalID, purchase.originalID)
 
-        let testID = try XCTUnwrap(Int(exactly: purchase.id))
+        let testID = try XCTUnwrap(UInt(exactly: purchase.id))
         try session.refundTransaction(identifier: testID)
         var revoked: Transaction?
         for _ in 0..<20 {
@@ -74,11 +74,16 @@ final class StoreKitLocalTests: XCTestCase {
         guard case .pending = result else {
             return XCTFail("Expected an Xcode Ask to Buy purchase to be pending.")
         }
-        let pending = try XCTUnwrap(session.allTransactions().first { $0.productIdentifier == productID })
+        let pending = try XCTUnwrap(session.allTransactions().first {
+            $0.productIdentifier == productID && $0.pendingAskToBuyConfirmation
+        })
         let beforeDecline = await entitlement()
         XCTAssertNil(beforeDecline)
         try session.declineAskToBuyTransaction(identifier: pending.identifier)
         let afterDecline = await entitlement()
         XCTAssertNil(afterDecline)
+        XCTAssertFalse(session.allTransactions().contains {
+            $0.identifier == pending.identifier && $0.pendingAskToBuyConfirmation
+        })
     }
 }
