@@ -16,7 +16,7 @@
     {
       "id": "storekit-sandbox",
       "status": "blocked",
-      "availableEvidence": "Local Xcode and offline bridge qualification are scoped separately",
+      "availableEvidence": "Offline bridge checks passed. A separate Xcode-local fixture is awaiting native simulator results.",
       "requires": "Test app registered in App Store Connect, Sandbox Apple Account and authorized provider verification"
     },
     {

@@ -94,7 +94,8 @@
     "evidence/free-alternatives/ios-simulator.json",
     "evidence/free-alternatives/foldfarer-webkit.json",
     "evidence/free-alternatives/play-billing-offline.json",
-    "evidence/commerce/android-admob-demo.json"
+    "evidence/commerce/android-admob-demo.json",
+    "evidence/commerce/storekit-local.json"
   ],
   "nextOwner": "Sol",
   "externalQualification": "docs/RELEASE_QUALIFICATION.json"

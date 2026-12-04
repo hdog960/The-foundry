@@ -44,3 +44,5 @@ node --test tests/commerce*.test.mjs
 ```
 
 The local tests use synthetic authority responses and exercise normalized snapshots through the purchase ledger. The native test matrix is separate. In approved test builds, cover success, pending approval and cancellation, app termination before delivery, restore after reinstall or account reload, refund and revocation, duplicate callbacks and cross-environment rejection. Keep production initialization disabled during all test runs and record redacted outcomes.
+
+The Xcode fixture's simulator qualification record identifies the exact source revisions and reports whether the native tests ran. [Local StoreKit qualification record](../evidence/commerce/storekit-local.json)
