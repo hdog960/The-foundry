@@ -16,3 +16,7 @@ Implementation revision **9a12f587ee09a76ce7ce5688a998d8a4f43f03f7**. The transi
 ## Current Phase I increment
 
 FoldFarer historical second-thumb ACT replay is qualified for its two pinned revisions. Chromium fixture and CLI regressions pass. Broader Phase I acceptance and the 5% roadmap score remain as recorded above. See BROWSER_REPLAY.md.
+
+## Additional working increments
+
+Phase II, III and IV have pilot capabilities. See CONTENT_AND_VISUAL.md. Standalone fixtures and representative pilots earn no additional phase weight until the broader acceptance criteria pass.

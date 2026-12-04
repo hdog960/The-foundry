@@ -1,0 +1,528 @@
+{
+  "provenance": "Veilward creator-approved Wanderer atlas at e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+  "columns": 4,
+  "frames": [
+    {
+      "id": "s-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        0,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "s-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        0,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "s-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        0,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "s-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        0,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "se-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        180,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "se-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        180,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "se-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        180,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "se-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        180,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "e-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        360,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "e-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        360,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "e-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        360,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "e-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        360,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "ne-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        540,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "ne-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        540,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "ne-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        540,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "ne-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        540,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "n-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        720,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "n-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        720,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "n-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        720,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "n-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        720,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "nw-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        900,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "nw-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        900,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "nw-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        900,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "nw-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        900,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "w-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        1080,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "w-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        1080,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "w-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        1080,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "w-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        1080,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "sw-0",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        0,
+        1260,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "sw-1",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        160,
+        1260,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "sw-2",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        320,
+        1260,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    },
+    {
+      "id": "sw-3",
+      "source": "hero_approved_8way_v12.webp",
+      "rect": [
+        480,
+        1260,
+        160,
+        180
+      ],
+      "pivot": [
+        80,
+        168
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "Wanderer walk S",
+      "frames": [
+        "s-1",
+        "s-2",
+        "s-3"
+      ],
+      "durationMs": 120
+    },
+    {
+      "name": "Wanderer walk SE",
+      "frames": [
+        "se-1",
+        "se-2",
+        "se-3"
+      ],
+      "durationMs": 120
+    },
+    {
+      "name": "Wanderer walk E",
+      "frames": [
+        "e-1",
+        "e-2",
+        "e-3"
+      ],
+      "durationMs": 120
+    },
+    {
+      "name": "Wanderer walk NE",
+      "frames": [
+        "ne-1",
+        "ne-2",
+        "ne-3"
+      ],
+      "durationMs": 120
+    },
+    {
+      "name": "Wanderer walk N",
+      "frames": [
+        "n-1",
+        "n-2",
+        "n-3"
+      ],
+      "durationMs": 120
+    },
+    {
+      "name": "Wanderer walk NW",
+      "frames": [
+        "nw-1",
+        "nw-2",
+        "nw-3"
+      ],
+      "durationMs": 120
+    },
+    {
+      "name": "Wanderer walk W",
+      "frames": [
+        "w-1",
+        "w-2",
+        "w-3"
+      ],
+      "durationMs": 120
+    },
+    {
+      "name": "Wanderer walk SW",
+      "frames": [
+        "sw-1",
+        "sw-2",
+        "sw-3"
+      ],
+      "durationMs": 120
+    }
+  ]
+}

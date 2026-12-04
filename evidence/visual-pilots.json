@@ -1,0 +1,30 @@
+[
+  {
+    "style": "primal-menu",
+    "report": {
+      "frames": 11,
+      "animations": 0,
+      "atlasSize": [
+        328,
+        153
+      ],
+      "atlasSha256": "cc8dbe7008e8e4fe24f971df599e5e22da327fdffcb314405f9aedfb385b2346",
+      "issues": 0
+    },
+    "durationMs": 780
+  },
+  {
+    "style": "veilward-wanderer",
+    "report": {
+      "frames": 32,
+      "animations": 8,
+      "atlasSize": [
+        432,
+        1208
+      ],
+      "atlasSha256": "a6b3b336b0b57de21bc80fdf2bf0b44ba99f4066141d73c64174ac6bce040771",
+      "issues": 0
+    },
+    "durationMs": 1112
+  }
+]

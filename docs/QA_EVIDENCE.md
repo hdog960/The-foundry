@@ -20,3 +20,7 @@ Exact-head verification for the documentation-inclusive transition is recorded b
 ## Phase I browser replay increment
 
 The selected FoldFarer scenario reproduced three historical failures and three passing repairs at their exact revisions in Chromium 158.0.8127.89. All eleven Foundry tests passed with the browser fixture enabled. See [replay evidence](BROWSER_REPLAY.md).
+
+## Content, visual and simulation increment
+
+Runegrave runtime confirmed 25 authored rooms, eight relics and six enemy types in the normalized import. The route runner observed every authored room and matched the replay for 2,000 seeds. The atlas pilots produced 11 Primal Knight emblems and 32 Veilward sprites with eight animation previews. All fourteen tests passed with Chromium and Pillow enabled before these modules were staged. See CONTENT_AND_VISUAL.md and the evidence directory.

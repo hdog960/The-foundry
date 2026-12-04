@@ -16,11 +16,46 @@ const usage = [
   'doctor', 'test', 'guard <repo> --baseline file', 'audit <repo> [--adapter file]', 'adapter <repo> --adapter file',
   'context <repo> --topic domain [--adapter file]', 'debug <repo> [--scope file-or-directory] [--strict]',
   'checkpoint <repo> --mission file', 'resume <repo> --handoff file --owner id',
-  'replay <repo> --scenario foldfarer-second-thumb-act --browser executable [--screenshot new-file.png]'
+  'replay <repo> --scenario foldfarer-second-thumb-act --browser executable [--screenshot new-file.png]',
+  'content validate <catalog.json>', 'content batch <catalog.json> <drafts.json>',
+  'content wiki <catalog.json> [minimum-stage]', 'content import-runegrave <repo>',
+  'visual help', 'simulate runegrave <repo> [seed-prefix] [runs]'
 ];
 async function main() {
   const [cmd,...args] = process.argv.slice(2);
   if (!cmd || ['help','--help','-h'].includes(cmd)) return {version:'0.1.0',commands:usage};
+  if (cmd === 'content') {
+    const [action,input,extra] = args;
+    if (!input || args.length > 3) throw Error('Invalid content arguments. Run foundry help.');
+    const { inspectCatalog, appendDrafts, wiki } = await import('../packages/content/catalog.mjs');
+    if (action === 'import-runegrave' && !extra) {
+      const { importRunegrave } = await import('../packages/content/runegrave.mjs');
+      const catalog = importRunegrave(snapshot(realpathSync(resolve(input))));
+      if (!inspectCatalog(catalog).pass) throw Error('Imported Runegrave catalog failed validation.');
+      return catalog;
+    }
+    const catalog = readJSON(input);
+    if (action === 'validate' && !extra) {
+      const report = inspectCatalog(catalog);
+      if (!report.pass) process.exitCode=1;
+      return report;
+    }
+    if (action === 'batch' && extra) return appendDrafts(catalog,readJSON(extra));
+    if (action === 'wiki') return wiki(catalog,extra);
+    throw Error('Invalid content arguments. Run foundry help.');
+  }
+  if (cmd === 'visual') {
+    const { run } = await import('../packages/visual/cli.mjs');
+    const report = await run(args);
+    if (report.pass === false) process.exitCode=1;
+    return report;
+  }
+  if (cmd === 'simulate') {
+    const { run } = await import('../packages/simulation/runegrave.mjs');
+    const report = await run(args);
+    if (report.pass === false) process.exitCode=1;
+    return report;
+  }
   const flags = {doctor:[],test:[],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic'],debug:['scope','strict'],checkpoint:['mission'],resume:['handoff','owner'],
     replay:['scenario','browser','screenshot']};
   if (!Object.hasOwn(flags,cmd)) throw Error('Unknown command. Run foundry help.');

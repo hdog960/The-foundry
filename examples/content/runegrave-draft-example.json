@@ -1,0 +1,18 @@
+[
+  {
+    "id": "room:foundry-draft",
+    "kind": "room",
+    "title": "Prototype encounter (draft)",
+    "stage": "drafted",
+    "references": [
+      "enemy:draugr"
+    ],
+    "data": {
+      "waves": [
+        [
+          "draugr"
+        ]
+      ]
+    }
+  }
+]

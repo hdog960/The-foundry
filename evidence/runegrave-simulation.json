@@ -1,0 +1,135 @@
+{
+  "formatVersion": 1,
+  "revision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+  "seedPrefix": "first-soul",
+  "requestedRuns": 2000,
+  "pass": true,
+  "problem": null,
+  "authoredRooms": 25,
+  "authoredRelics": 8,
+  "enemyKinds": 6,
+  "distinctRoomsSeen": 25,
+  "roomCounts": {
+    "fs-01": 615,
+    "fs-02": 633,
+    "fs-03": 651,
+    "fs-04": 604,
+    "fs-05": 617,
+    "fs-06": 603,
+    "fs-07": 634,
+    "fs-08": 629,
+    "fs-09": 670,
+    "fs-10": 646,
+    "fs-11": 630,
+    "fs-12": 603,
+    "fs-13": 634,
+    "fs-14": 651,
+    "fs-15": 614,
+    "fs-16": 709,
+    "fs-17": 635,
+    "fs-18": 665,
+    "fs-19": 670,
+    "fs-20": 645,
+    "fs-21": 649,
+    "fs-22": 667,
+    "fs-23": 672,
+    "fs-24": 631,
+    "fs-25": 623
+  },
+  "waveSizes": {
+    "1": 6384,
+    "2": 12149,
+    "3": 709
+  },
+  "singleRelicCombatProfiles": [
+    {
+      "id": "wyrd-fang",
+      "profile": {
+        "damage": 3,
+        "cooldown": 0.2,
+        "speed": 258,
+        "range": 274,
+        "knockback": 10
+      }
+    },
+    {
+      "id": "skald-drum",
+      "profile": {
+        "damage": 2,
+        "cooldown": 0.16000000000000003,
+        "speed": 258,
+        "range": 274,
+        "knockback": 10
+      }
+    },
+    {
+      "id": "storm-feather",
+      "profile": {
+        "damage": 2,
+        "cooldown": 0.2,
+        "speed": 322.5,
+        "range": 274,
+        "knockback": 10
+      }
+    },
+    {
+      "id": "hugin-lens",
+      "profile": {
+        "damage": 2,
+        "cooldown": 0.2,
+        "speed": 258,
+        "range": 356.2,
+        "knockback": 10
+      }
+    },
+    {
+      "id": "ash-anchor",
+      "profile": {
+        "damage": 2,
+        "cooldown": 0.2,
+        "speed": 258,
+        "range": 274,
+        "knockback": 17
+      }
+    },
+    {
+      "id": "shieldroot",
+      "profile": {
+        "damage": 2,
+        "cooldown": 0.2,
+        "speed": 258,
+        "range": 274,
+        "knockback": 10
+      }
+    },
+    {
+      "id": "eir-thread",
+      "profile": {
+        "damage": 2,
+        "cooldown": 0.2,
+        "speed": 258,
+        "range": 274,
+        "knockback": 10
+      }
+    },
+    {
+      "id": "raven-hoard",
+      "profile": {
+        "damage": 2,
+        "cooldown": 0.2,
+        "speed": 258,
+        "range": 274,
+        "knockback": 10
+      }
+    }
+  ],
+  "replaySha256": "36d33e948bb659572ac292948bd253212170689e3f4c3f04ee207064b3fa821f",
+  "inputBlobs": {
+    "js/run/firstSoul.js": "713c48e9e1222d8207d4b8c9ad3d6e407aa80136",
+    "js/core/rng.js": "d14f7c715322ca3ad9ee71f9ad371a68a049b1fd",
+    "js/combat/soulbolts.js": "1e07d4d5edd26b2d1404a21dad497d29796dd079",
+    "js/physics/world.js": "b7f90036f8904ba4e24c0d5a57e95f5736e30ef2",
+    "js/enemies/encounters.js": "d875c6ace6df535be4b92e35a37bf166e7856138",
+    "js/health/mortalHearts.js": "dcf3a8340bb1f6aadd9fe43b9653a31b71befc77"
+  }
+}

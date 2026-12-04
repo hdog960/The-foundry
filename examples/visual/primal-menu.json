@@ -1,0 +1,94 @@
+{
+  "provenance": "Primal Knight committed menu emblems at 684f4233d98ee829006303b6f071daa9c82d3583",
+  "columns": 4,
+  "frames": [
+    {
+      "id": "battle",
+      "source": "battle.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "fortress",
+      "source": "fortress.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "gear",
+      "source": "gear.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "hero",
+      "source": "hero.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "power",
+      "source": "power.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "research",
+      "source": "research.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "runes",
+      "source": "runes.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "skills",
+      "source": "skills.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "stations",
+      "source": "stations.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "suppression",
+      "source": "suppression.png",
+      "pivot": [
+        48,
+        40
+      ]
+    },
+    {
+      "id": "training",
+      "source": "training.png",
+      "pivot": [
+        48,
+        40
+      ]
+    }
+  ]
+}

@@ -43,3 +43,7 @@ Upgrade in a fresh checkout, run the locked install and full foundation test sui
 ## Historical browser replay
 
 Use `replay` with the reviewed FoldFarer scenario to reproduce the second-thumb ACT failure against both Git revisions. The command uses an existing Chromium executable and produces a portable JSON report. See [browser replay](docs/BROWSER_REPLAY.md) for the exact pins, input sequence and fixture test.
+
+## Prototype content, simulation and visual tools
+
+The [pilot guide](docs/CONTENT_AND_VISUAL.md) covers versioned content import and validation, deterministic Runegrave route simulation, atlas builds, image comparison, and local audio inspection. These modules use source files or reviewed snapshots and keep the game repositories read-only.

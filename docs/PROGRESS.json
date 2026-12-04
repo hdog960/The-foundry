@@ -23,19 +23,19 @@
       "name": "Visual Forge",
       "weight": 10,
       "verifiedPoints": 0,
-      "status": "open"
+      "status": "partial"
     },
     {
       "name": "Simulation Engine",
       "weight": 10,
       "verifiedPoints": 0,
-      "status": "open"
+      "status": "partial"
     },
     {
       "name": "Content Factory",
       "weight": 15,
       "verifiedPoints": 0,
-      "status": "open"
+      "status": "partial"
     },
     {
       "name": "Persistence Guardian",
@@ -66,7 +66,10 @@
     "evidence/portfolio.json",
     "evidence/veilward-protection.json",
     "evidence/runegrave-source-diagnostics.json",
-    "docs/QA_EVIDENCE.md"
+    "docs/QA_EVIDENCE.md",
+    "evidence/foldfarer-act/runs.json",
+    "evidence/runegrave-simulation.json",
+    "evidence/visual-pilots.json"
   ],
   "nextOwner": "Sol"
 }
