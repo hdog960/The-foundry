@@ -28,10 +28,20 @@ jobs:
           SIM_ID=$(node -e 'const rows=Object.entries(require(process.argv[1]).devices).reverse().filter(([key])=>key.includes(".iOS-")).flatMap(([,devices])=>devices).filter(d=>d.isAvailable);const device=rows.find(d=>d.name==="iPhone 17")||rows.find(d=>d.name.startsWith("iPhone")); if(!device)process.exit(1); console.log(device.udid);' "$RUNNER_TEMP/storekit-devices.json")
           xcrun simctl bootstatus "$SIM_ID" -b
           xcodebuild -project templates/commerce/storekit-local/FoundryStoreKit.xcodeproj -scheme FoundryStoreKit -destination "platform=iOS Simulator,id=$SIM_ID" -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/storekit-derived" -resultBundlePath "$RUNNER_TEMP/storekit-local.xcresult" CODE_SIGNING_ALLOWED=NO test-without-building
+      - name: Record StoreKit test totals
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          result="$RUNNER_TEMP/storekit-local.xcresult"
+          if [[ ! -d "$result" ]]; then exit 0; fi
+          xcrun xcresulttool get test-results summary --path "$result" | tee "$RUNNER_TEMP/storekit-summary.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: foundry-local-storekit
-          path: ${{ runner.temp }}/storekit-local.xcresult
+          path: |
+            ${{ runner.temp }}/storekit-local.xcresult
+            ${{ runner.temp }}/storekit-summary.json
           retention-days: 7
           if-no-files-found: warn
