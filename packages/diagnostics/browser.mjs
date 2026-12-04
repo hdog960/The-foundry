@@ -1,7 +1,7 @@
 import { performance } from 'node:perf_hooks';
 import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
-import { chromium } from 'playwright-core';
+import { chromium, webkit } from 'playwright-core';
 import { rawBlobs } from '../core/snapshot.mjs';
 
 const origin = 'http://127.0.0.1:49152';
@@ -20,7 +20,8 @@ function limitedList() {
   };
 }
 
-export async function runBrowserScenario({snap, scenario, executablePath, screenshotPath}) {
+export async function runBrowserScenario({snap, scenario, executablePath, screenshotPath, engine='chromium'}) {
+  if (engine !== 'chromium' && engine !== 'webkit') throw Error('Unsupported replay engine.');
   const start = performance.now();
   const duration = () => Math.round(performance.now()-start);
   const inputs = rawBlobs(snap,scenario.files,4*1024*1024);
@@ -29,7 +30,9 @@ export async function runBrowserScenario({snap, scenario, executablePath, screen
   let errors = 0, rejectedPromises = 0;
   const actions = [];
   const record = (action, detail = null) => actions.push({action,detail,elapsedMs:duration()});
-  const browser = await chromium.launch({executablePath,headless:true,chromiumSandbox:true,timeout:15000});
+  const launcher = engine === 'chromium' ? chromium : webkit;
+  const browser = await launcher.launch({executablePath,headless:true,timeout:15000,
+    ...(engine === 'chromium' ? {chromiumSandbox:true} : {})});
   try {
     const viewport = {...scenario.viewport};
     const context = await browser.newContext({viewport,screen:viewport,isMobile:true,hasTouch:true,
@@ -50,14 +53,16 @@ export async function runBrowserScenario({snap, scenario, executablePath, screen
       }});
     });
     const page = await context.newPage();
-    const devtools = await context.newCDPSession(page);
-    await devtools.send('Runtime.enable');
-    devtools.on('Runtime.exceptionThrown',event=>{
-      if (/^Uncaught \(in promise\)/.test(event.exceptionDetails.text)) {
-        rejectedPromises++;
-        runtime.add({kind:'unhandled-promise'});
-      }
-    });
+    if (engine === 'chromium') {
+      const devtools = await context.newCDPSession(page);
+      await devtools.send('Runtime.enable');
+      devtools.on('Runtime.exceptionThrown',event=>{
+        if (/^Uncaught \(in promise\)/.test(event.exceptionDetails.text)) {
+          rejectedPromises++;
+          runtime.add({kind:'unhandled-promise'});
+        }
+      });
+    }
     page.on('requestfailed',request=>{
       const url = request.url(), pathname = URL.canParse(url) ? pathFor(new URL(url)) : null;
       networkFailures.add({resource:request.resourceType(),path:inputs.has(pathname?.slice(1)) ? pathname : null});
@@ -91,9 +96,10 @@ export async function runBrowserScenario({snap, scenario, executablePath, screen
     }
     return {formatVersion:1,scenario:scenario.id,repository:scenario.repository,revision:snap.sha,
       inputBlobs:Object.fromEntries([...inputs.keys()].map(name=>[name,snap.files.get(name).hash])),
-      browser:{engine:'chromium',version:browser.version(),mode:'headless touch emulation',viewport},
+      browser:{engine,version:browser.version(),mode:'headless touch emulation',viewport},
       initialState:scenario.initialState,expected,actual,pass,setupError,runtimeErrors:errors,actions,
-      requests:requests.report(),requestFailures:networkFailures.report(),runtime:runtime.report(),rejectedPromises,
+      requests:requests.report(),requestFailures:networkFailures.report(),runtime:runtime.report(),
+      rejectedPromises:engine === 'chromium' ? rejectedPromises : null,
       screenshotSha256,elapsedMs:duration()};
   } finally {
     await browser.close({reason:'Foundry replay finished'});

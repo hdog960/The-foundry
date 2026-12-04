@@ -1,0 +1,32 @@
+{
+  "identifier": "2cfe3635-8472-40b2-8e99-e06ceee3a1e4",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "5518103665",
+      "localizations": [
+        {
+          "description": "A test-only permanent overlay.",
+          "displayName": "Fixture Overlay",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.example.foundry.storekit.fixture.overlay",
+      "referenceName": "Fixture Overlay",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

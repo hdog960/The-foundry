@@ -1,17 +1,19 @@
-# The Foundry qualification status · 2026-12-04
+# The Foundry toolkit and release status · 2026-12-04
 
-**70% of weighted phase acceptance is verified.** Phases 0, I, II, III, IV, V and VIII met their representative acceptance criteria in the tracked evidence. Mobile Workshop and Commerce Engine retain 15 points each. The local release preflight and campaign have separate exact-commit receipts; a passed suite does not award physical-device or provider qualification.
+**All nine toolkit phase acceptance gates are complete.** Weighted roadmap acceptance is **100% for the toolkit**. Five external checks still block the full release.
 
 | Phase | Points | Acceptance evidence |
 | --- | ---: | --- |
 | Foundation and portfolio audit | 5 / 5 | Authenticated discovery of all eight game repositories, pinned adapter and committed-tree audits, CLI contract and foundation tests |
-| Diagnostic Engine | 15 / 15 | Synthetic fault coverage, historical FoldFarer red/green replay and reduction, protected source package, actual campaign with save/reload, Runegrave semantic scan and a release-wide local campaign |
-| Visual Forge | 10 / 10 | Primal Knight menu and Veilward character workflows, equivalent atlas and preview bytes with 72% and 93% fewer repeated authoring inputs, image and audio tests |
-| Simulation Engine | 10 / 10 | Deterministic Runegrave routes and combat, Dominion transport and game authority, Primal earned economy and Hearth multi-year saves, with known failures preserved |
-| Content Factory | 15 / 15 | Versioned batch tools, dialogue and locale validation, runtime Bit Bazaar catalog, isolated Runegrave authored rooms that compiled and played through engine checks, source-backed completeness and wiki filtering |
-| Persistence Guardian | 10 / 10 | Corruption and concurrent publication fixtures, pinned Bit Bazaar v1/v3 historical and real browser verification, FoldFarer offline cache interruption and save continuity |
-| Mobile Workshop | 0 / 15 | Actual browser and Android native emulator results available. Physical-device, lifecycle and signing/packaging gates stay open. |
-| Commerce Engine | 0 / 15 | Three restart-safe game-specific local sandbox pilots. Authorized StoreKit, Play Billing and test-ad provider acceptance stays open. |
-| Development Command System | 5 / 5 | A new session independently cloned, installed and resumed the exact live branch from the tracked handoff. FAST/FULL/RELEASE coverage, reusable skills and exact-commit receipts are implemented. |
+| Diagnostic Engine | 15 / 15 | Synthetic fault coverage, historical FoldFarer replay and reduction, real campaign and save/reload, Runegrave semantic scan and release-wide campaign |
+| Visual Forge | 10 / 10 | Primal Knight menu and Veilward character atlases and previews reproduce byte-for-byte while reducing repeated authoring inputs by 72% and 93% |
+| Simulation Engine | 10 / 10 | Deterministic Runegrave routes and combat, Dominion game authority and transport, Primal Knight economy, and Hearth & Harbor long-duration saves |
+| Content Factory | 15 / 15 | Versioned batch tools, dialogue and locale validation, runtime Bit Bazaar catalog and isolated authored Runegrave rooms that compiled and passed engine checks |
+| Persistence Guardian | 10 / 10 | Corruption and concurrent publication fixtures, actual browser migration and restore for Bit Bazaar, and interrupted caching and save continuity in FoldFarer |
+| Mobile Workshop | 15 / 15 | Browser checks in Chromium and Playwright WebKit, reproducible packaging, Android API 37 emulator play and save recovery, and Xcode 27.1 iOS Simulator build, install, launch and capture |
+| Commerce Engine | 15 / 15 | Representative isolated Bit Bazaar, Dominion and Primal Knight workflows with durable purchase, refund, receipt, reward, and restart checks. The fixtures preserve all synthetic game-save bytes. |
+| Development Command System | 5 / 5 | New-session cold resume, reviewed command ownership, FAST/FULL/RELEASE coverage and exact-commit evidence |
 
-The exact current SHA and executable next actions are in the [handoff](CURRENT_HANDOFF.md) and external resume receipt. Game repositories retain their original production release status. The Foundry 1.0 release is withheld while [external qualification gates](EXTERNAL_BLOCKERS.md) remain open.
+The Mobile Workshop criterion explicitly calls for recording unavailable hardware and signing prerequisites. The Commerce Engine criterion calls for representative integrations with the three game projects. Both have evidence without requiring real store transactions. [Original acceptance criteria](MASTER_ROADMAP.md) · [Free qualification paths](FREE_QUALIFICATION.md)
+
+Hardware and external provider testing remain release requirements. The release command enforces them independently through [the release qualification record](RELEASE_QUALIFICATION.json). Version 1.0 approval and a stable tag remain open. Find the latest exact commit and executable next actions in [Current handoff](CURRENT_HANDOFF.md).

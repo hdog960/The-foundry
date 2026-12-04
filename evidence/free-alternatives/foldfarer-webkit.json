@@ -1,0 +1,231 @@
+{
+  "formatVersion": 1,
+  "scenario": "foldfarer-first-fold",
+  "repository": "hdog960/Fold-farer",
+  "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+  "inputBlobs": {
+    "index.html": "46de9e5f8ef8d1be5f9416149258287e1ca6d3ce",
+    "game.js": "8b2f0d1f0428b13b724765acfb7d9507408c7857",
+    "styles.css": "0a178eb16e26c87e33a9debb245bb3654c12f038",
+    "manifest.webmanifest": "b26767bf13958fd102594066ccc9608f0c9fe75d",
+    "icon.svg": "525a494b16e3d1d2d16046e4b570781dee18fca0",
+    "apple-touch-icon.png": "15be41af9299da0481d6198493fbb266cd04e090",
+    "icon-192.png": "51c9f81273f154631f22591d16aa47a374647539"
+  },
+  "browser": {
+    "engine": "webkit",
+    "version": "27.2",
+    "mode": "headless touch emulation",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    }
+  },
+  "initialState": {
+    "started": true,
+    "x": 645,
+    "y": 654,
+    "facing": 1,
+    "direction": "down",
+    "area": "folio",
+    "threadSample": false,
+    "metMorrow": true,
+    "mended": false,
+    "letter": false,
+    "won": false
+  },
+  "expected": "mended bridge, earned letter, won encounter, preserved progression after reload",
+  "actual": "mended bridge, earned letter, won encounter, preserved progression after reload",
+  "pass": true,
+  "runtimeErrors": 0,
+  "actions": [
+    {
+      "action": "mend-bridge",
+      "detail": {
+        "metMorrow": true,
+        "mended": true,
+        "letter": false,
+        "won": false
+      },
+      "elapsedMs": 3689
+    },
+    {
+      "action": "navigate-mila",
+      "detail": {
+        "target": [
+          982,
+          652
+        ]
+      },
+      "elapsedMs": 6466
+    },
+    {
+      "action": "receive-letter",
+      "detail": {
+        "metMorrow": true,
+        "mended": true,
+        "letter": true,
+        "won": false
+      },
+      "elapsedMs": 8246
+    },
+    {
+      "action": "navigate-scrapper",
+      "detail": {
+        "target": [
+          1196,
+          652
+        ]
+      },
+      "elapsedMs": 9786
+    },
+    {
+      "action": "morrow-ink-needle",
+      "detail": {
+        "turn": 1,
+        "enemyHp": "20 / 26"
+      },
+      "elapsedMs": 10501
+    },
+    {
+      "action": "morrow-ink-needle",
+      "detail": {
+        "turn": 2,
+        "enemyHp": "14 / 26"
+      },
+      "elapsedMs": 11229
+    },
+    {
+      "action": "morrow-ink-needle",
+      "detail": {
+        "turn": 3,
+        "enemyHp": "8 / 26"
+      },
+      "elapsedMs": 12114
+    },
+    {
+      "action": "morrow-ink-needle",
+      "detail": {
+        "turn": 4,
+        "enemyHp": "2 / 26"
+      },
+      "elapsedMs": 12893
+    },
+    {
+      "action": "morrow-ink-needle",
+      "detail": {
+        "turn": 5,
+        "enemyHp": "0 / 26"
+      },
+      "elapsedMs": 13676
+    },
+    {
+      "action": "win-encounter",
+      "detail": {
+        "metMorrow": true,
+        "mended": true,
+        "letter": true,
+        "won": true
+      },
+      "elapsedMs": 16938
+    },
+    {
+      "action": "reload-quest-checkpoint",
+      "detail": {
+        "metMorrow": true,
+        "mended": true,
+        "letter": true,
+        "won": true
+      },
+      "elapsedMs": 18209
+    }
+  ],
+  "requests": {
+    "events": [
+      {
+        "method": "GET",
+        "resource": "document",
+        "path": "/index.html",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "stylesheet",
+        "path": "/styles.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/game.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "document",
+        "path": "/index.html",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "stylesheet",
+        "path": "/styles.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/game.js",
+        "status": 200
+      }
+    ],
+    "dropped": 0
+  },
+  "requestFailures": {
+    "events": [],
+    "dropped": 0
+  },
+  "runtime": {
+    "events": [
+      {
+        "kind": "console",
+        "level": "error",
+        "path": null,
+        "line": 12
+      },
+      {
+        "kind": "console",
+        "level": "warning",
+        "path": null,
+        "line": 418
+      },
+      {
+        "kind": "console",
+        "level": "warning",
+        "path": "/game.js",
+        "line": 1015
+      },
+      {
+        "kind": "console",
+        "level": "error",
+        "path": null,
+        "line": 12
+      },
+      {
+        "kind": "console",
+        "level": "warning",
+        "path": null,
+        "line": 418
+      },
+      {
+        "kind": "console",
+        "level": "warning",
+        "path": "/game.js",
+        "line": 1015
+      }
+    ],
+    "dropped": 0
+  },
+  "rejectedPromises": null,
+  "elapsedMs": 18210
+}

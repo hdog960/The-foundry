@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.application' version '9.4.1'
+}
+
+android {
+    namespace = 'com.example.foundryrewardeddemo'
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = 'com.example.foundryrewardeddemo.next'
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0'
+}

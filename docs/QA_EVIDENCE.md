@@ -47,3 +47,9 @@ The exact compatibility pin also passed a loopback Chromium offline reload with 
 - The mobile folder contains Android debug compile, package asset verification and emulator results. The platform gates document physical-device and signing requirements.
 - Commerce reports show an isolated SQLite-backed integration for each pinned game, durability across process interruption and unchanged game-save hashes. Store and ad-provider acceptance remains open.
 - A registry advisory snapshot reported zero known advisories for the locked Foundry Node dependencies on 2026-12-04.
+
+## Account-independent mobile and commerce evidence
+
+- The pinned FoldFarer shell compiled, installed and launched on Xcode 27.1 iOS Simulator. The capture workflow succeeded and preserved its evidence artifact. Windows Playwright WebKit 27.2 replayed the same pinned bridge, letter, encounter and save restore at a touch viewport. [iOS Simulator](../evidence/free-alternatives/ios-simulator.json) · [WebKit replay](../evidence/free-alternatives/foldfarer-webkit.json)
+- Native Play Billing 9.1.0 returned `BILLING_UNAVAILABLE` on the AOSP emulator without Google Play. The probe started no purchase and observed zero purchase callbacks. [Play Billing receipt](../evidence/free-alternatives/play-billing-offline.json)
+- The Android AdMob Next-Gen SDK displayed the public Google rewarded **Test Ad** and observed one impression, one client reward of 10 sample units, and dismissal. The fixture granted zero game entitlements. The earlier Legacy SDK returned `NO_FILL` on both attempts. [Demo receipt](../evidence/commerce/android-admob-demo.json)

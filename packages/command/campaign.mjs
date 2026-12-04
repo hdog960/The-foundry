@@ -36,6 +36,9 @@ export async function runCampaign(home,{root,browser,python,expect}) {
   for (const side of historical) add('foldfarer-act/'+side,['replay',game('foldfarer-act-'+side),
     '--browser',chrome,'--scenario','foldfarer-second-thumb-act'],report=>report.pass===(side==='after') && report.runtimeErrors===0,side==='before'?1:0);
   add('foldfarer-campaign',['replay',game('Fold-farer'),'--browser',chrome,'--scenario','foldfarer-first-fold'],yes);
+  if (process.env.FOUNDRY_TEST_WEBKIT === '1')
+    add('foldfarer-webkit-campaign',['replay',game('Fold-farer'),'--engine','webkit','--scenario','foldfarer-first-fold'],
+      report=>report.pass && report.browser?.engine==='webkit');
   add('foldfarer-offline',['mobile','offline-foldfarer',game('Fold-farer'),'--browser',chrome],yes);
   add('foldfarer-phone-layout',['mobile','audit-foldfarer',game('Fold-farer'),'--browser',chrome,'--profile','iphone-safe-area'],
     report=>report.pass===false && report.reports.length===1 &&

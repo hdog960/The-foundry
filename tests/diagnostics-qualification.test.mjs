@@ -58,3 +58,13 @@ test('FoldFarer campaign earns bridge, letter, combat win and preserves the jour
     assert.equal(report.actions.filter(step=>step.action==='morrow-ink-needle').length,5);
     assert.equal(report.actions.at(-1).detail.won,true);
   });
+
+test('the same FoldFarer campaign passes in a Playwright WebKit touch context',
+  {skip:!(process.env.FOUNDRY_TEST_WEBKIT==='1'&&foldfarer) && 'Enable the pinned WebKit and FoldFarer pilot.'},()=>{
+    const raw=execFileSync(process.execPath,[cli,'replay',foldfarer,'--scenario','foldfarer-first-fold','--engine','webkit'],
+      {encoding:'utf8',timeout:55000});
+    const report=JSON.parse(raw);
+    assert.equal(report.browser.engine,'webkit');
+    assert.equal(report.pass,true);
+    assert.equal(report.actions.at(-1).detail.won,true);
+  });

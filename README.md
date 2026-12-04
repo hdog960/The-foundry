@@ -56,4 +56,4 @@ See [Persistence Guardian](docs/PERSISTENCE_GUARDIAN.md), [Mobile Workshop](docs
 
 ## Qualification
 
-Use [the release-wide campaign](docs/RELEASE_CAMPAIGN.md) at an exact fresh candidate. Install the optional Foundry qualification skill from `skills/foundry-module-qualification` alongside the discovery skill. It routes each module's evidence and handoff workflow.
+Use [the release-wide campaign](docs/RELEASE_CAMPAIGN.md) at an exact fresh candidate. [Free qualification paths](docs/FREE_QUALIFICATION.md) cover native simulators, browser engines and local commerce fixtures. Install the optional Foundry qualification skill from `skills/foundry-module-qualification` alongside the discovery skill. It routes each module's evidence and handoff workflow.

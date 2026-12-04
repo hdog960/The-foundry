@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "gates": [
+    {
+      "id": "physical-android",
+      "status": "blocked",
+      "availableEvidence": "Android 17 AOSP emulator installation, offline play and save recovery",
+      "requires": "Authorized real Android device or signed-in physical-device lab"
+    },
+    {
+      "id": "physical-ios",
+      "status": "blocked",
+      "availableEvidence": "Xcode 27 compiled, installed, launched and captured the app on iOS Simulator",
+      "requires": "Firebase Test Lab project and signed test bundle or authorized physically paired iPhone"
+    },
+    {
+      "id": "storekit-sandbox",
+      "status": "blocked",
+      "availableEvidence": "Local Xcode and offline bridge qualification are scoped separately",
+      "requires": "Test app registered in App Store Connect, Sandbox Apple Account and authorized provider verification"
+    },
+    {
+      "id": "play-billing-sandbox",
+      "status": "blocked",
+      "availableEvidence": "Offline bridge fixtures and native availability check",
+      "requires": "Approved Google Play app, product and license tester with authorized verifier access"
+    },
+    {
+      "id": "rewarded-ad-provider",
+      "status": "blocked",
+      "availableEvidence": "Next-Gen AdMob test unit delivered an ad, an impression and one client reward callback on Android emulator. Durable mock receipts verified separately.",
+      "requires": "Designated test placement, consent integration and verified provider callback"
+    }
+  ]
+}

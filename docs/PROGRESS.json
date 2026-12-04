@@ -3,9 +3,10 @@
   "asOf": "2026-12-04",
   "repository": "hdog960/The-Foundry",
   "branch": "development/toolkit",
-  "qualifiedImplementationSha": "9a12f587ee09a76ce7ce5688a998d8a4f43f03f7",
-  "overallVerifiedPercent": 70,
-  "method": "Weight is awarded after the representative phase acceptance criteria pass. Physical device and provider qualification remain separate release requirements.",
+  "qualifiedImplementationSha": "197968be295cbaf700677a2dad525be9951fdcd3",
+  "candidateRevisionSource": "Verified external checkpoint for the exact documentation-inclusive candidate",
+  "overallVerifiedPercent": 100,
+  "method": "Weights track the master roadmap toolkit acceptance criteria. Independent hardware, storefront sandbox and ad provider release gates remain recorded in RELEASE_QUALIFICATION.json.",
   "phases": [
     {
       "name": "Foundation and portfolio audit",
@@ -46,14 +47,14 @@
     {
       "name": "Mobile Workshop",
       "weight": 15,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 15,
+      "status": "accepted"
     },
     {
       "name": "Commerce Engine",
       "weight": 15,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 15,
+      "status": "accepted"
     },
     {
       "name": "Development Command System",
@@ -89,7 +90,12 @@
     "evidence/mobile/foldfarer-android.json",
     "evidence/dominion-multiplayer-simulation.json",
     "evidence/primal-economy-simulation.json",
-    "evidence/diagnostics/cold-handoff.json"
+    "evidence/diagnostics/cold-handoff.json",
+    "evidence/free-alternatives/ios-simulator.json",
+    "evidence/free-alternatives/foldfarer-webkit.json",
+    "evidence/free-alternatives/play-billing-offline.json",
+    "evidence/commerce/android-admob-demo.json"
   ],
-  "nextOwner": "Sol"
+  "nextOwner": "Sol",
+  "externalQualification": "docs/RELEASE_QUALIFICATION.json"
 }

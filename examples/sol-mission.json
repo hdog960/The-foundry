@@ -4,23 +4,23 @@
     "Continue the approved Foundry Version 1.0 master roadmap."
   ],
   "completed": [
-    "Phases 0, I, II, III, IV, V and VIII acceptance",
-    "Exact campaign and automated receipts are distributed with the handoff"
+    "All nine stated toolkit phase acceptance gates",
+    "Native emulator and hosted iOS Simulator gameplay smoke evidence",
+    "Offline purchase, provider bridge and durable commerce pilot tests"
   ],
   "remaining": [
-    "Phase VI physical device and platform qualification",
-    "Phase VII authorized store and ad sandbox tests",
-    "Final 1.0 release gate"
+    "Real Android and iPhone hardware acceptance",
+    "Actual StoreKit and Google Play sandbox verification and designated ad provider callbacks",
+    "Final stable release approval"
   ],
   "tests": [
     "Clean locked install and exact-head tests. Consult the matching verification JSON for exit codes and totals.",
     "Campaign receipt is bound to the current candidate SHA."
   ],
   "evidence": [
-    "Foundry-1.0-local-verification.json",
-    "Foundry-1.0-local-campaign.json",
-    "docs/QA_EVIDENCE.md",
-    "docs/EXTERNAL_BLOCKERS.md"
+    "docs/FREE_QUALIFICATION.md",
+    "docs/RELEASE_QUALIFICATION.json",
+    "docs/QA_EVIDENCE.md"
   ],
   "defects": [
     "D-02 FoldFarer phone journal target",
@@ -30,14 +30,14 @@
     "See docs/EXTERNAL_BLOCKERS.md"
   ],
   "next": [
-    "Run physical Android and iPhone checks of the pinned FoldFarer shell under the device owner approval.",
-    "Connect only the designated app and test storefront/ad accounts after their roles and approved products are identified."
+    "Obtain authorized physical Android and iPhone lab access and execute the reviewed native acceptance scenarios.",
+    "Use designated test app storefront and ad accounts to verify provider and entitlement flows."
   ],
   "verify": [
     "npm ci --ignore-scripts --no-audit --no-fund",
     "node bin/foundry.mjs test"
   ],
   "rollback": [
-    "In a separate Foundry checkout run git checkout --detach 249356afbfc44aa551fa94f0a40247cf99636d50, then npm ci --ignore-scripts --no-audit --no-fund."
+    "In a separate Foundry checkout run git checkout --detach 197968be295cbaf700677a2dad525be9951fdcd3 and the locked npm installation."
   ]
 }

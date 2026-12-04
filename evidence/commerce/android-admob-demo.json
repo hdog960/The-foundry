@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "recordedAt": "2026-12-04",
+  "provider": "Google AdMob",
+  "scope": "Public rewarded demo on Android emulator",
+  "completeRewardSequence": true,
+  "productionAccountUsed": false,
+  "officialSampleAppId": "ca-app-pub-3940256099942544~3347511713",
+  "officialRewardedDemoUnit": "ca-app-pub-3940256099942544/5224354917",
+  "environment": {
+    "androidApi": 37,
+    "androidVersion": "17",
+    "systemImage": "Google APIs x86_64",
+    "emulator": "37.3.10",
+    "acceleration": "WHPX",
+    "localDebugBuild": true,
+    "networkValidated": true
+  },
+  "legacy": {
+    "packageId": "com.example.foundryrewardeddemo",
+    "sdk": "com.google.android.gms:play-services-ads:25.5.0",
+    "apkSha256": "6a5e44c17a93d13f0f3a14fb643ea51836f496713efca7c6c0586f4c6473cab0",
+    "fixtureSourceSha256": "a9c587b82ec866afbffd68414dd8f55708c744109f6c745ef582479e46a32a7f",
+    "testDeviceFlagObserved": true,
+    "testDeviceFlagCount": 2,
+    "initObserved": true,
+    "loadAttempts": 2,
+    "noFillFailures": 2,
+    "adLoaded": false,
+    "adShown": false,
+    "rewardCallbackObserved": false,
+    "events": [
+      {
+        "time": "12:15:22.120",
+        "event": "SDK_INITIALIZING"
+      },
+      {
+        "time": "12:15:23.415",
+        "event": "SDK_INITIALIZING"
+      },
+      {
+        "time": "12:15:26.706",
+        "event": "SDK_INITIALIZED androidSdk=25.5.0"
+      },
+      {
+        "time": "12:15:26.709",
+        "event": "SDK_INITIALIZED androidSdk=25.5.0"
+      },
+      {
+        "time": "12:15:43.097",
+        "event": "LOAD_REQUESTED publicRewardedTestUnit"
+      },
+      {
+        "time": "12:15:55.034",
+        "event": "LOAD_FAILED domain=com.google.android.gms.ads code=3"
+      },
+      {
+        "time": "12:16:20.087",
+        "event": "LOAD_REQUESTED publicRewardedTestUnit"
+      },
+      {
+        "time": "12:16:23.181",
+        "event": "LOAD_FAILED domain=com.google.android.gms.ads code=3"
+      }
+    ],
+    "screenshot": {
+      "file": "android-rewarded-demo-no-fill.png",
+      "sha256": "589fb49601000cf2c18f42fac4e1e85559f5c3e2a01b2d66978c116609d9a261"
+    },
+    "source": "Prior disposable Legacy SDK variant"
+  },
+  "serverVerificationObserved": false,
+  "entitlementsGranted": 0,
+  "references": {
+    "testUnits": "https://developers.google.com/admob/android/test-ads",
+    "legacySdk": "https://developers.google.com/admob/android/quick-start",
+    "rewardedCallbacks": "https://developers.google.com/admob/android/rewarded",
+    "noFill": "https://developers.google.com/admob/android/reference/com/google/android/gms/ads/AdRequest#ERROR_CODE_NO_FILL",
+    "nextGenSdk": "https://developers.google.com/admob/android/next-gen/quick-start",
+    "nextGenRewarded": "https://developers.google.com/admob/android/next-gen/rewarded/single-load"
+  },
+  "nextGen": {
+    "fixture": "templates/mobile/test-ad-pilot/",
+    "packageId": "com.example.foundryrewardeddemo.next",
+    "sdk": "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0",
+    "debugApkSha256": "89137f713a1a7bca399b932be95092bc19ef06eb1813eea19f8a618d70f93ae2",
+    "fixtureSources": [
+      {
+        "path": "settings.gradle",
+        "sha256": "ff7976b023e2af491f63496098e9e9acacd9acb7a3966537b324abe78d2edb5d"
+      },
+      {
+        "path": "gradle.properties",
+        "sha256": "76c95c3c54b027d8553444c2ae8912d101c525c61e08a95669eda26f243c0867"
+      },
+      {
+        "path": "app/build.gradle",
+        "sha256": "b2d90e4fcd0db87ecdfa4747865181859fe4aab2c30d93929d69f30b6ea16fe5"
+      },
+      {
+        "path": "app/src/main/AndroidManifest.xml",
+        "sha256": "519afe26d028cd3c52981596f8157c1641e8c537c1cb34c61e2591e50f94d030"
+      },
+      {
+        "path": "app/src/main/java/com/example/foundryrewardeddemo/MainActivity.java",
+        "sha256": "be56c03d1fcbc2706e89e1f755dd0c44211c4fa374e9e6e83d9e05b26d74842b"
+      }
+    ],
+    "initObserved": true,
+    "loadAttempts": 1,
+    "adLoaded": true,
+    "adShown": true,
+    "creativeTestAdLabelObserved": true,
+    "testImpressionObserved": true,
+    "rewardCallbackCount": 1,
+    "sampleRewardAmount": 10,
+    "dismissedObserved": true,
+    "events": [
+      {
+        "time": "12:18:07.723",
+        "event": "SDK_INITIALIZING"
+      },
+      {
+        "time": "12:18:11.538",
+        "event": "SDK_INITIALIZED androidSdk=1.7.0"
+      },
+      {
+        "time": "12:18:23.903",
+        "event": "LOAD_REQUESTED publicRewardedTestUnit"
+      },
+      {
+        "time": "12:18:27.575",
+        "event": "AD_LOADED"
+      },
+      {
+        "time": "12:18:42.600",
+        "event": "SHOW_REQUESTED"
+      },
+      {
+        "time": "12:18:42.692",
+        "event": "AD_SHOWN"
+      },
+      {
+        "time": "12:18:44.130",
+        "event": "DEMO_IMPRESSION"
+      },
+      {
+        "time": "12:18:51.458",
+        "event": "SDK_REWARD_CALLBACK count=1 amount=10"
+      },
+      {
+        "time": "12:19:17.707",
+        "event": "AD_DISMISSED earnedCallbackCount=1"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "android-rewarded-demo-test-ad.png",
+        "sha256": "a5e97eb5faf173a84c356af4a0f30b3a48cd85146ddbeb4909196fed80288fd1"
+      },
+      {
+        "file": "android-rewarded-demo-dismissed.png",
+        "sha256": "761792e09c5288880b2483ecea6db89dfefae92d958a7f0d2c4830872a0573b4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "passed": true,
+  "scope": "Native Play Billing SDK connection-only negative test on AOSP emulator",
+  "androidApi": "37",
+  "sdkVersion": "9.1.0",
+  "playStorePresent": false,
+  "billingResult": 3,
+  "ready": false,
+  "purchaseCallbacks": 0,
+  "apkSha256": "624811efc41f0fc2754e1802fc8d90129985d982ac505dccebd4eefb8a3a0623",
+  "purchaseFlowStarted": false
+}

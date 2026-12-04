@@ -1,0 +1,37 @@
+name: Local StoreKit qualification
+on:
+  push:
+    branches: ['qualification/storekit-*']
+    paths: ['.github/workflows/local-storekit.yml', 'templates/commerce/storekit-local/**']
+permissions:
+  contents: read
+jobs:
+  storekit:
+    runs-on: xcode-27
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Build StoreKit test fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project templates/commerce/storekit-local/FoundryStoreKit.xcodeproj -scheme FoundryStoreKit -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/storekit-derived" CODE_SIGNING_ALLOWED=NO build-for-testing
+      - name: Run local StoreKit on the simulator
+        timeout-minutes: 16
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/storekit-devices.json"
+          SIM_ID=$(node -e 'const rows=Object.entries(require(process.argv[1]).devices).reverse().filter(([key])=>key.includes(".iOS-")).flatMap(([,devices])=>devices).filter(d=>d.isAvailable);const device=rows.find(d=>d.name==="iPhone 17")||rows.find(d=>d.name.startsWith("iPhone")); if(!device)process.exit(1); console.log(device.udid);' "$RUNNER_TEMP/storekit-devices.json")
+          xcrun simctl bootstatus "$SIM_ID" -b
+          xcodebuild -project templates/commerce/storekit-local/FoundryStoreKit.xcodeproj -scheme FoundryStoreKit -destination "platform=iOS Simulator,id=$SIM_ID" -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/storekit-derived" -resultBundlePath "$RUNNER_TEMP/storekit-local.xcresult" CODE_SIGNING_ALLOWED=NO test-without-building
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: foundry-local-storekit
+          path: ${{ runner.temp }}/storekit-local.xcresult
+          retention-days: 7
+          if-no-files-found: warn

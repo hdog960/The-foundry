@@ -20,6 +20,7 @@ const usage = [
   'typecheck <repo> [--scope file-or-directory] [--strict]',
   'checkpoint <repo> --mission file', 'resume <repo> --handoff file --owner id',
   'replay <repo> --scenario foldfarer-second-thumb-act|foldfarer-first-fold --browser executable [--screenshot new-file.png]',
+  'replay <repo> --scenario foldfarer-first-fold --engine webkit [--screenshot new-file.png]',
   'reduce-replay <repo> --browser executable',
   'debug-package <repo> --report replay.json [--adapter file]',
   'content validate <catalog.json>', 'content batch <catalog.json> <drafts.json>',
@@ -80,7 +81,7 @@ async function main() {
     return report;
   }
   const flags = {doctor:[],test:['mode','base'],release:['campaign'],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic','recent'],debug:['scope','strict','deep'],checkpoint:['mission'],resume:['handoff','owner'],
-    replay:['scenario','browser','screenshot'],'reduce-replay':['browser'],'debug-package':['report','adapter'],typecheck:['scope','strict'],
+    replay:['scenario','browser','screenshot','engine'],'reduce-replay':['browser'],'debug-package':['report','adapter'],typecheck:['scope','strict'],
     campaign:['browser','python','expect']};
   if (!Object.hasOwn(flags,cmd)) throw Error('Unknown command. Run foundry help.');
   const {positionals,values} = parseArgs({args,allowPositionals:true,options:Object.fromEntries(flags[cmd].map(k => [k,{type:['strict','deep','recent'].includes(k)?'boolean':'string'}]))});
@@ -103,6 +104,8 @@ async function main() {
         'FOUNDRY_TEST_RUNEGRAVE','FOUNDRY_TEST_HEARTH','FOUNDRY_TEST_BIT_BAZAAR',
         'FOUNDRY_TEST_DOMINION','FOUNDRY_TEST_PRIMAL'].filter(name=>!process.env[name]);
       const gate = releaseGate(readJSON(join(home,'docs','PROGRESS.json')),result.status===0,missingTools);
+      const { assessExternalQualification } = await import('../packages/command/external-qualification.mjs');
+      gate.externalQualification = assessExternalQualification(readJSON(join(home,'docs','RELEASE_QUALIFICATION.json')));
       const candidate = snapshot(home);
       const campaign = values.campaign && readJSON(values.campaign);
       gate.candidate = candidate.sha;
@@ -114,7 +117,7 @@ async function main() {
         Array.isArray(campaign.checks) && campaign.checks.length >= 35 &&
         new Set(campaign.checks.map(check=>check.id)).size === campaign.checks.length &&
         campaign.checks.every(check=>check.pass === true && check.exitCode === check.expectedExit));
-      gate.pass &&= gate.cleanCheckout && gate.exactCandidateCampaignPassed;
+      gate.pass &&= gate.cleanCheckout && gate.exactCandidateCampaignPassed && gate.externalQualification.pass;
       process.exitCode = gate.pass ? 0 : 1;
       return gate;
     }
@@ -131,19 +134,23 @@ async function main() {
     const { foldfarerAct } = await import('../packages/diagnostics/scenarios/foldfarer-act.mjs');
     const { foldfarerCampaign } = await import('../packages/diagnostics/scenarios/foldfarer-campaign.mjs');
     const scenario = cmd === 'reduce-replay' ? foldfarerAct : [foldfarerAct,foldfarerCampaign].find(item=>item.id === values.scenario);
-    if (!values.browser || !scenario) throw Error('Choose a reviewed scenario and supply the trusted Chromium executable with --browser.');
+    const engine=values.engine ?? 'chromium';
+    if (!scenario || !['chromium','webkit'].includes(engine) ||
+        (engine==='chromium' && !values.browser) ||
+        (engine==='webkit' && (scenario!==foldfarerCampaign || values.browser)))
+      throw Error('Choose a reviewed Chromium scenario with --browser, or use the installed WebKit engine for foldfarer-first-fold.');
     if (originSlug(snap.root)?.toLowerCase() !== scenario.repository.toLowerCase() ||
         !scenario.revisions.includes(snap.sha)) throw Error(scenario === foldfarerAct ?
           'This scenario is available only for its two reviewed FoldFarer revisions.' : 'Campaign requires its reviewed FoldFarer revision.');
     const { runBrowserScenario } = await import('../packages/diagnostics/browser.mjs');
-    const executablePath = resolve(values.browser);
+    const executablePath = values.browser ? resolve(values.browser) : undefined;
     if (cmd === 'reduce-replay') {
       const { reduceReplay } = await import('../packages/diagnostics/reduction.mjs');
       const result = await reduceReplay(['inspect-journal','inspect-actor'],warmups=>
         runBrowserScenario({snap,scenario:{...scenario,warmups},executablePath}));
       return result;
     }
-    const report = await runBrowserScenario({snap,scenario,executablePath,screenshotPath:values.screenshot});
+    const report = await runBrowserScenario({snap,scenario,executablePath,screenshotPath:values.screenshot,engine});
     if (!report.pass) process.exitCode=report.setupError ? 2 : 1;
     return report;
   }

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "gameRevision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+  "scope": "Native iOS simulator build and smoke test on a standard Xcode 27 GitHub Actions runner",
+  "xcodeVersion": "27.1 (27A9275)",
+  "physicalDeviceTested": false,
+  "signedRelease": false,
+  "runs": [
+    {
+      "branch": "qualification/ios-foldfarer-v1",
+      "url": "https://github.com/hdog960/The-foundry/actions/runs/47382686700",
+      "foundryWorkflowCommit": "c723d1dc452c689a70bbdea1432d171f03926139",
+      "status": "completed",
+      "result": "failure",
+      "xcodeCompile": "success",
+      "simulatorEvidenceStep": "failure",
+      "artifacts": [],
+      "observation": "Compiled and booted. Status-bar override used an invalid battery-state value before the app install."
+    },
+    {
+      "branch": "qualification/ios-candidate-v1",
+      "url": "https://github.com/hdog960/The-foundry/actions/runs/47384239392",
+      "foundryWorkflowCommit": "9f1d05b4b9ea1ab7700ddf94f098655ce0db21b0",
+      "status": "completed",
+      "result": "failure",
+      "xcodeCompile": "success",
+      "simulatorEvidenceStep": "failure",
+      "artifacts": [],
+      "observation": "Compiled, installed and launched com.example.foundryios. The simulator returned PID 5106. Screenshot capture needed an explicit primary display on the iPhone Duo."
+    },
+    {
+      "branch": "qualification/ios-capture-run-v1",
+      "url": "https://github.com/hdog960/The-foundry/actions/runs/47387003989",
+      "foundryWorkflowCommit": "04cc4fce4b8ea078554ada118815b01b6690333f",
+      "status": "completed",
+      "result": "success",
+      "xcodeCompile": "success",
+      "simulatorEvidenceStep": "success",
+      "artifacts": [
+        {
+          "name": "foldfarer-ios-simulator",
+          "id": 15869713040,
+          "bytes": 2794092,
+          "digest": "sha256:afa7b92b9bb12026909a11b170ac46f8cbc91964aff45c2bbc8e43fd7559062e",
+          "expiresAt": "2026-12-11T18:01:06Z"
+        }
+      ],
+      "observation": "Compile, simulator install and launch, primary-display screenshot and artifact upload passed."
+    }
+  ]
+}
