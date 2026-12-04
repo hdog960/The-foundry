@@ -12,3 +12,7 @@
 | Continuity | Fresh clone verified owner, exact branch and SHA with live GitHub using the generated handoff |
 
 Implementation revision **9a12f587ee09a76ce7ce5688a998d8a4f43f03f7**. The transition commit adds the instructions and evidence ledger. Its own exact SHA is returned by `git rev-parse HEAD` and recorded in the external checkpoint receipt. No golden-master tag has been issued. See [progress](PROGRESS.json), [scope](MASTER_ROADMAP.md) and [handoff](CURRENT_HANDOFF.md).
+
+## Current Phase I increment
+
+FoldFarer historical second-thumb ACT replay is qualified for its two pinned revisions. Chromium fixture and CLI regressions pass. Broader Phase I acceptance and the 5% roadmap score remain as recorded above. See BROWSER_REPLAY.md.

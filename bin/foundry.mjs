@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { snapshot } from '../packages/core/snapshot.mjs';
+import { originSlug, snapshot } from '../packages/core/snapshot.mjs';
 import { loadAdapter, readJSON } from '../packages/core/adapter.mjs';
 import { audit, context } from '../packages/intelligence/index.mjs';
 import { diagnose } from '../packages/diagnostics/static.mjs';
@@ -15,12 +15,14 @@ const home = fileURLToPath(new URL('../',import.meta.url));
 const usage = [
   'doctor', 'test', 'guard <repo> --baseline file', 'audit <repo> [--adapter file]', 'adapter <repo> --adapter file',
   'context <repo> --topic domain [--adapter file]', 'debug <repo> [--scope file-or-directory] [--strict]',
-  'checkpoint <repo> --mission file', 'resume <repo> --handoff file --owner id'
+  'checkpoint <repo> --mission file', 'resume <repo> --handoff file --owner id',
+  'replay <repo> --scenario foldfarer-second-thumb-act --browser executable [--screenshot new-file.png]'
 ];
 async function main() {
   const [cmd,...args] = process.argv.slice(2);
   if (!cmd || ['help','--help','-h'].includes(cmd)) return {version:'0.1.0',commands:usage};
-  const flags = {doctor:[],test:[],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic'],debug:['scope','strict'],checkpoint:['mission'],resume:['handoff','owner']};
+  const flags = {doctor:[],test:[],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic'],debug:['scope','strict'],checkpoint:['mission'],resume:['handoff','owner'],
+    replay:['scenario','browser','screenshot']};
   if (!Object.hasOwn(flags,cmd)) throw Error('Unknown command. Run foundry help.');
   const {positionals,values} = parseArgs({args,allowPositionals:true,options:Object.fromEntries(flags[cmd].map(k => [k,{type:k === 'strict'?'boolean':'string'}]))});
   if (positionals.length !== (['doctor','test'].includes(cmd)?0:1)) throw Error('Invalid arguments. Run foundry help.');
@@ -36,6 +38,16 @@ async function main() {
     process.exitCode = test.status ?? 1; return;
   }
   const snap = snapshot(realpathSync(resolve(positionals[0])));
+  if (cmd === 'replay') {
+    const { foldfarerAct } = await import('../packages/diagnostics/scenarios/foldfarer-act.mjs');
+    if (!values.browser || values.scenario !== foldfarerAct.id) throw Error('Choose a reviewed scenario and supply the trusted Chromium executable with --browser.');
+    if (originSlug(snap.root)?.toLowerCase() !== foldfarerAct.repository.toLowerCase() ||
+        !foldfarerAct.revisions.includes(snap.sha)) throw Error('This scenario is available only for its two reviewed FoldFarer revisions.');
+    const { runBrowserScenario } = await import('../packages/diagnostics/browser.mjs');
+    const report = await runBrowserScenario({snap,scenario:foldfarerAct,executablePath:resolve(values.browser),screenshotPath:values.screenshot});
+    if (!report.pass) process.exitCode=1;
+    return report;
+  }
   const adapter = values.adapter ? loadAdapter(values.adapter,snap) : null;
   if (cmd === 'adapter') {
     if (!adapter) throw Error('Supply --adapter file.');

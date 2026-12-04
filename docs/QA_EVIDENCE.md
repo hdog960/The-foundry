@@ -16,3 +16,7 @@ Tested implementation commit `9a12f587ee09a76ce7ce5688a998d8a4f43f03f7` on Windo
 For independent reproduction, clone each game into sibling directories named after its repository and check out its exact SHA from [the matrix](COMPATIBILITY_MATRIX.md). Use the CLI examples in the README. The foundation suites create disposable fixture repositories under the system temp directory. Browser gameplay, store transactions, native builds, real devices, release-wide fuzzing and a genuine game defect replay have no passing evidence at this checkpoint.
 
 Exact-head verification for the documentation-inclusive transition is recorded by the accompanying checkpoint and verification receipt outside Git. A commit cannot embed its own SHA.
+
+## Phase I browser replay increment
+
+The selected FoldFarer scenario reproduced three historical failures and three passing repairs at their exact revisions in Chromium 158.0.8127.89. All eleven Foundry tests passed with the browser fixture enabled. See [replay evidence](BROWSER_REPLAY.md).

@@ -12,3 +12,7 @@ No confirmed P0 or P1 defect is open in the exercised foundation scope. No P2 fa
 | F-06 | Runegrave familyArt and landmarkArt appeared to form a runtime cycle because one import only supplied a type | Keep type-only reference validation and exclude the edge from runtime cycles; regression and Runegrave pilot pass |
 
 Use P0 for critical, P1 for major, P2 for meaningful and P3 for minor impact. New records need the exact project commit, reproduction, expected and actual behavior, root cause when known, fix, regression and retest. Keep warning candidates separate until reproduced.
+
+## D-01 historical FoldFarer second-thumb ACT failure
+
+Confirmed at 048de9b39048c506fd26050553718db346e12bf1 and repaired by the game owner at 335b9765e50da6e0f9033cdf89c91924eaa5ec0d. A Chromium touch-down replay failed three times before the repair and passed three times after it. See BROWSER_REPLAY.md and evidence/foldfarer-act/runs.json.

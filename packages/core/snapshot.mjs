@@ -36,7 +36,7 @@ export function snapshot(root) {
   return { root, sha, branch, files, ignored };
 }
 // Only tree-derived object IDs reach cat-file. A path never becomes a filesystem read.
-export function blobs(snap, names, limit = 24 * 1024 * 1024) {
+export function rawBlobs(snap, names, limit = 24 * 1024 * 1024) {
   const result = new Map(), ids = new Map();
   let total = 0;
   for (const name of names) {
@@ -53,11 +53,15 @@ export function blobs(snap, names, limit = 24 * 1024 * 1024) {
     const newline = data.indexOf(10, offset);
     const [hash, type, size] = data.toString('ascii', offset, newline).split(' ');
     if (id !== hash || type !== 'blob' || Number(size) !== snap.files.get(paths[0]).size) throw Error('Incomplete snapshot.');
-    const source = data.toString('utf8', newline + 1, newline + 1 + Number(size));
+    const source = data.subarray(newline + 1, newline + 1 + Number(size));
     for (const name of paths) result.set(name, source);
     offset = newline + Number(size) + 2;
   }
   return result;
+}
+
+export function blobs(snap, names, limit) {
+  return new Map([...rawBlobs(snap, names, limit)].map(([name, value]) => [name, value.toString('utf8')]));
 }
 export function originSlug(root) {
   let url;

@@ -39,3 +39,7 @@ Upgrade in a fresh checkout, run the locked install and full foundation test sui
 ## Universal integration prompt
 
 > Before implementing a game-development utility, read this project's authority documents and the pinned Foundry handoff, run Foundry's read-only audit and relevant context command against the exact game commit, inspect recovered tools and their qualification evidence, and reuse applicable qualified capabilities as optional development dependencies. Preserve the game's protected systems and release authority. Build and test a project-specific utility when the existing tools cannot meet the requirement, then record the gap and evidence for future reuse.
+
+## Historical browser replay
+
+Use `replay` with the reviewed FoldFarer scenario to reproduce the second-thumb ACT failure against both Git revisions. The command uses an existing Chromium executable and produces a portable JSON report. See [browser replay](docs/BROWSER_REPLAY.md) for the exact pins, input sequence and fixture test.
