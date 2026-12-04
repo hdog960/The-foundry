@@ -1,0 +1,318 @@
+{
+  "formatVersion": 1,
+  "candidate": "dabb244a580ad1bd19aa724534d73756734b8663",
+  "pass": true,
+  "pins": [
+    {
+      "name": "Mythwrought",
+      "revision": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+      "expected": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+      "pass": true
+    },
+    {
+      "name": "Runegrave",
+      "revision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+      "expected": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+      "pass": true
+    },
+    {
+      "name": "Fold-farer",
+      "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "expected": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "pass": true
+    },
+    {
+      "name": "Hearth-and-harbor",
+      "revision": "91c534a86aa86b8459e991627f2dcde66e7ffa18",
+      "expected": "91c534a86aa86b8459e991627f2dcde66e7ffa18",
+      "pass": true
+    },
+    {
+      "name": "Vielward",
+      "revision": "e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+      "expected": "e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+      "pass": true
+    },
+    {
+      "name": "The-Bit-Bazaar",
+      "revision": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+      "expected": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+      "pass": true
+    },
+    {
+      "name": "aether-tactics-dominion",
+      "revision": "a327b2c48ff2f579035de8c0aaefafab7b6fdb36",
+      "expected": "a327b2c48ff2f579035de8c0aaefafab7b6fdb36",
+      "pass": true
+    },
+    {
+      "name": "Primal-Knight",
+      "revision": "684f4233d98ee829006303b6f071daa9c82d3583",
+      "expected": "684f4233d98ee829006303b6f071daa9c82d3583",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "portfolio-index",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 3133
+    },
+    {
+      "id": "developer-onboarding",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 1292
+    },
+    {
+      "id": "static-entrypoint/Mythwrought",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 607
+    },
+    {
+      "id": "static-entrypoint/Runegrave",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 581
+    },
+    {
+      "id": "static-entrypoint/Fold-farer",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 588
+    },
+    {
+      "id": "static-entrypoint/Hearth-and-harbor",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 576
+    },
+    {
+      "id": "static-entrypoint/Vielward",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 549
+    },
+    {
+      "id": "static-entrypoint/The-Bit-Bazaar",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 547
+    },
+    {
+      "id": "static-entrypoint/aether-tactics-dominion",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 576
+    },
+    {
+      "id": "static-entrypoint/Primal-Knight",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 563
+    },
+    {
+      "id": "runegrave-types",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 1676
+    },
+    {
+      "id": "foldfarer-act/before",
+      "pass": true,
+      "expectedExit": 1,
+      "exitCode": 1,
+      "elapsedMs": 2943
+    },
+    {
+      "id": "foldfarer-act/after",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 2234
+    },
+    {
+      "id": "foldfarer-campaign",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 8165
+    },
+    {
+      "id": "foldfarer-webkit-campaign",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 9170
+    },
+    {
+      "id": "foldfarer-offline",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 6015
+    },
+    {
+      "id": "foldfarer-phone-layout",
+      "pass": true,
+      "expectedExit": 1,
+      "exitCode": 1,
+      "elapsedMs": 2573
+    },
+    {
+      "id": "foldfarer-tablet-layout",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 2672
+    },
+    {
+      "id": "foldfarer-native-preparation",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 636
+    },
+    {
+      "id": "foldfarer-native-asset-integrity",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 319
+    },
+    {
+      "id": "bit-bazaar-runtime-content",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 1829
+    },
+    {
+      "id": "bit-bazaar-historical-saves",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 655
+    },
+    {
+      "id": "bit-bazaar-browser-saves",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 1996
+    },
+    {
+      "id": "runegrave-authored-build",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 9991
+    },
+    {
+      "id": "runegrave-routes",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 6926
+    },
+    {
+      "id": "dominion-transport-and-authority",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 804
+    },
+    {
+      "id": "primal-earned-economy",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 18289
+    },
+    {
+      "id": "hearth-regular-aging",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 714
+    },
+    {
+      "id": "hearth-aging-cap",
+      "pass": true,
+      "expectedExit": 1,
+      "exitCode": 1,
+      "elapsedMs": 942
+    },
+    {
+      "id": "veilward-protected-art",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 549
+    },
+    {
+      "id": "veilward-atlas",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 762
+    },
+    {
+      "id": "primal-atlas",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 466
+    },
+    {
+      "id": "commerce-purchase-fixture",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 311
+    },
+    {
+      "id": "commerce-season-boundaries",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 345
+    },
+    {
+      "id": "commerce-durable/The-Bit-Bazaar",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 1067
+    },
+    {
+      "id": "commerce-durable/aether-tactics-dominion",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 998
+    },
+    {
+      "id": "commerce-durable/Primal-Knight",
+      "pass": true,
+      "expectedExit": 0,
+      "exitCode": 0,
+      "elapsedMs": 983
+    }
+  ],
+  "elapsedMs": 93042,
+  "scope": "Reviewed local portfolio campaign. Historical failures must match their expected evidence. Owner and platform gates remain separate."
+}

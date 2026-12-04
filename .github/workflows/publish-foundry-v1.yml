@@ -1,0 +1,43 @@
+name: Publish Foundry 1.0.0
+on:
+  push:
+    branches: [release/foundry-v1-publication]
+    paths: ['.github/workflows/publish-foundry-v1.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'hdog960/The-Foundry' || github.repository == 'hdog960/The-foundry'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Check qualification and publish the fixed target
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: 'dabb244a580ad1bd19aa724534d73756734b8663'
+          GH_REPO: hdog960/The-Foundry
+        run: |
+          set -euo pipefail
+          remote=$(git ls-remote https://github.com/hdog960/The-Foundry.git refs/heads/development/toolkit | cut -f1)
+          test "$remote" = "$CANDIDATE"
+          cd release-proof
+          jq -e --arg rev "$CANDIDATE" '.commit == $rev and .releaseReadiness.pass and .toolkitVerifiedPercent == 100 and .testsPassed == 66 and .testsFailed == 0 and .testsSkipped == 0 and .campaignChecksPassed == 37 and .unfamiliarProjectOnboardingPassed' qualification.json
+          jq -e --arg rev "$CANDIDATE" '.candidate == $rev and .pass and (.checks | length == 37) and (.checks | all(.pass))' portfolio-campaign.json
+          jq -e --arg rev "$CANDIDATE" '.foundry.sha == $rev and .adapterStatus == "draft" and .adapter.permissions.discovery == "read-only" and (.adapter.permissions.executeProjectCommands | not)' onboarding-baseline.json
+          jq -e --arg rev "$CANDIDATE" '.commit == $rev and (.advisories | length == 0)' dependency-advisories.json
+          jq -e '.runs | any(.run == 47405192749 and .testResults.passed == 2 and .testResults.failed == 0)' storekit-local.json
+          if gh release view v1.0.0 --json tagName >/dev/null 2>&1; then
+            echo "A release for v1.0.0 already exists. Verify it before continuing."
+            exit 1
+          fi
+          gh release create v1.0.0 qualification.json portfolio-campaign.json onboarding-baseline.json dependency-advisories.json storekit-local.json \
+            --target "$CANDIDATE" --title "The Foundry 1.0.0" --notes-file release-notes.md --latest
+          actual=$(git ls-remote https://github.com/hdog960/The-Foundry.git refs/tags/v1.0.0 | cut -f1)
+          test "$actual" = "$CANDIDATE"
+          gh release view v1.0.0 --json url,tagName,isDraft,isPrerelease

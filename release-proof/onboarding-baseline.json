@@ -1,0 +1,176 @@
+{
+  "foundry": {
+    "sha": "dabb244a580ad1bd19aa724534d73756734b8663",
+    "version": "1.0.0"
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "git": "git version 2.56.0.windows.2",
+    "supported": true,
+    "networkRequired": false
+  },
+  "formatVersion": 1,
+  "scope": "read-only development onboarding",
+  "repository": "example/unfamiliar-game-fixture",
+  "sha": "21ab7103f2b34513e78e39b705045299820bbd05",
+  "adapterStatus": "draft",
+  "adapter": {
+    "schemaVersion": 1,
+    "id": "game-unfamiliar-game-fixture",
+    "name": "unfamiliar-game-fixture",
+    "repository": "example/unfamiliar-game-fixture",
+    "source": [],
+    "assets": [],
+    "entrypoints": [
+      "index.html"
+    ],
+    "contentRegistries": [],
+    "saveFixtures": [],
+    "simulationHooks": [],
+    "authority": [
+      "AGENTS.md"
+    ],
+    "protectedSystems": [],
+    "commands": {
+      "build": [],
+      "test": []
+    },
+    "devices": [],
+    "performance": {},
+    "permissions": {
+      "discovery": "read-only",
+      "executeProjectCommands": false,
+      "commerce": "disabled"
+    }
+  },
+  "audit": {
+    "formatVersion": 1,
+    "scope": "committed tree",
+    "repository": null,
+    "sha": "21ab7103f2b34513e78e39b705045299820bbd05",
+    "branch": "master",
+    "fileCount": 2,
+    "excludedEntries": 0,
+    "extensions": {
+      ".md": 1,
+      ".html": 1
+    },
+    "capabilities": {
+      "authority": {
+        "count": 1,
+        "examples": [
+          "AGENTS.md"
+        ],
+        "detection": "filename candidates"
+      },
+      "continuity": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "regression": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "automation": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "tooling": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "visual": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "content": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "simulation": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "persistence": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "performance": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "mobile": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "native": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "commerce": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "ci": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      },
+      "deployment": {
+        "count": 0,
+        "examples": [],
+        "detection": "filename candidates"
+      }
+    },
+    "manifestStatus": "absent",
+    "manifest": null,
+    "identicalTools": [],
+    "adapter": null
+  },
+  "context": {
+    "formatVersion": 1,
+    "repository": null,
+    "sha": "21ab7103f2b34513e78e39b705045299820bbd05",
+    "topic": "authority",
+    "authority": [
+      "AGENTS.md"
+    ],
+    "protectedSystems": [],
+    "entrypoints": [],
+    "files": [
+      "AGENTS.md"
+    ],
+    "omitted": 0,
+    "commands": {},
+    "interpretation": "Paths and declared commands are review leads. Read authority documents before executing project tools."
+  },
+  "baseline": {
+    "formatVersion": 1,
+    "sha": "21ab7103f2b34513e78e39b705045299820bbd05",
+    "prefix": "",
+    "scanned": 1,
+    "bytes": 47,
+    "skipped": [],
+    "suppressed": 0,
+    "findings": [],
+    "completeWithinLimits": true,
+    "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+  },
+  "recoveredTools": [],
+  "recommendedModules": [
+    "diagnostics"
+  ],
+  "recommendations": "Review authority files, candidate paths and fixture support before adopting a module."
+}

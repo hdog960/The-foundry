@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "repository": "hdog960/The-Foundry",
+  "toolkitVersion": "1.0.0",
+  "branch": "development/toolkit",
+  "commit": "dabb244a580ad1bd19aa724534d73756734b8663",
+  "toolkitVerifiedPercent": 100,
+  "cleanCheckout": true,
+  "remoteHeadMatches": true,
+  "offlineLockedInstall": true,
+  "testsPassed": 66,
+  "testsFailed": 0,
+  "testsSkipped": 0,
+  "campaignChecksPassed": 37,
+  "campaignElapsedMs": 93042,
+  "releaseExit": 0,
+  "releaseReadiness": {
+    "mode": "RELEASE",
+    "testsPassed": true,
+    "missingTools": [],
+    "openPhases": [],
+    "verifiedPercent": 100,
+    "pass": true,
+    "candidate": "dabb244a580ad1bd19aa724534d73756734b8663",
+    "cleanCheckout": true,
+    "exactCandidateCampaignPassed": true,
+    "externalQualification": {
+      "scope": "game-deployment",
+      "pass": false,
+      "gates": [
+        {
+          "id": "physical-android",
+          "name": "Physical Android device qualification",
+          "status": "blocked"
+        },
+        {
+          "id": "physical-ios",
+          "name": "Physical iPhone qualification",
+          "status": "blocked"
+        },
+        {
+          "id": "storekit-sandbox",
+          "name": "App Store Connect StoreKit sandbox",
+          "status": "blocked"
+        },
+        {
+          "id": "play-billing-sandbox",
+          "name": "Google Play Billing licensed tester",
+          "status": "blocked"
+        },
+        {
+          "id": "rewarded-ad-provider",
+          "name": "Designated rewarded-ad provider and server verification",
+          "status": "blocked"
+        }
+      ]
+    }
+  },
+  "liveHandoffResume": true,
+  "gameCheckoutsClean": 8,
+  "unfamiliarProjectOnboardingPassed": true
+}

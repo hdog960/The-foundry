@@ -1,0 +1,16 @@
+{
+  "source": "GitHub Advisory Database",
+  "scope": "Reviewed, active advisories affecting exact locked npm versions",
+  "commit": "dabb244a580ad1bd19aa724534d73756734b8663",
+  "checkedAt": "2026-12-04T19:59:36Z",
+  "dependencies": [
+    "ajv@8.20.0",
+    "fast-deep-equal@3.1.3",
+    "fast-uri@3.1.9",
+    "json-schema-traverse@1.0.0",
+    "playwright-core@1.65.2",
+    "require-from-string@2.0.2",
+    "typescript@5.8.3"
+  ],
+  "advisories": []
+}
