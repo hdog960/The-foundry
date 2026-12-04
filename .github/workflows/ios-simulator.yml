@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: foundry-ios-pilot
+  group: foundry-ios-candidate-pilot
   cancel-in-progress: true
 jobs:
   simulator:
@@ -34,6 +34,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ./node_modules/.bin/cap add ios --packagemanager SPM
       - name: Compile for iOS Simulator
+        timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail
@@ -41,15 +42,15 @@ jobs:
           xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
           SIM_ID=$(node -e 'const j=require(process.argv[1]); for (const row of Object.entries(j.devices).reverse()) if(row[0].includes(".iOS-")) { const match=row[1].find(x=>x.isAvailable && x.name.startsWith("iPhone")); if (match) {console.log(match.udid);process.exit(0);} } process.exit(1);' "$RUNNER_TEMP/devices.json")
           echo "SIM_ID=$SIM_ID" >> "$GITHUB_ENV"
-          xcrun simctl boot "$SIM_ID"
-          xcodebuild -project "$RUNNER_TEMP/shell/ios/App/App.xcodeproj" -scheme App -configuration Debug -sdk iphonesimulator -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO -quiet build
+          xcodebuild -project "$RUNNER_TEMP/shell/ios/App/App.xcodeproj" -scheme App -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO build
       - name: Install, launch and capture the simulator
+        timeout-minutes: 7
         shell: bash
         run: |
           set -euo pipefail
+          xcrun simctl boot "$SIM_ID"
           xcrun simctl bootstatus "$SIM_ID" -b
           APP="$RUNNER_TEMP/derived/Build/Products/Debug-iphonesimulator/App.app"
-          xcrun simctl status_bar "$SIM_ID" override --time 09:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
           xcrun simctl install "$SIM_ID" "$APP"
           xcrun simctl launch "$SIM_ID" com.example.foundryios
           sleep 5
