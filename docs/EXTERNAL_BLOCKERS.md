@@ -2,9 +2,9 @@
 
 ## Mobile
 
-The locked FoldFarer shell compiled as an Android debug APK and passed offline first launch, actual direction input, background return, force-stop/relaunch and progression preservation on the API 37 Pixel 6 emulator. Evidence distinguishes WebView emulation from physical hardware. The public Foundry repository has an isolated iOS simulator qualification run that uses the free standard Xcode 27 runner.
+The locked FoldFarer shell compiled as an Android debug APK and passed offline first launch, actual direction input, background return, force-stop/relaunch and progression preservation on the API 37 Pixel 6 emulator. Evidence distinguishes WebView emulation from physical hardware. The pinned iOS simulator app compiled on the free standard Xcode 27 runner. The simulator launch is checked separately from compilation.
 
-The remaining device gate needs access to physical Android and iPhone test devices, or an authorized test operator on those devices. A debug Android install uses explicit device selection. iPhone development signing needs a paired compatible device with Developer Mode, a supported Xcode host, and an authorized Apple development team. Distribution and TestFlight need their separate account roles, identifiers and owner approval. [Android device setup](https://developer.android.com/studio/run/device) · [Apple device testing](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) · [iOS simulator pilot](https://github.com/hdog960/The-foundry/actions/runs/47382686700)
+The remaining device gate needs access to physical Android and iPhone test devices, or an authorized test operator on those devices. A debug Android install uses explicit device selection. iPhone development signing needs a paired compatible device with Developer Mode, a supported Xcode host, and an authorized Apple development team. Distribution and TestFlight need their separate account roles, identifiers and owner approval. [Android device setup](https://developer.android.com/studio/run/device) · [Apple device testing](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) · [iOS simulator pilot](https://github.com/hdog960/The-foundry/actions/runs/47384239392)
 
 ## Commerce
 

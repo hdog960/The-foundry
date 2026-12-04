@@ -107,8 +107,13 @@ async function main() {
       const campaign = values.campaign && readJSON(values.campaign);
       gate.candidate = candidate.sha;
       gate.cleanCheckout = cleanCheckout(candidate);
-      gate.exactCandidateCampaignPassed = Boolean(campaign?.candidate === candidate.sha && campaign.pass &&
-        campaign.checks?.length >= 25 && campaign.checks.every(check=>check.pass));
+      gate.exactCandidateCampaignPassed = Boolean(campaign?.formatVersion === 1 && campaign.candidate === candidate.sha &&
+        campaign.pass === true && Array.isArray(campaign.pins) && campaign.pins.length === 8 &&
+        new Set(campaign.pins.map(pin=>pin.name)).size === 8 &&
+        campaign.pins.every(pin=>pin.pass === true && pin.revision === pin.expected) &&
+        Array.isArray(campaign.checks) && campaign.checks.length >= 35 &&
+        new Set(campaign.checks.map(check=>check.id)).size === campaign.checks.length &&
+        campaign.checks.every(check=>check.pass === true && check.exitCode === check.expectedExit));
       gate.pass &&= gate.cleanCheckout && gate.exactCandidateCampaignPassed;
       process.exitCode = gate.pass ? 0 : 1;
       return gate;
