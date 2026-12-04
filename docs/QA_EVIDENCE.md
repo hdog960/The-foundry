@@ -24,3 +24,13 @@ The selected FoldFarer scenario reproduced three historical failures and three p
 ## Content, visual and simulation increment
 
 Runegrave runtime confirmed 25 authored rooms, eight relics and six enemy types in the normalized import. The route runner observed every authored room and matched the replay for 2,000 seeds. The atlas pilots produced 11 Primal Knight emblems and 32 Veilward sprites with eight animation previews. All fourteen tests passed with Chromium and Pillow enabled before these modules were staged. See CONTENT_AND_VISUAL.md and the evidence directory.
+
+## Latest pilot evidence
+
+- The Bit Bazaar actual browser catalog produced 180 decorations, 180 distinct PNG previews and 232 unique mount positions without uncaught errors. The original historical persistence fixture passed its eight reported checks using synthetic storage.
+- Hearth and Harbor passed 560 accelerated days and 20 save round trips. The 9,000-day stress request stopped at day 8,405 after detecting a capped age milestone.
+- FoldFarer tablet layout passed. Four phone profiles reported the journal target below the configured 30 CSS pixel floor. Capacitor generated Android and iOS project sources and each contained nine matching offline asset hashes.
+- Offline commerce passed 11 transaction fixture observations, 24 seasonal boundaries and three pinned source audits. No store or ad-provider sandbox ran.
+- FAST, FULL and RELEASE entrypoints distinguish targeted checks, the complete local suite and open qualification gates. The local release gate stays closed.
+
+The integrated release preflight executed 35 tests with zero failures or skips. The readiness command correctly returned exit 1 for the eight open phases. Exact committed-head results are recorded in the qualification receipt.

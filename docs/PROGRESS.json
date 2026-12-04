@@ -41,19 +41,19 @@
       "name": "Persistence Guardian",
       "weight": 10,
       "verifiedPoints": 0,
-      "status": "open"
+      "status": "partial"
     },
     {
       "name": "Mobile Workshop",
       "weight": 15,
       "verifiedPoints": 0,
-      "status": "open"
+      "status": "partial"
     },
     {
       "name": "Commerce Engine",
       "weight": 15,
       "verifiedPoints": 0,
-      "status": "open"
+      "status": "partial"
     },
     {
       "name": "Development Command System",
@@ -69,7 +69,15 @@
     "docs/QA_EVIDENCE.md",
     "evidence/foldfarer-act/runs.json",
     "evidence/runegrave-simulation.json",
-    "evidence/visual-pilots.json"
+    "evidence/visual-pilots.json",
+    "evidence/bit-bazaar-content.json",
+    "evidence/bit-bazaar-persistence.json",
+    "evidence/hearth-aging-560.json",
+    "evidence/hearth-aging-9000.json",
+    "evidence/mobile/foldfarer-layout.json",
+    "evidence/mobile/foldfarer-native.json",
+    "evidence/commerce/purchase-sandbox.json",
+    "evidence/commerce/season-boundaries.json"
   ],
   "nextOwner": "Sol"
 }

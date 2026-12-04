@@ -1,0 +1,179 @@
+{
+  "plan": {
+    "app": "foundry-demo",
+    "mode": "sandbox",
+    "products": [
+      {
+        "id": "wardrobe",
+        "kind": "cosmetic",
+        "title": "Demo Wardrobe",
+        "description": "Fictional cosmetic bundle for qualification.",
+        "entitlements": [
+          "wardrobe"
+        ],
+        "storeIds": {
+          "app-store": "foundry.demo.wardrobe",
+          "google-play": "foundry.demo.wardrobe"
+        },
+        "proposedPrice": {
+          "minorUnits": 499,
+          "currency": "USD"
+        }
+      }
+    ]
+  },
+  "account": "demo-account",
+  "assertions": {
+    "pending": {
+      "app": "foundry-demo",
+      "account": "demo-account",
+      "store": "app-store",
+      "sku": "foundry.demo.wardrobe",
+      "transaction": "T01",
+      "environment": "sandbox",
+      "revision": 1,
+      "status": "pending"
+    },
+    "bought": {
+      "app": "foundry-demo",
+      "account": "demo-account",
+      "store": "app-store",
+      "sku": "foundry.demo.wardrobe",
+      "transaction": "T01",
+      "environment": "sandbox",
+      "revision": 2,
+      "status": "purchased"
+    },
+    "refunded": {
+      "app": "foundry-demo",
+      "account": "demo-account",
+      "store": "app-store",
+      "sku": "foundry.demo.wardrobe",
+      "transaction": "T01",
+      "environment": "sandbox",
+      "revision": 3,
+      "status": "refunded"
+    },
+    "cancelled": {
+      "app": "foundry-demo",
+      "account": "demo-account",
+      "store": "app-store",
+      "sku": "foundry.demo.wardrobe",
+      "transaction": "T02",
+      "environment": "sandbox",
+      "revision": 1,
+      "status": "cancelled"
+    },
+    "failed": {
+      "app": "foundry-demo",
+      "account": "demo-account",
+      "store": "app-store",
+      "sku": "foundry.demo.wardrobe",
+      "transaction": "T03",
+      "environment": "sandbox",
+      "revision": 1,
+      "status": "failed"
+    }
+  },
+  "steps": [
+    {
+      "kind": "transaction",
+      "assertion": "pending",
+      "expected": {
+        "result": "applied",
+        "entitlements": []
+      }
+    },
+    {
+      "kind": "transaction",
+      "assertion": "pending",
+      "expected": {
+        "result": "duplicate",
+        "entitlements": []
+      }
+    },
+    {
+      "kind": "transaction",
+      "assertion": "bought",
+      "expected": {
+        "result": "applied",
+        "entitlements": [
+          "wardrobe"
+        ]
+      }
+    },
+    {
+      "kind": "transaction",
+      "assertion": "forged",
+      "expected": {
+        "result": "verification-failed",
+        "entitlements": [
+          "wardrobe"
+        ]
+      }
+    },
+    {
+      "kind": "offline-view",
+      "expected": {
+        "result": "cached",
+        "entitlements": [
+          "wardrobe"
+        ]
+      }
+    },
+    {
+      "kind": "restart",
+      "restore": [
+        "bought"
+      ],
+      "expected": {
+        "result": "restarted",
+        "entitlements": [
+          "wardrobe"
+        ]
+      }
+    },
+    {
+      "kind": "transaction",
+      "assertion": "refunded",
+      "expected": {
+        "result": "applied",
+        "entitlements": []
+      }
+    },
+    {
+      "kind": "transaction",
+      "assertion": "bought",
+      "expected": {
+        "result": "stale",
+        "entitlements": []
+      }
+    },
+    {
+      "kind": "transaction",
+      "assertion": "cancelled",
+      "expected": {
+        "result": "applied",
+        "entitlements": []
+      }
+    },
+    {
+      "kind": "transaction",
+      "assertion": "failed",
+      "expected": {
+        "result": "applied",
+        "entitlements": []
+      }
+    },
+    {
+      "kind": "restart",
+      "restore": [
+        "refunded"
+      ],
+      "expected": {
+        "result": "restarted",
+        "entitlements": []
+      }
+    }
+  ]
+}

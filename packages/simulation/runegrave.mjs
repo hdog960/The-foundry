@@ -36,7 +36,7 @@ export async function run(args) {
       '--permission','--allow-fs-read='+worker,'--allow-fs-read='+work,
       '--max-old-space-size=192',worker,work,seedPrefix,rawRuns
     ],{timeout:20000,windowsHide:true,maxBuffer:1024*1024,env:Object.fromEntries(
-      Object.entries(process.env).filter(([name])=>!/^node_/i.test(name))
+      Object.entries(process.env).filter(([name])=>/^(SystemRoot|windir|Temp|Tmp)$/i.test(name))
     )});
     return {...JSON.parse(subprocess.stdout),
       inputBlobs:Object.fromEntries(reviewedFiles.map(path=>[path,snap.files.get(path).hash]))};

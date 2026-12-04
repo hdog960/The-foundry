@@ -1,0 +1,176 @@
+{
+  "profileVersion": 1,
+  "namespace": "example-save",
+  "namespaceField": "namespace",
+  "versionField": "version",
+  "currentVersion": 3,
+  "versions": {
+    "1": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "namespace",
+          "version",
+          "coins",
+          "items"
+        ],
+        "properties": {
+          "namespace": {
+            "const": "example-save"
+          },
+          "version": {
+            "const": 1
+          },
+          "coins": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "identifiers": [
+        {
+          "path": [
+            "items"
+          ],
+          "key": null
+        }
+      ],
+      "next": {
+        "to": 2,
+        "rename": [
+          {
+            "from": "coins",
+            "to": "balance"
+          }
+        ],
+        "preserve": [
+          {
+            "from": [
+              "coins"
+            ],
+            "to": [
+              "balance"
+            ]
+          },
+          {
+            "from": [
+              "items"
+            ],
+            "to": [
+              "items"
+            ]
+          }
+        ]
+      }
+    },
+    "2": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "namespace",
+          "version",
+          "balance",
+          "items"
+        ],
+        "properties": {
+          "namespace": {
+            "const": "example-save"
+          },
+          "version": {
+            "const": 2
+          },
+          "balance": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "identifiers": [
+        {
+          "path": [
+            "items"
+          ],
+          "key": null
+        }
+      ],
+      "next": {
+        "to": 3,
+        "defaults": {
+          "machineryLevel": 0
+        },
+        "preserve": [
+          {
+            "from": [
+              "balance"
+            ],
+            "to": [
+              "balance"
+            ]
+          },
+          {
+            "from": [
+              "items"
+            ],
+            "to": [
+              "items"
+            ]
+          }
+        ]
+      }
+    },
+    "3": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "namespace",
+          "version",
+          "balance",
+          "items",
+          "machineryLevel"
+        ],
+        "properties": {
+          "namespace": {
+            "const": "example-save"
+          },
+          "version": {
+            "const": 3
+          },
+          "balance": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "machineryLevel": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "identifiers": [
+        {
+          "path": [
+            "items"
+          ],
+          "key": null
+        }
+      ]
+    }
+  }
+}

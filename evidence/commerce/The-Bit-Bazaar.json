@@ -1,0 +1,17 @@
+{
+  "scope": "read-only project discovery",
+  "commerceMode": "disabled",
+  "repository": "hdog960/The-Bit-Bazaar",
+  "revision": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+  "sources": [
+    {
+      "path": "MASTER_ROADMAP_LOCKED.md",
+      "hash": "f74e2c9198175b7ea7f8361f5aeb195472b8cf9c"
+    },
+    {
+      "path": "QA_AUTOMATION_POLICY.md",
+      "hash": "9a9064a6e36a00bcf4e474b26599b74a594da604"
+    }
+  ],
+  "designReview": "Keep earned-decoration spending and commercial ownership separate, with stable decoration IDs and existing save compatibility."
+}

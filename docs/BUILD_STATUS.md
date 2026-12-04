@@ -20,3 +20,7 @@ FoldFarer historical second-thumb ACT replay is qualified for its two pinned rev
 ## Additional working increments
 
 Phase II, III and IV have pilot capabilities. See CONTENT_AND_VISUAL.md. Standalone fixtures and representative pilots earn no additional phase weight until the broader acceptance criteria pass.
+
+## Pilot qualification at this checkpoint
+
+All toolkit phases now have initial executable commands. Weighted verified completion remains **5%** because every broader phase has remaining acceptance work. FoldFarer and Hearth observations are in DEFECT_REGISTER.md. The Android/iOS staging and commerce sandbox results are local evidence. See CURRENT_HANDOFF.md for the next testable assignment and EXTERNAL_BLOCKERS.md for platform requirements.

@@ -1,0 +1,17 @@
+{
+  "scope": "read-only project discovery",
+  "commerceMode": "disabled",
+  "repository": "hdog960/aether-tactics-dominion",
+  "revision": "a327b2c48ff2f579035de8c0aaefafab7b6fdb36",
+  "sources": [
+    {
+      "path": "DOMINION_ROADMAP.md",
+      "hash": "806b10429c7c0b8f1d9450e0ce62eaade8f2aca4"
+    },
+    {
+      "path": "README.md",
+      "hash": "f9e1eeed7c35f9f6f7ab035dd751afac306ecf5e"
+    }
+  ],
+  "designReview": "Review competitive fairness before proposing any cosmetic mapping or real-money offering."
+}

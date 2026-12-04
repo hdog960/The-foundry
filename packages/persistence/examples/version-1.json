@@ -1,0 +1,12 @@
+{
+  "namespace": "example-save",
+  "version": 1,
+  "coins": 419,
+  "items": [
+    "starter",
+    "second-item"
+  ],
+  "gameSpecificData": {
+    "checkpoint": "town"
+  }
+}

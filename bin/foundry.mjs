@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { realpathSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { originSlug, snapshot } from '../packages/core/snapshot.mjs';
 import { loadAdapter, readJSON } from '../packages/core/adapter.mjs';
 import { audit, context } from '../packages/intelligence/index.mjs';
@@ -13,13 +13,17 @@ import { checkpoint, resume } from '../packages/command/handoff.mjs';
 
 const home = fileURLToPath(new URL('../',import.meta.url));
 const usage = [
-  'doctor', 'test', 'guard <repo> --baseline file', 'audit <repo> [--adapter file]', 'adapter <repo> --adapter file',
+  'doctor', 'test [--mode FAST|FULL|RELEASE] [--base commit]', 'release',
+  'guard <repo> --baseline file', 'audit <repo> [--adapter file]', 'adapter <repo> --adapter file',
   'context <repo> --topic domain [--adapter file]', 'debug <repo> [--scope file-or-directory] [--strict]',
   'checkpoint <repo> --mission file', 'resume <repo> --handoff file --owner id',
   'replay <repo> --scenario foldfarer-second-thumb-act --browser executable [--screenshot new-file.png]',
+  'debug-package <repo> --report replay.json [--adapter file]',
   'content validate <catalog.json>', 'content batch <catalog.json> <drafts.json>',
   'content wiki <catalog.json> [minimum-stage]', 'content import-runegrave <repo>',
-  'visual help', 'simulate runegrave <repo> [seed-prefix] [runs]'
+  'content import-bit-bazaar <repo> <chromium>',
+  'visual help', 'simulate runegrave <repo> [seed-prefix] [runs]', 'simulate hearth <repo> [days]',
+  'saves help', 'mobile help', 'commerce help'
 ];
 async function main() {
   const [cmd,...args] = process.argv.slice(2);
@@ -34,6 +38,12 @@ async function main() {
       if (!inspectCatalog(catalog).pass) throw Error('Imported Runegrave catalog failed validation.');
       return catalog;
     }
+    if (action === 'import-bit-bazaar' && extra) {
+      const { importBitBazaar } = await import('../packages/content/bit-bazaar.mjs');
+      const result = await importBitBazaar(snapshot(realpathSync(resolve(input))),resolve(extra));
+      if (!result.pass) process.exitCode=1;
+      return result;
+    }
     const catalog = readJSON(input);
     if (action === 'validate' && !extra) {
       const report = inspectCatalog(catalog);
@@ -44,23 +54,30 @@ async function main() {
     if (action === 'wiki') return wiki(catalog,extra);
     throw Error('Invalid content arguments. Run foundry help.');
   }
-  if (cmd === 'visual') {
-    const { run } = await import('../packages/visual/cli.mjs');
+  const modules = {
+    visual:()=>import('../packages/visual/cli.mjs'),
+    simulate:()=>import('../packages/simulation/runegrave.mjs'),
+    saves:()=>import('../packages/persistence/cli.mjs'),
+    mobile:()=>import('../packages/mobile/cli.mjs'),
+    commerce:()=>import('../packages/commerce/cli.mjs')
+  };
+  if (cmd === 'simulate' && args[0] === 'hearth' && args.length <= 3) {
+    const { simulateHearth } = await import('../packages/simulation/hearth.mjs');
+    const report = await simulateHearth(args[1],args[2]);
+    if (!report.pass) process.exitCode=1;
+    return report;
+  }
+  if (Object.hasOwn(modules,cmd)) {
+    const { run } = await modules[cmd]();
     const report = await run(args);
     if (report.pass === false) process.exitCode=1;
     return report;
   }
-  if (cmd === 'simulate') {
-    const { run } = await import('../packages/simulation/runegrave.mjs');
-    const report = await run(args);
-    if (report.pass === false) process.exitCode=1;
-    return report;
-  }
-  const flags = {doctor:[],test:[],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic'],debug:['scope','strict'],checkpoint:['mission'],resume:['handoff','owner'],
-    replay:['scenario','browser','screenshot']};
+  const flags = {doctor:[],test:['mode','base'],release:[],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic'],debug:['scope','strict'],checkpoint:['mission'],resume:['handoff','owner'],
+    replay:['scenario','browser','screenshot'],'debug-package':['report','adapter']};
   if (!Object.hasOwn(flags,cmd)) throw Error('Unknown command. Run foundry help.');
   const {positionals,values} = parseArgs({args,allowPositionals:true,options:Object.fromEntries(flags[cmd].map(k => [k,{type:k === 'strict'?'boolean':'string'}]))});
-  if (positionals.length !== (['doctor','test'].includes(cmd)?0:1)) throw Error('Invalid arguments. Run foundry help.');
+  if (positionals.length !== (['doctor','test','release'].includes(cmd)?0:1)) throw Error('Invalid arguments. Run foundry help.');
   if (cmd === 'doctor') {
     const git = spawnSync('git',['--version'],{encoding:'utf8',windowsHide:true});
     const match = /version (\d+)\.(\d+)/.exec(git.stdout ?? '');
@@ -68,9 +85,20 @@ async function main() {
     if (!supported) process.exitCode=1;
     return {node:process.version,git:git.stdout?.trim(),supported,networkRequired:false};
   }
-  if (cmd === 'test') {
-    const test = spawnSync(process.execPath,['--test','tests/*.test.mjs'],{cwd:home,stdio:'inherit',windowsHide:true});
-    process.exitCode = test.status ?? 1; return;
+  if (cmd === 'test' || cmd === 'release') {
+    const { buildTestPlan, releaseGate } = await import('../packages/command/test-plan.mjs');
+    const plan = buildTestPlan(home,{mode:cmd === 'release' ? 'RELEASE' : values.mode,base:values.base});
+    if (values.mode) console.error(JSON.stringify(plan));
+    const result = spawnSync(process.execPath,['--test',...plan.testFiles],{cwd:home,stdio:'inherit',windowsHide:true});
+    process.exitCode = result.status ?? 1;
+    if (plan.selected === 'RELEASE') {
+      const missingTools = ['FOUNDRY_TEST_CHROMIUM','FOUNDRY_PYTHON','FOUNDRY_TEST_FOLDFARER',
+        'FOUNDRY_TEST_RUNEGRAVE','FOUNDRY_TEST_HEARTH'].filter(name=>!process.env[name]);
+      const gate = releaseGate(readJSON(join(home,'docs','PROGRESS.json')),result.status===0,missingTools);
+      process.exitCode = gate.pass ? 0 : 1;
+      return gate;
+    }
+    return;
   }
   const snap = snapshot(realpathSync(resolve(positionals[0])));
   if (cmd === 'replay') {
@@ -84,6 +112,10 @@ async function main() {
     return report;
   }
   const adapter = values.adapter ? loadAdapter(values.adapter,snap) : null;
+  if (cmd === 'debug-package' && values.report) {
+    const { packageReplay } = await import('../packages/diagnostics/package.mjs');
+    return packageReplay(snap,readJSON(values.report),adapter);
+  }
   if (cmd === 'adapter') {
     if (!adapter) throw Error('Supply --adapter file.');
     return {validated:true,id:adapter.id,sha:snap.sha};

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "repository": "hdog960/Hearth-and-harbor",
+  "scope": "adult aging module with synthetic household activity",
+  "requestedDays": 9000,
+  "simulatedDays": 8405,
+  "pass": false,
+  "problem": {
+    "reason": "milestone-count-without-age-progress",
+    "day": 8405,
+    "reported": 1,
+    "advanced": 0,
+    "cappedResidents": [
+      "mabel",
+      "rosie",
+      "oliver",
+      "jun",
+      "bea",
+      "finn"
+    ]
+  },
+  "celebrations": 1800,
+  "duplicateClaimsRejected": 1800,
+  "saveCycles": 300,
+  "residents": {
+    "mabel": {
+      "years": 300,
+      "chapter": "Elder"
+    },
+    "rosie": {
+      "years": 300,
+      "chapter": "Elder"
+    },
+    "oliver": {
+      "years": 300,
+      "chapter": "Elder"
+    },
+    "jun": {
+      "years": 300,
+      "chapter": "Elder"
+    },
+    "bea": {
+      "years": 300,
+      "chapter": "Elder"
+    },
+    "finn": {
+      "years": 300,
+      "chapter": "Elder"
+    }
+  },
+  "endingCoins": 300,
+  "townBonds": {
+    "mabel|rosie": 100,
+    "jun|oliver": 100,
+    "bea|finn": 100
+  },
+  "retainedHistory": 48,
+  "replaySha256": "8063028af65f240554238456b964b3a0f2c40812a01bf3a82bae2ecbaa569197",
+  "revision": "91c534a86aa86b8459e991627f2dcde66e7ffa18",
+  "inputBlob": "ae68e84d93f24667fe602283492b497c7df7ab38"
+}

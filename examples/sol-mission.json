@@ -1,40 +1,43 @@
 {
   "owner": "Sol",
   "assignment": [
-    "Continue the approved Foundry Version 1.0 master roadmap from the qualified foundation."
+    "Continue the approved Foundry Version 1.0 master roadmap."
   ],
   "completed": [
     "Phase 0 foundation",
-    "Core static diagnostic and continuity slices"
+    "FoldFarer historical red/green ACT replay and diagnostic package",
+    "Runegrave and Bit Bazaar content pilots and deterministic local simulations",
+    "Visual, persistence, mobile and offline commerce pilot commands"
   ],
   "remaining": [
-    "Phase I diagnostic runtime, real defect replay and exact-commit campaign",
-    "Phases II through VIII and release qualification"
+    "Complete Phase I release-wide Diagnostic Engine acceptance.",
+    "Complete the independent later-phase integration and Version 1.0 qualification gates."
   ],
   "tests": [
-    "npm test",
-    "node tools/portfolio.mjs <clones-parent>"
+    "node bin/foundry.mjs test",
+    "node bin/foundry.mjs release"
   ],
   "evidence": [
-    "evidence/portfolio.json",
-    "evidence/veilward-protection.json",
-    "evidence/runegrave-source-diagnostics.json",
-    "docs/QA_EVIDENCE.md"
+    "docs/QA_EVIDENCE.md",
+    "docs/CURRENT_HANDOFF.md",
+    "docs/PROGRESS.json"
   ],
   "defects": [
-    "See docs/DEFECT_REGISTER.md"
+    "D-02 FoldFarer phone journal target",
+    "D-03 Hearth & Harbor age-cap milestone"
   ],
   "blockers": [
     "See docs/EXTERNAL_BLOCKERS.md"
   ],
   "next": [
-    "Recover a reviewed browser failure scenario in an isolated FoldFarer or Runegrave copy. Pin launcher inputs, emit replay evidence and regress a genuine defect. Preserve Phase 0 contracts."
+    "Extend Phase I with a reviewed integrated gameplay scenario and replay reduction, then preserve its exact revision evidence.",
+    "Expand real game integrations under the recorded roadmap and evidence limits."
   ],
   "verify": [
     "npm ci --ignore-scripts --no-audit --no-fund",
     "node bin/foundry.mjs test"
   ],
   "rollback": [
-    "Use the exact prior qualified Foundry commit in a separate checkout."
+    "Use the prior qualified Foundry commit in a separate clean checkout."
   ]
 }

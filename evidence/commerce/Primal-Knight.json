@@ -1,0 +1,17 @@
+{
+  "scope": "read-only project discovery",
+  "commerceMode": "disabled",
+  "repository": "hdog960/Primal-Knight",
+  "revision": "684f4233d98ee829006303b6f071daa9c82d3583",
+  "sources": [
+    {
+      "path": "docs/LOCKED_ROADMAP_010_TO_015.md",
+      "hash": "1805c0c49d082d142e26e4b00832d8de5f37c145"
+    },
+    {
+      "path": "tests/progression-economy-cohorts.js",
+      "hash": "c91b4731f6666bfd184395648be1a0810485813d"
+    }
+  ],
+  "designReview": "Keep earned power, existing currencies and permanent gameplay ranks separate from store entitlements."
+}

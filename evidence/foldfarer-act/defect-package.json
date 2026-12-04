@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "repository": "hdog960/Fold-farer",
+  "revision": "048de9b39048c506fd26050553718db346e12bf1",
+  "scenario": "foldfarer-second-thumb-act",
+  "authority": [
+    "docs/00-PROJECT-AUTHORITY.md",
+    "docs/04-PROTECTED-SYSTEMS.md",
+    "docs/CURRENT_HANDOFF.md"
+  ],
+  "protectedSystems": [
+    "Preserve foldfarer.firstfold.0.1 saves, touch movement, landscape combat controls and network-first PWA."
+  ],
+  "knownDefect": "D-01",
+  "reviewedRevisions": {
+    "before": "048de9b39048c506fd26050553718db346e12bf1",
+    "repair": "335b9765e50da6e0f9033cdf89c91924eaa5ec0d"
+  },
+  "source": [
+    "game.js",
+    "styles.css",
+    "index.html"
+  ],
+  "expected": "dialogue opened and movement released on ACT touch-down",
+  "actual": "dialogue stayed closed on ACT touch-down",
+  "pass": false,
+  "browser": {
+    "engine": "chromium",
+    "version": "158.0.8127.89",
+    "mode": "headless touch emulation",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    }
+  },
+  "runtimeErrors": 0,
+  "steps": [
+    "start-from-synthetic-folio-checkpoint",
+    "press-movement-thumb",
+    "movement-confirmed",
+    "press-act-while-movement-held",
+    "observe-before-either-thumb-is-released",
+    "cancel-touch-contacts"
+  ],
+  "reproduce": "node bin/foundry.mjs replay <game-worktree> --scenario foldfarer-second-thumb-act --browser <chromium>"
+}

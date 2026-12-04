@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "namespace": "bit-bazaar-save-v3",
+  "repository": "hdog960/The-Bit-Bazaar",
+  "revision": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+  "pass": true,
+  "historicalNamespaces": [
+    "bit-bazaar-save-v1",
+    "bit-bazaar-save-v3"
+  ],
+  "payloadVersion": 1,
+  "method": "Original game regression on committed bytes copied to a disposable directory with synthetic browser storage and download stubs",
+  "checked": [
+    "fresh, legacy and modern boot",
+    "corrupt-save quarantine with raw byte preservation",
+    "raw backup export",
+    "restoration from a synthetic Files backup",
+    "previous good backup preservation",
+    "canceled reset leaves progress intact",
+    "deliberate double confirmation",
+    "historical app and service-worker source wiring"
+  ],
+  "elapsedMs": 70,
+  "blobIds": {
+    "tests/phase4-v049.test.cjs": "366517daf212ffe5d81220c5750094435e19c0f0",
+    "assets/boot-recovery-v0.49.js": "7fdb3929e453a7e8606def3a5021ed0509a60bba",
+    "assets/save-manager-v0.49.js": "186282eca1366eba30d0db6f61b310e59d3bdc1f",
+    "preview-v0.49.0.html": "5770a2634835ab95fa4e8a24a8527f841c9fe905",
+    "baseline-v0.49.0-lowfx.html": "814b9ac0daca06ab2e07ff0a11d269166103a5d4",
+    "game-v0.49.0.js": "d99f2908a5e52f6a265a35a3c9c474b9dbb5056e",
+    "game-v0.49.0-lowfx.js": "4432ce0e5f1252bc8ce2ddf96aa1a858f64bebb6",
+    "style-v0.49.0.css": "4ff3ab5def0d0261274a0215b677735aab65e673",
+    "sw.js": "5828c75ba92d2fd0f2a129cee8c306b1c3caeb18"
+  }
+}

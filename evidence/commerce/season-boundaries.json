@@ -1,0 +1,180 @@
+{
+  "mode": "offline calendar fixture",
+  "pass": true,
+  "timeZone": "America/Chicago",
+  "checks": [
+    {
+      "id": "fixture-2027-03",
+      "opensAt": "2027-03-01T06:00:00.000Z",
+      "localDate": "2027-03-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-04",
+      "opensAt": "2027-04-01T05:00:00.000Z",
+      "localDate": "2027-04-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-05",
+      "opensAt": "2027-05-01T05:00:00.000Z",
+      "localDate": "2027-05-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-06",
+      "opensAt": "2027-06-01T05:00:00.000Z",
+      "localDate": "2027-06-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-07",
+      "opensAt": "2027-07-01T05:00:00.000Z",
+      "localDate": "2027-07-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-08",
+      "opensAt": "2027-08-01T05:00:00.000Z",
+      "localDate": "2027-08-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-09",
+      "opensAt": "2027-09-01T05:00:00.000Z",
+      "localDate": "2027-09-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-10",
+      "opensAt": "2027-10-01T05:00:00.000Z",
+      "localDate": "2027-10-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-11",
+      "opensAt": "2027-11-01T05:00:00.000Z",
+      "localDate": "2027-11-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2027-12",
+      "opensAt": "2027-12-01T06:00:00.000Z",
+      "localDate": "2027-12-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-01",
+      "opensAt": "2028-01-01T06:00:00.000Z",
+      "localDate": "2028-01-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-02",
+      "opensAt": "2028-02-29T06:00:00.000Z",
+      "localDate": "2028-02-29",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-03",
+      "opensAt": "2028-03-01T06:00:00.000Z",
+      "localDate": "2028-03-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-04",
+      "opensAt": "2028-04-01T05:00:00.000Z",
+      "localDate": "2028-04-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-05",
+      "opensAt": "2028-05-01T05:00:00.000Z",
+      "localDate": "2028-05-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-06",
+      "opensAt": "2028-06-01T05:00:00.000Z",
+      "localDate": "2028-06-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-07",
+      "opensAt": "2028-07-01T05:00:00.000Z",
+      "localDate": "2028-07-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-08",
+      "opensAt": "2028-08-01T05:00:00.000Z",
+      "localDate": "2028-08-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-09",
+      "opensAt": "2028-09-01T05:00:00.000Z",
+      "localDate": "2028-09-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-10",
+      "opensAt": "2028-10-01T05:00:00.000Z",
+      "localDate": "2028-10-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-11",
+      "opensAt": "2028-11-01T05:00:00.000Z",
+      "localDate": "2028-11-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2028-12",
+      "opensAt": "2028-12-01T06:00:00.000Z",
+      "localDate": "2028-12-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2029-01",
+      "opensAt": "2029-01-01T06:00:00.000Z",
+      "localDate": "2029-01-01",
+      "pass": true
+    },
+    {
+      "id": "fixture-2029-02",
+      "opensAt": "2029-02-01T06:00:00.000Z",
+      "localDate": "2029-02-01",
+      "pass": true
+    }
+  ],
+  "closing": {
+    "active": null,
+    "archived": [
+      "fixture-2027-03",
+      "fixture-2027-04",
+      "fixture-2027-05",
+      "fixture-2027-06",
+      "fixture-2027-07",
+      "fixture-2027-08",
+      "fixture-2027-09",
+      "fixture-2027-10",
+      "fixture-2027-11",
+      "fixture-2027-12",
+      "fixture-2028-01",
+      "fixture-2028-02",
+      "fixture-2028-03",
+      "fixture-2028-04",
+      "fixture-2028-05",
+      "fixture-2028-06",
+      "fixture-2028-07",
+      "fixture-2028-08",
+      "fixture-2028-09",
+      "fixture-2028-10",
+      "fixture-2028-11",
+      "fixture-2028-12",
+      "fixture-2029-01",
+      "fixture-2029-02"
+    ]
+  }
+}

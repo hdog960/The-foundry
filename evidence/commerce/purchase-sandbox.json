@@ -1,0 +1,80 @@
+{
+  "scope": "offline mock-provider purchase fixture",
+  "pass": true,
+  "observations": [
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "applied",
+      "entitlements": []
+    },
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "duplicate",
+      "entitlements": []
+    },
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "applied",
+      "entitlements": [
+        "wardrobe"
+      ]
+    },
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "verification-failed",
+      "entitlements": [
+        "wardrobe"
+      ]
+    },
+    {
+      "kind": "offline-view",
+      "pass": true,
+      "result": "cached",
+      "entitlements": [
+        "wardrobe"
+      ]
+    },
+    {
+      "kind": "restart",
+      "pass": true,
+      "result": "restarted",
+      "entitlements": [
+        "wardrobe"
+      ]
+    },
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "applied",
+      "entitlements": []
+    },
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "stale",
+      "entitlements": []
+    },
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "applied",
+      "entitlements": []
+    },
+    {
+      "kind": "transaction",
+      "pass": true,
+      "result": "applied",
+      "entitlements": []
+    },
+    {
+      "kind": "restart",
+      "pass": true,
+      "result": "restarted",
+      "entitlements": []
+    }
+  ]
+}

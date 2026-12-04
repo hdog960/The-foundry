@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "repository": "hdog960/Hearth-and-harbor",
+  "scope": "adult aging module with synthetic household activity",
+  "requestedDays": 560,
+  "simulatedDays": 560,
+  "pass": true,
+  "problem": null,
+  "celebrations": 120,
+  "duplicateClaimsRejected": 120,
+  "saveCycles": 20,
+  "residents": {
+    "mabel": {
+      "years": 20,
+      "chapter": "Elder"
+    },
+    "rosie": {
+      "years": 20,
+      "chapter": "Elder"
+    },
+    "oliver": {
+      "years": 20,
+      "chapter": "Elder"
+    },
+    "jun": {
+      "years": 20,
+      "chapter": "Elder"
+    },
+    "bea": {
+      "years": 20,
+      "chapter": "Elder"
+    },
+    "finn": {
+      "years": 20,
+      "chapter": "Elder"
+    }
+  },
+  "endingCoins": 300,
+  "townBonds": {
+    "mabel|rosie": 40,
+    "jun|oliver": 40,
+    "bea|finn": 40
+  },
+  "retainedHistory": 48,
+  "replaySha256": "e31c7d873c9aca906a07b0bf4c565cfdfa2efa38a29e2eb62d29056c2941babf",
+  "revision": "91c534a86aa86b8459e991627f2dcde66e7ffa18",
+  "inputBlob": "ae68e84d93f24667fe602283492b497c7df7ab38"
+}

@@ -1,0 +1,839 @@
+{
+  "formatVersion": 1,
+  "pass": false,
+  "reports": [
+    {
+      "formatVersion": 1,
+      "scenario": "foldfarer-mobile-compact-landscape",
+      "repository": "hdog960/Fold-farer",
+      "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "inputBlobs": {
+        "index.html": "46de9e5f8ef8d1be5f9416149258287e1ca6d3ce",
+        "styles.css": "0a178eb16e26c87e33a9debb245bb3654c12f038",
+        "game.js": "8b2f0d1f0428b13b724765acfb7d9507408c7857",
+        "manifest.webmanifest": "b26767bf13958fd102594066ccc9608f0c9fe75d",
+        "icon.svg": "525a494b16e3d1d2d16046e4b570781dee18fca0",
+        "icon-192.png": "51c9f81273f154631f22591d16aa47a374647539",
+        "icon-512.png": "a460c044f77a032adfccf187a7d948384f477d5b",
+        "apple-touch-icon.png": "15be41af9299da0481d6198493fbb266cd04e090"
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "158.0.8127.89",
+        "mode": "headless touch emulation",
+        "viewport": {
+          "width": 667,
+          "height": 375
+        }
+      },
+      "expected": "layout and input checks passed",
+      "actual": "touch-target-size #journalButton",
+      "pass": false,
+      "runtimeErrors": 0,
+      "elapsedMs": 1605,
+      "actions": [
+        {
+          "action": "measure-layout",
+          "detail": {
+            "controls": [
+              {
+                "selector": "[data-move=\"up\"]",
+                "box": {
+                  "x": 87.34375,
+                  "y": 232.046875,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"left\"]",
+                "box": {
+                  "x": 50.34375,
+                  "y": 269.046875,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"down\"]",
+                "box": {
+                  "x": 87.34375,
+                  "y": 306.046875,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"right\"]",
+                "box": {
+                  "x": 124.34375,
+                  "y": 269.046875,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#interact",
+                "box": {
+                  "x": 556.65625,
+                  "y": 282.046875,
+                  "width": 60,
+                  "height": 60
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#journalButton",
+                "box": {
+                  "x": 584.75,
+                  "y": 35.796875,
+                  "width": 29,
+                  "height": 29
+                },
+                "hit": true,
+                "labelClipped": false
+              }
+            ],
+            "viewport": {
+              "width": 667,
+              "height": 375
+            },
+            "documentExtent": {
+              "width": 667,
+              "height": 375
+            },
+            "insets": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "issues": [
+              {
+                "rule": "touch-target-size",
+                "selector": "#journalButton",
+                "minimumPx": 30
+              }
+            ]
+          }
+        },
+        {
+          "action": "movement-after-touch-down",
+          "detail": null
+        },
+        {
+          "action": "cancel-movement",
+          "detail": null
+        },
+        {
+          "action": "sample-frame-pacing",
+          "detail": {
+            "domContentLoadedMs": 51.5,
+            "loadMs": 166.39999997615814,
+            "p50FrameMs": 16.700000000000045,
+            "p95FrameMs": 16.899999999999977,
+            "frames": 24
+          }
+        }
+      ],
+      "runtime": {
+        "events": [
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": null,
+            "line": 3
+          },
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": "/game.js",
+            "line": 1015
+          }
+        ],
+        "dropped": 0
+      },
+      "requestSummary": {
+        "events": 4,
+        "dropped": 0,
+        "non200": []
+      }
+    },
+    {
+      "formatVersion": 1,
+      "scenario": "foldfarer-mobile-iphone-safe-area",
+      "repository": "hdog960/Fold-farer",
+      "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "inputBlobs": {
+        "index.html": "46de9e5f8ef8d1be5f9416149258287e1ca6d3ce",
+        "styles.css": "0a178eb16e26c87e33a9debb245bb3654c12f038",
+        "game.js": "8b2f0d1f0428b13b724765acfb7d9507408c7857",
+        "manifest.webmanifest": "b26767bf13958fd102594066ccc9608f0c9fe75d",
+        "icon.svg": "525a494b16e3d1d2d16046e4b570781dee18fca0",
+        "icon-192.png": "51c9f81273f154631f22591d16aa47a374647539",
+        "icon-512.png": "a460c044f77a032adfccf187a7d948384f477d5b",
+        "apple-touch-icon.png": "15be41af9299da0481d6198493fbb266cd04e090"
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "158.0.8127.89",
+        "mode": "headless touch emulation",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      "expected": "layout and input checks passed",
+      "actual": "touch-target-size #journalButton",
+      "pass": false,
+      "runtimeErrors": 0,
+      "elapsedMs": 1528,
+      "actions": [
+        {
+          "action": "measure-layout",
+          "detail": {
+            "controls": [
+              {
+                "selector": "[data-move=\"up\"]",
+                "box": {
+                  "x": 162.84375,
+                  "y": 246.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"left\"]",
+                "box": {
+                  "x": 125.84375,
+                  "y": 283.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"down\"]",
+                "box": {
+                  "x": 162.84375,
+                  "y": 320.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"right\"]",
+                "box": {
+                  "x": 199.84375,
+                  "y": 283.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#interact",
+                "box": {
+                  "x": 655.765625,
+                  "y": 294.359375,
+                  "width": 62.390625,
+                  "height": 62.390625
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#journalButton",
+                "box": {
+                  "x": 686.125,
+                  "y": 35.96875,
+                  "width": 29,
+                  "height": 29
+                },
+                "hit": true,
+                "labelClipped": false
+              }
+            ],
+            "viewport": {
+              "width": 844,
+              "height": 390
+            },
+            "documentExtent": {
+              "width": 844,
+              "height": 390
+            },
+            "insets": {
+              "top": 0,
+              "left": 44,
+              "right": 44,
+              "bottom": 21
+            },
+            "issues": [
+              {
+                "rule": "touch-target-size",
+                "selector": "#journalButton",
+                "minimumPx": 30
+              }
+            ]
+          }
+        },
+        {
+          "action": "movement-after-touch-down",
+          "detail": null
+        },
+        {
+          "action": "cancel-movement",
+          "detail": null
+        },
+        {
+          "action": "sample-frame-pacing",
+          "detail": {
+            "domContentLoadedMs": 50.90000009536743,
+            "loadMs": 163.70000004768372,
+            "p50FrameMs": 16.600000000000136,
+            "p95FrameMs": 16.899999999999977,
+            "frames": 24
+          }
+        }
+      ],
+      "runtime": {
+        "events": [
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": null,
+            "line": 3
+          },
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": "/game.js",
+            "line": 1015
+          }
+        ],
+        "dropped": 0
+      },
+      "requestSummary": {
+        "events": 4,
+        "dropped": 0,
+        "non200": []
+      }
+    },
+    {
+      "formatVersion": 1,
+      "scenario": "foldfarer-mobile-android-gesture-area",
+      "repository": "hdog960/Fold-farer",
+      "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "inputBlobs": {
+        "index.html": "46de9e5f8ef8d1be5f9416149258287e1ca6d3ce",
+        "styles.css": "0a178eb16e26c87e33a9debb245bb3654c12f038",
+        "game.js": "8b2f0d1f0428b13b724765acfb7d9507408c7857",
+        "manifest.webmanifest": "b26767bf13958fd102594066ccc9608f0c9fe75d",
+        "icon.svg": "525a494b16e3d1d2d16046e4b570781dee18fca0",
+        "icon-192.png": "51c9f81273f154631f22591d16aa47a374647539",
+        "icon-512.png": "a460c044f77a032adfccf187a7d948384f477d5b",
+        "apple-touch-icon.png": "15be41af9299da0481d6198493fbb266cd04e090"
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "158.0.8127.89",
+        "mode": "headless touch emulation",
+        "viewport": {
+          "width": 800,
+          "height": 360
+        }
+      },
+      "expected": "layout and input checks passed",
+      "actual": "touch-target-size #journalButton",
+      "pass": false,
+      "runtimeErrors": 0,
+      "elapsedMs": 1524,
+      "actions": [
+        {
+          "action": "measure-layout",
+          "detail": {
+            "controls": [
+              {
+                "selector": "[data-move=\"up\"]",
+                "box": {
+                  "x": 166.859375,
+                  "y": 217.359375,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"left\"]",
+                "box": {
+                  "x": 129.859375,
+                  "y": 254.359375,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"down\"]",
+                "box": {
+                  "x": 166.859375,
+                  "y": 291.359375,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"right\"]",
+                "box": {
+                  "x": 203.859375,
+                  "y": 254.359375,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#interact",
+                "box": {
+                  "x": 612.53125,
+                  "y": 269.765625,
+                  "width": 57.59375,
+                  "height": 57.59375
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#journalButton",
+                "box": {
+                  "x": 638.359375,
+                  "y": 35.640625,
+                  "width": 29,
+                  "height": 29
+                },
+                "hit": true,
+                "labelClipped": false
+              }
+            ],
+            "viewport": {
+              "width": 800,
+              "height": 360
+            },
+            "documentExtent": {
+              "width": 800,
+              "height": 360
+            },
+            "insets": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 24
+            },
+            "issues": [
+              {
+                "rule": "touch-target-size",
+                "selector": "#journalButton",
+                "minimumPx": 30
+              }
+            ]
+          }
+        },
+        {
+          "action": "movement-after-touch-down",
+          "detail": null
+        },
+        {
+          "action": "cancel-movement",
+          "detail": null
+        },
+        {
+          "action": "sample-frame-pacing",
+          "detail": {
+            "domContentLoadedMs": 50.10000002384186,
+            "loadMs": 166.19999992847443,
+            "p50FrameMs": 16.699999999999818,
+            "p95FrameMs": 16.899999999999977,
+            "frames": 24
+          }
+        }
+      ],
+      "runtime": {
+        "events": [
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": null,
+            "line": 3
+          },
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": "/game.js",
+            "line": 1015
+          }
+        ],
+        "dropped": 0
+      },
+      "requestSummary": {
+        "events": 4,
+        "dropped": 0,
+        "non200": []
+      }
+    },
+    {
+      "formatVersion": 1,
+      "scenario": "foldfarer-mobile-tablet-landscape",
+      "repository": "hdog960/Fold-farer",
+      "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "inputBlobs": {
+        "index.html": "46de9e5f8ef8d1be5f9416149258287e1ca6d3ce",
+        "styles.css": "0a178eb16e26c87e33a9debb245bb3654c12f038",
+        "game.js": "8b2f0d1f0428b13b724765acfb7d9507408c7857",
+        "manifest.webmanifest": "b26767bf13958fd102594066ccc9608f0c9fe75d",
+        "icon.svg": "525a494b16e3d1d2d16046e4b570781dee18fca0",
+        "icon-192.png": "51c9f81273f154631f22591d16aa47a374647539",
+        "icon-512.png": "a460c044f77a032adfccf187a7d948384f477d5b",
+        "apple-touch-icon.png": "15be41af9299da0481d6198493fbb266cd04e090"
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "158.0.8127.89",
+        "mode": "headless touch emulation",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        }
+      },
+      "expected": "layout and input checks passed",
+      "actual": "layout and input checks passed",
+      "pass": true,
+      "runtimeErrors": 0,
+      "elapsedMs": 1622,
+      "actions": [
+        {
+          "action": "measure-layout",
+          "detail": {
+            "controls": [
+              {
+                "selector": "[data-move=\"up\"]",
+                "box": {
+                  "x": 99.203125,
+                  "y": 462.9375,
+                  "width": 54.265625,
+                  "height": 54.265625
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"left\"]",
+                "box": {
+                  "x": 42.9375,
+                  "y": 519.203125,
+                  "width": 54.265625,
+                  "height": 54.265625
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"down\"]",
+                "box": {
+                  "x": 99.203125,
+                  "y": 575.46875,
+                  "width": 54.265625,
+                  "height": 54.265625
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"right\"]",
+                "box": {
+                  "x": 155.46875,
+                  "y": 519.203125,
+                  "width": 54.265625,
+                  "height": 54.265625
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#interact",
+                "box": {
+                  "x": 894.03125,
+                  "y": 558.0625,
+                  "width": 87.03125,
+                  "height": 71.671875
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#journalButton",
+                "box": {
+                  "x": 951.046875,
+                  "y": 110.9375,
+                  "width": 44,
+                  "height": 44
+                },
+                "hit": true,
+                "labelClipped": false
+              }
+            ],
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "documentExtent": {
+              "width": 1024,
+              "height": 768
+            },
+            "insets": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 20
+            },
+            "issues": []
+          }
+        },
+        {
+          "action": "movement-after-touch-down",
+          "detail": null
+        },
+        {
+          "action": "cancel-movement",
+          "detail": null
+        },
+        {
+          "action": "sample-frame-pacing",
+          "detail": {
+            "domContentLoadedMs": 49.299999952316284,
+            "loadMs": 171.60000002384186,
+            "p50FrameMs": 16.700000000000045,
+            "p95FrameMs": 17,
+            "frames": 24
+          }
+        }
+      ],
+      "runtime": {
+        "events": [
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": null,
+            "line": 3
+          },
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": "/game.js",
+            "line": 1015
+          }
+        ],
+        "dropped": 0
+      },
+      "requestSummary": {
+        "events": 4,
+        "dropped": 0,
+        "non200": []
+      }
+    },
+    {
+      "formatVersion": 1,
+      "scenario": "foldfarer-mobile-portrait-to-landscape",
+      "repository": "hdog960/Fold-farer",
+      "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "inputBlobs": {
+        "index.html": "46de9e5f8ef8d1be5f9416149258287e1ca6d3ce",
+        "styles.css": "0a178eb16e26c87e33a9debb245bb3654c12f038",
+        "game.js": "8b2f0d1f0428b13b724765acfb7d9507408c7857",
+        "manifest.webmanifest": "b26767bf13958fd102594066ccc9608f0c9fe75d",
+        "icon.svg": "525a494b16e3d1d2d16046e4b570781dee18fca0",
+        "icon-192.png": "51c9f81273f154631f22591d16aa47a374647539",
+        "icon-512.png": "a460c044f77a032adfccf187a7d948384f477d5b",
+        "apple-touch-icon.png": "15be41af9299da0481d6198493fbb266cd04e090"
+      },
+      "browser": {
+        "engine": "chromium",
+        "version": "158.0.8127.89",
+        "mode": "headless touch emulation",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "expected": "layout and input checks passed",
+      "actual": "touch-target-size #journalButton",
+      "pass": false,
+      "runtimeErrors": 0,
+      "elapsedMs": 1738,
+      "actions": [
+        {
+          "action": "orientation-transition",
+          "detail": {
+            "from": "portrait",
+            "to": "landscape",
+            "wasVisible": true,
+            "stillVisible": false
+          }
+        },
+        {
+          "action": "measure-layout",
+          "detail": {
+            "controls": [
+              {
+                "selector": "[data-move=\"up\"]",
+                "box": {
+                  "x": 162.84375,
+                  "y": 246.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"left\"]",
+                "box": {
+                  "x": 125.84375,
+                  "y": 283.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"down\"]",
+                "box": {
+                  "x": 162.84375,
+                  "y": 320.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "[data-move=\"right\"]",
+                "box": {
+                  "x": 199.84375,
+                  "y": 283.75,
+                  "width": 36,
+                  "height": 36
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#interact",
+                "box": {
+                  "x": 655.765625,
+                  "y": 294.359375,
+                  "width": 62.390625,
+                  "height": 62.390625
+                },
+                "hit": true,
+                "labelClipped": false
+              },
+              {
+                "selector": "#journalButton",
+                "box": {
+                  "x": 686.125,
+                  "y": 35.96875,
+                  "width": 29,
+                  "height": 29
+                },
+                "hit": true,
+                "labelClipped": false
+              }
+            ],
+            "viewport": {
+              "width": 844,
+              "height": 390
+            },
+            "documentExtent": {
+              "width": 844,
+              "height": 390
+            },
+            "insets": {
+              "top": 0,
+              "left": 0,
+              "right": 0,
+              "bottom": 0
+            },
+            "issues": [
+              {
+                "rule": "touch-target-size",
+                "selector": "#journalButton",
+                "minimumPx": 30
+              }
+            ]
+          }
+        },
+        {
+          "action": "movement-after-touch-down",
+          "detail": null
+        },
+        {
+          "action": "cancel-movement",
+          "detail": null
+        },
+        {
+          "action": "sample-frame-pacing",
+          "detail": {
+            "domContentLoadedMs": 55.299999952316284,
+            "loadMs": 188.19999992847443,
+            "p50FrameMs": 16.699999999999932,
+            "p95FrameMs": 16.800000000000182,
+            "frames": 24
+          }
+        }
+      ],
+      "runtime": {
+        "events": [
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": null,
+            "line": 3
+          },
+          {
+            "kind": "console",
+            "level": "warning",
+            "path": "/game.js",
+            "line": 1015
+          }
+        ],
+        "dropped": 0
+      },
+      "requestSummary": {
+        "events": 4,
+        "dropped": 0,
+        "non200": []
+      }
+    }
+  ]
+}

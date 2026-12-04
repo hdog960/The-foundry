@@ -1,0 +1,23 @@
+{
+  "app": "foundry-demo",
+  "mode": "disabled",
+  "products": [
+    {
+      "id": "wardrobe",
+      "kind": "cosmetic",
+      "title": "Demo Wardrobe",
+      "description": "Fictional cosmetic bundle for qualification.",
+      "entitlements": [
+        "wardrobe"
+      ],
+      "storeIds": {
+        "app-store": "foundry.demo.wardrobe",
+        "google-play": "foundry.demo.wardrobe"
+      },
+      "proposedPrice": {
+        "minorUnits": 499,
+        "currency": "USD"
+      }
+    }
+  ]
+}

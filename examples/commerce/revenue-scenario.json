@@ -1,0 +1,13 @@
+{
+  "currency": "USD",
+  "players": 1000,
+  "conversionBps": 500,
+  "adParticipationBps": 3000,
+  "purchasesPerPayer": 1,
+  "impressionsPerAdPlayer": 8,
+  "purchaseMinorUnits": 499,
+  "bidPerThousandMinorUnits": 185,
+  "storeFeeBps": 1500,
+  "adFeeBps": 1000,
+  "expensesMinorUnits": 12000
+}

@@ -1,0 +1,487 @@
+{
+  "firstMonth": "2027-03",
+  "timeZone": "America/Chicago",
+  "archiveClaims": true,
+  "releases": [
+    {
+      "id": "fixture-2027-03",
+      "month": "2027-03",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-03"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-03"
+        }
+      ],
+      "premiumEntitlement": "season-2027-03"
+    },
+    {
+      "id": "fixture-2027-04",
+      "month": "2027-04",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-04"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-04"
+        }
+      ],
+      "premiumEntitlement": "season-2027-04"
+    },
+    {
+      "id": "fixture-2027-05",
+      "month": "2027-05",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-05"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-05"
+        }
+      ],
+      "premiumEntitlement": "season-2027-05"
+    },
+    {
+      "id": "fixture-2027-06",
+      "month": "2027-06",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-06"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-06"
+        }
+      ],
+      "premiumEntitlement": "season-2027-06"
+    },
+    {
+      "id": "fixture-2027-07",
+      "month": "2027-07",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-07"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-07"
+        }
+      ],
+      "premiumEntitlement": "season-2027-07"
+    },
+    {
+      "id": "fixture-2027-08",
+      "month": "2027-08",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-08"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-08"
+        }
+      ],
+      "premiumEntitlement": "season-2027-08"
+    },
+    {
+      "id": "fixture-2027-09",
+      "month": "2027-09",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-09"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-09"
+        }
+      ],
+      "premiumEntitlement": "season-2027-09"
+    },
+    {
+      "id": "fixture-2027-10",
+      "month": "2027-10",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-10"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-10"
+        }
+      ],
+      "premiumEntitlement": "season-2027-10"
+    },
+    {
+      "id": "fixture-2027-11",
+      "month": "2027-11",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-11"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-11"
+        }
+      ],
+      "premiumEntitlement": "season-2027-11"
+    },
+    {
+      "id": "fixture-2027-12",
+      "month": "2027-12",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2027-12"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2027-12"
+        }
+      ],
+      "premiumEntitlement": "season-2027-12"
+    },
+    {
+      "id": "fixture-2028-01",
+      "month": "2028-01",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-01"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-01"
+        }
+      ],
+      "premiumEntitlement": "season-2028-01"
+    },
+    {
+      "id": "fixture-2028-02",
+      "month": "2028-02",
+      "day": 29,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-02"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-02"
+        }
+      ],
+      "premiumEntitlement": "season-2028-02"
+    },
+    {
+      "id": "fixture-2028-03",
+      "month": "2028-03",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-03"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-03"
+        }
+      ],
+      "premiumEntitlement": "season-2028-03"
+    },
+    {
+      "id": "fixture-2028-04",
+      "month": "2028-04",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-04"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-04"
+        }
+      ],
+      "premiumEntitlement": "season-2028-04"
+    },
+    {
+      "id": "fixture-2028-05",
+      "month": "2028-05",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-05"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-05"
+        }
+      ],
+      "premiumEntitlement": "season-2028-05"
+    },
+    {
+      "id": "fixture-2028-06",
+      "month": "2028-06",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-06"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-06"
+        }
+      ],
+      "premiumEntitlement": "season-2028-06"
+    },
+    {
+      "id": "fixture-2028-07",
+      "month": "2028-07",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-07"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-07"
+        }
+      ],
+      "premiumEntitlement": "season-2028-07"
+    },
+    {
+      "id": "fixture-2028-08",
+      "month": "2028-08",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-08"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-08"
+        }
+      ],
+      "premiumEntitlement": "season-2028-08"
+    },
+    {
+      "id": "fixture-2028-09",
+      "month": "2028-09",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-09"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-09"
+        }
+      ],
+      "premiumEntitlement": "season-2028-09"
+    },
+    {
+      "id": "fixture-2028-10",
+      "month": "2028-10",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-10"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-10"
+        }
+      ],
+      "premiumEntitlement": "season-2028-10"
+    },
+    {
+      "id": "fixture-2028-11",
+      "month": "2028-11",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-11"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-11"
+        }
+      ],
+      "premiumEntitlement": "season-2028-11"
+    },
+    {
+      "id": "fixture-2028-12",
+      "month": "2028-12",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2028-12"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2028-12"
+        }
+      ],
+      "premiumEntitlement": "season-2028-12"
+    },
+    {
+      "id": "fixture-2029-01",
+      "month": "2029-01",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2029-01"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2029-01"
+        }
+      ],
+      "premiumEntitlement": "season-2029-01"
+    },
+    {
+      "id": "fixture-2029-02",
+      "month": "2029-02",
+      "day": 1,
+      "free": [
+        {
+          "id": "intro",
+          "xp": 100,
+          "reward": "demo-free-2029-02"
+        }
+      ],
+      "premium": [
+        {
+          "id": "bonus",
+          "xp": 200,
+          "reward": "demo-premium-2029-02"
+        }
+      ],
+      "premiumEntitlement": "season-2029-02"
+    }
+  ]
+}
