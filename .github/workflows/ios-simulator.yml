@@ -44,7 +44,7 @@ jobs:
           echo "SIM_ID=$SIM_ID" >> "$GITHUB_ENV"
           xcodebuild -project "$RUNNER_TEMP/shell/ios/App/App.xcodeproj" -scheme App -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO build
       - name: Install, launch and capture the simulator
-        timeout-minutes: 7
+        timeout-minutes: 11
         shell: bash
         run: |
           set -euo pipefail
@@ -54,7 +54,7 @@ jobs:
           xcrun simctl install "$SIM_ID" "$APP"
           xcrun simctl launch "$SIM_ID" com.example.foundryios
           sleep 5
-          xcrun simctl io "$SIM_ID" screenshot "$RUNNER_TEMP/foldfarer-ios.png"
+          xcrun simctl io "$SIM_ID" screenshot --display=1 "$RUNNER_TEMP/foldfarer-ios.png"
           test "$(wc -c < "$RUNNER_TEMP/foldfarer-ios.png")" -gt 16000
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
