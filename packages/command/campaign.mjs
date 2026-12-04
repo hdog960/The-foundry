@@ -28,6 +28,9 @@ export async function runCampaign(home,{root,browser,python,expect}) {
   const add=(id,args,verify,expectedExit=0,script=cli)=>commands.push({id,args,verify,expectedExit,script});
   const yes=report=>report.pass===true;
   add('portfolio-index',[root],report=>report.projects.length===pins.length,0,join(home,'tools','portfolio.mjs'));
+  add('developer-onboarding',['onboard',game('Runegrave'),'--expect',foundry.sha,'--topic','simulation'],report=>
+    report.foundry.sha===foundry.sha && report.adapterStatus==='bundled' && report.adapter.permissions.discovery==='read-only' &&
+    report.baseline.sha===pins.find(pin=>pin.name==='Runegrave').revision && report.recoveredTools.length>0);
   for (const project of pins)
     add('static-entrypoint/'+project.name,['debug',game(project.name),'--scope','index.html','--strict'],
       report=>report.sha===project.revision && report.completeWithinLimits);

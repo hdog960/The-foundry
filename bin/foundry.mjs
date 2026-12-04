@@ -12,8 +12,15 @@ import { protectedAssets } from '../packages/diagnostics/protection.mjs';
 import { checkpoint, cleanCheckout, resume } from '../packages/command/handoff.mjs';
 
 const home = fileURLToPath(new URL('../',import.meta.url));
+function environment() {
+  const git = spawnSync('git',['--version'],{encoding:'utf8',windowsHide:true});
+  const match = /version (\d+)\.(\d+)/.exec(git.stdout ?? '');
+  const supported = process.versions.node.split('.')[0] === '24' && !!match && (+match[1] > 2 || (+match[1] === 2 && +match[2] >= 48));
+  return {node:process.version,git:git.stdout?.trim(),supported,networkRequired:false};
+}
 const usage = [
   'doctor', 'test [--mode FAST|FULL|RELEASE] [--base commit]', 'release [--campaign campaign.json]',
+  'onboard <repo> --expect foundry-sha [--topic domain] [--adapter file]',
   'campaign <portfolio-parent> --browser executable --python executable --expect candidate-sha',
   'guard <repo> --baseline file', 'audit <repo> [--adapter file]', 'adapter <repo> --adapter file',
   'context <repo> --topic domain [--adapter file] [--recent]', 'debug <repo> [--scope file-or-directory] [--strict] [--deep]',
@@ -80,18 +87,16 @@ async function main() {
     if (report.pass === false) process.exitCode=1;
     return report;
   }
-  const flags = {doctor:[],test:['mode','base'],release:['campaign'],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic','recent'],debug:['scope','strict','deep'],checkpoint:['mission'],resume:['handoff','owner'],
+  const flags = {doctor:[],test:['mode','base'],release:['campaign'],onboard:['expect','topic','adapter'],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic','recent'],debug:['scope','strict','deep'],checkpoint:['mission'],resume:['handoff','owner'],
     replay:['scenario','browser','screenshot','engine'],'reduce-replay':['browser'],'debug-package':['report','adapter'],typecheck:['scope','strict'],
     campaign:['browser','python','expect']};
   if (!Object.hasOwn(flags,cmd)) throw Error('Unknown command. Run foundry help.');
   const {positionals,values} = parseArgs({args,allowPositionals:true,options:Object.fromEntries(flags[cmd].map(k => [k,{type:['strict','deep','recent'].includes(k)?'boolean':'string'}]))});
   if (positionals.length !== (['doctor','test','release'].includes(cmd)?0:1)) throw Error('Invalid arguments. Run foundry help.');
   if (cmd === 'doctor') {
-    const git = spawnSync('git',['--version'],{encoding:'utf8',windowsHide:true});
-    const match = /version (\d+)\.(\d+)/.exec(git.stdout ?? '');
-    const supported = process.versions.node.split('.')[0] === '24' && !!match && (+match[1] > 2 || (+match[1] === 2 && +match[2] >= 48));
-    if (!supported) process.exitCode=1;
-    return {node:process.version,git:git.stdout?.trim(),supported,networkRequired:false};
+    const report = environment();
+    if (!report.supported) process.exitCode=1;
+    return report;
   }
   if (cmd === 'test' || cmd === 'release') {
     const { buildTestPlan, qualifyRelease } = await import('../packages/command/test-plan.mjs');
@@ -121,6 +126,17 @@ async function main() {
     const report = await runCampaign(home,{root:positionals[0],...values});
     if (!report.pass) process.exitCode=1;
     return report;
+  }
+  if (cmd === 'onboard') {
+    const runtime = environment();
+    if (!runtime.supported) throw Error('Onboarding requires Node 24 and Git 2.48 or newer.');
+    const foundry = snapshot(realpathSync.native(home));
+    if (foundry.sha !== values.expect || originSlug(foundry.root)?.toLowerCase() !== 'hdog960/the-foundry' || !cleanCheckout(foundry))
+      throw Error('Onboarding requires the clean Foundry checkout at the authenticated --expect SHA.');
+    const { onboardGame } = await import('../packages/command/onboarding.mjs');
+    const game = snapshot(realpathSync.native(resolve(positionals[0])));
+    return {foundry:{sha:foundry.sha,version:readJSON(join(home,'package.json')).version},environment:runtime,
+      ...onboardGame(home,game,values)};
   }
   const snap = snapshot(realpathSync(resolve(positionals[0])));
   if (cmd === 'replay' || cmd === 'reduce-replay') {

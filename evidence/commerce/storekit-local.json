@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "scope": "StoreKit Testing in Xcode with a bundled fictional non-consumable and an app-hosted simulator XCTest target",
-  "status": "partial native simulator evidence",
-  "observedAt": "2026-12-04T19:09:03Z",
+  "status": "local native simulator qualification passed",
+  "observedAt": "2026-12-04T19:56:50Z",
   "fixture": "templates/commerce/storekit-local",
   "checksPlanned": [
     "Xcode-local verified purchase and entitlement recovery before and after finishing",
@@ -86,7 +86,25 @@
       "revision": "8c3c679549964d13aeec16700d485100653135f6",
       "url": "https://github.com/hdog960/The-Foundry/actions/runs/47405192749",
       "runner": "macos-26-intel",
-      "status": "queued following fixture repair"
+      "status": "passed",
+      "job": 145293771170,
+      "xcode": "26.6",
+      "testResults": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          "testDeclinedAskToBuyDoesNotGrantEntitlement",
+          "testPurchaseFinishRestoreAndRefund"
+        ]
+      },
+      "artifact": {
+        "id": 15882830339,
+        "name": "foundry-local-storekit",
+        "sizeInBytes": 34186,
+        "sha256": "65f2c73f3a1aa205a3f00b219e0a743ea0607a79b7d9ad1bb9ed02b7b7b05e5b"
+      }
     }
   ],
   "correctedFixture": {

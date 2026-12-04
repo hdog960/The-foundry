@@ -1,6 +1,6 @@
 # Defect register
 
-No confirmed P0 or P1 defect is open in the exercised foundation scope. No P2 failure is known in an accepted Phase 0 criterion. Unqualified features and external gates remain open in the master roadmap. These observations do not confer release acceptance.
+The release-wide tests and reviewed fixtures have no known unresolved P0, P1 or P2 defect in mandatory toolkit functionality. The remaining game-owned observations are tracked against their source revisions.
 
 | ID | Observation and root cause | Repair and retest |
 |---|---|---|
@@ -10,6 +10,8 @@ No confirmed P0 or P1 defect is open in the exercised foundation scope. No P2 fa
 | F-04 | Windows CRLF normalization could hide a real byte change | Compare raw tracked bytes; CRLF regression passes; clean clone uses explicit LF policy |
 | F-05 | Remote lookup created a stale-check window | Re-read local branch, commit, origin and tracked state after remote verification |
 | F-06 | Runegrave familyArt and landmarkArt appeared to form a runtime cycle because one import only supplied a type | Keep type-only reference validation and exclude the edge from runtime cycles; regression and Runegrave pilot pass |
+| F-07 | Toolkit exit status depended on game deployment prerequisites | Toolkit status derives from the accepted phases, suite, clean checkout and exact campaign. The report retains game deployment evidence. |
+| F-08 | Local StoreKit recovery assertions failed after an injected test transaction | The fixture uses a verified app purchase, separate decline and purchase products, and bounded entitlement reads. Both native tests passed. [Run record](../evidence/commerce/storekit-local.json) |
 
 Use P0 for critical, P1 for major, P2 for meaningful and P3 for minor impact. New records need the exact project commit, reproduction, expected and actual behavior, root cause when known, fix, regression and retest. Keep warning candidates separate until reproduced.
 

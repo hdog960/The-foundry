@@ -25,7 +25,8 @@ test('toolkit release accepts exact local qualification while game deployment ch
   const externalQualification={scope:'game-deployment',pass:false,gates:[{status:'blocked'}]};
   const campaign={formatVersion:1,candidate,pass:true,
     pins:Array.from({length:8},(_,i)=>({name:`game-${i}`,revision:candidate,expected:candidate,pass:true})),
-    checks:Array.from({length:35},(_,i)=>({id:`check-${i}`,exitCode:0,expectedExit:0,pass:true}))};
+    checks:[{id:'developer-onboarding',exitCode:0,expectedExit:0,pass:true},
+      ...Array.from({length:35},(_,i)=>({id:`check-${i}`,exitCode:0,expectedExit:0,pass:true}))]};
   const evidence={candidate,cleanCheckout:true,campaign,externalQualification};
   const gate=qualifyRelease(progress,true,[],evidence);
   assert.equal(gate.pass,true);
@@ -33,6 +34,7 @@ test('toolkit release accepts exact local qualification while game deployment ch
   assert.deepEqual(gate.externalQualification,externalQualification);
   assert.equal(qualifyRelease(progress,true,[],{...evidence,cleanCheckout:false}).pass,false);
   assert.equal(qualifyRelease(progress,true,[],{...evidence,campaign:{...campaign,candidate:'b'.repeat(40)}}).pass,false);
+  assert.equal(qualifyRelease(progress,true,[],{...evidence,campaign:{...campaign,checks:campaign.checks.slice(1)}}).pass,false);
   assert.equal(qualifyRelease(progress,false,[],evidence).pass,false);
 });
 test('FAST selects domain tests for a scoped change and runs FULL for a dirty tree',()=>{

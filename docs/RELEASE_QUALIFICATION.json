@@ -16,7 +16,7 @@
     {
       "id": "storekit-sandbox",
       "status": "blocked",
-      "availableEvidence": "Offline bridge checks passed. The Xcode local fixture confirmed decline without entitlement on iOS Simulator and identified a purchase entitlement recovery failure.",
+      "availableEvidence": "Offline bridge checks and Xcode-local purchase, recovery, refund and pending-decline tests passed. The game-owned App Store Connect sandbox remains unqualified.",
       "requires": "Test app registered in App Store Connect, Sandbox Apple Account and authorized provider verification"
     },
     {

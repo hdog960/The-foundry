@@ -1,20 +1,22 @@
 # The Foundry
 
-The Foundry is a development-only CLI for inspecting game repositories at a known commit. This foundation checkpoint supports repository audits, targeted reading lists, static diagnostics, protected asset checks, and development handoffs. Version 1.0 development continues under the [master assignment](docs/MASTER_ROADMAP.md).
+The Foundry is a reusable development toolkit for games. It provides diagnostics, visual tools, simulation, content production, persistence, mobile preparation, optional commerce infrastructure, and development continuity. Give a future Codex developer the [universal integration prompt](docs/UNIVERSAL_CODEX_INTEGRATION_PROMPT.md) to get started.
 
 ## Install and verify
 
-Use Node 24 and Git 2.48 or newer. Clone the development branch in a dedicated directory. Use a revision you have reviewed and record its full SHA before adoption.
+Use Node 24 and Git 2.48 or newer. Verify the commit in the [stable release](https://github.com/hdog960/The-Foundry/releases/tag/v1.0.0). Clone Foundry outside the game, check out the tag detached, and record its resolved SHA.
 
 ```sh
-git clone --branch development/toolkit https://github.com/hdog960/The-Foundry.git
+git clone https://github.com/hdog960/The-Foundry.git
 cd The-Foundry
+git checkout --detach v1.0.0
+git rev-parse HEAD
 npm ci --ignore-scripts --no-audit --no-fund
 node bin/foundry.mjs doctor
 node bin/foundry.mjs test
 ```
 
-The lockfile pins Ajv, the TypeScript parser and their dependencies. Initial installation needs the npm registry or a populated cache. Use `npm ci --offline --ignore-scripts --no-audit --no-fund` with that cache. All inspection commands work offline. Live remote verification in `resume` requires GitHub. The toolkit has no dependency on any game and games need no runtime changes.
+The lockfile pins Ajv, the TypeScript parser, Playwright Core and their dependencies. Initial installation needs the npm registry or a populated cache. Use `npm ci --offline --ignore-scripts --no-audit --no-fund` with that cache. All inspection commands work offline. Live remote verification in `resume` requires GitHub. The toolkit has no dependency on any game and games need no runtime changes.
 
 ## Use from the Foundry checkout
 
@@ -36,9 +38,11 @@ Start with [architecture and adapter rules](docs/ARCHITECTURE.md), [security bou
 
 Upgrade in a fresh checkout, run the locked install and full foundation test suite, and compare the reports at the same game SHA. Retain the prior checkout until comparison passes. To roll back, invoke the prior checkout's CLI at its recorded SHA. No game files or schemas require migration.
 
-## Universal integration prompt
+## Onboard a game
 
-> Before implementing a game-development utility, read this project's authority documents and the pinned Foundry handoff, run Foundry's read-only audit and relevant context command against the exact game commit, inspect recovered tools and their qualification evidence, and reuse applicable qualified capabilities as optional development dependencies. Preserve the game's protected systems and release authority. Build and test a project-specific utility when the existing tools cannot meet the requirement, then record the gap and evidence for future reuse.
+Run `node bin/foundry.mjs onboard <game-root> --expect <foundry-sha> --topic debugging` after the locked install. Use the SHA you verified from the release tag.
+
+Onboarding checks the environment and builds a read-only inventory, list of authority documents, reuse leads and static baseline. Known projects can use a bundled adapter. Unfamiliar GitHub repositories get a draft adapter in the report, and other origins get generic discovery. Review a draft before saving it outside the game. Run `node bin/foundry.mjs adapter <game-root> --adapter <sidecar>` to validate it. [Copy the integration prompt](docs/UNIVERSAL_CODEX_INTEGRATION_PROMPT.md)
 
 ## Historical browser replay
 

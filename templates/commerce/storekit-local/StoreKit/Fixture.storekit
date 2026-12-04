@@ -16,6 +16,21 @@
       "productID": "com.example.foundry.storekit.fixture.overlay",
       "referenceName": "Fixture Overlay",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "5518103666",
+      "localizations": [
+        {
+          "description": "A test-only overlay for declined Ask to Buy requests.",
+          "displayName": "Pending Fixture Overlay",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.example.foundry.storekit.fixture.pending-overlay",
+      "referenceName": "Pending Fixture Overlay",
+      "type": "NonConsumable"
     }
   ],
   "settings": {
