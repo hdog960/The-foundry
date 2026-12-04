@@ -1,3 +1,14 @@
 # Defect register
 
-P0 indicates critical data loss or security failure, P1 a major failure, P2 a meaningful defect, P3 a minor issue. Record project, revision, scenario, expected and actual results, cause, fix and regression evidence. Static candidates require reproduction before classification as game defects.
+No confirmed P0 or P1 defect is open in the exercised foundation scope. No P2 failure is known in an accepted Phase 0 criterion. Unqualified features and external gates remain open in the master roadmap. These observations do not confer release acceptance.
+
+| ID | Observation and root cause | Repair and retest |
+|---|---|---|
+| F-01 | Handoff generation failed because diff-tree rejected a combined short option | Split arguments; checkpoint and live resume passed |
+| F-02 | Review identified ambiguous Git root selection and inherited environment routing | Require the worktree root, isolate Git variables; subdirectory and redirected-environment regressions pass |
+| F-03 | A sidecar could be attributed to an unverifiable origin; native JSON errors could echo input | Reject unsupported origin, redact JSON parse errors; boundary regressions pass |
+| F-04 | Windows CRLF normalization could hide a real byte change | Compare raw tracked bytes; CRLF regression passes; clean clone uses explicit LF policy |
+| F-05 | Remote lookup created a stale-check window | Re-read local branch, commit, origin and tracked state after remote verification |
+| F-06 | Runegrave familyArt and landmarkArt appeared to form a runtime cycle because one import only supplied a type | Keep type-only reference validation and exclude the edge from runtime cycles; regression and Runegrave pilot pass |
+
+Use P0 for critical, P1 for major, P2 for meaningful and P3 for minor impact. New records need the exact project commit, reproduction, expected and actual behavior, root cause when known, fix, regression and retest. Keep warning candidates separate until reproduced.

@@ -1,0 +1,18 @@
+# Qualification evidence · 2026-12-04
+
+Tested implementation commit `9a12f587ee09a76ce7ce5688a998d8a4f43f03f7` on Windows with Node v24.22.1 and Git 2.56.0.windows.2. The authenticated GitHub connector successfully read each portfolio README. Full tree scans were made from separate pinned clones. The existing Foundry main branch originally contained only README.md at `6f4b90b24261d2571d95d6816466dea3e927fa85`.
+
+| Check | Observed result |
+|---|---|
+| Fresh single-branch clone and npm ci --offline --ignore-scripts --no-audit --no-fund | Six packages installed from the populated local cache |
+| node bin/foundry.mjs test | 9 passed, 0 failed, 0 skipped |
+| Deliberate isolated defects | Syntax, malformed JSON, missing page resource, unresolved relative import, undeclared package, cycle and redacted credential candidate all detected |
+| Forbidden work | Non-root input, redirected Git environment, stale path, unsupported contract, changing owner/branch/SHA and dirty files covered in regression suites |
+| Repeat portfolio audit | Same reports for all eight pins after excluding wall-clock timings |
+| Veilward protection | 4 of 4 existing locked assets match. Fixture also covers changed and missing blobs |
+| Runegrave static source scan | 85 files, 406,303 bytes, zero skipped files or findings after fixing the type-only cycle false positive |
+| Live resume | Generated a checkpoint outside the source tree, then verified the clean fresh clone against the actual remote branch at 9a12f587ee09a76ce7ce5688a998d8a4f43f03f7 |
+
+For independent reproduction, clone each game into sibling directories named after its repository and check out its exact SHA from [the matrix](COMPATIBILITY_MATRIX.md). Use the CLI examples in the README. The foundation suites create disposable fixture repositories under the system temp directory. Browser gameplay, store transactions, native builds, real devices, release-wide fuzzing and a genuine game defect replay have no passing evidence at this checkpoint.
+
+Exact-head verification for the documentation-inclusive transition is recorded by the accompanying checkpoint and verification receipt outside Git. A commit cannot embed its own SHA.

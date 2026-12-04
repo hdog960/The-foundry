@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "asOf": "2026-12-04",
+  "repository": "hdog960/The-Foundry",
+  "branch": "development/toolkit",
+  "qualifiedImplementationSha": "9a12f587ee09a76ce7ce5688a998d8a4f43f03f7",
+  "overallVerifiedPercent": 5,
+  "method": "Only whole master-roadmap phase acceptance gates earn weight at this checkpoint. Partial implementations are described separately.",
+  "phases": [
+    {
+      "name": "Foundation and portfolio audit",
+      "weight": 5,
+      "verifiedPoints": 5,
+      "status": "accepted"
+    },
+    {
+      "name": "Diagnostic Engine",
+      "weight": 15,
+      "verifiedPoints": 0,
+      "status": "partial"
+    },
+    {
+      "name": "Visual Forge",
+      "weight": 10,
+      "verifiedPoints": 0,
+      "status": "open"
+    },
+    {
+      "name": "Simulation Engine",
+      "weight": 10,
+      "verifiedPoints": 0,
+      "status": "open"
+    },
+    {
+      "name": "Content Factory",
+      "weight": 15,
+      "verifiedPoints": 0,
+      "status": "open"
+    },
+    {
+      "name": "Persistence Guardian",
+      "weight": 10,
+      "verifiedPoints": 0,
+      "status": "open"
+    },
+    {
+      "name": "Mobile Workshop",
+      "weight": 15,
+      "verifiedPoints": 0,
+      "status": "open"
+    },
+    {
+      "name": "Commerce Engine",
+      "weight": 15,
+      "verifiedPoints": 0,
+      "status": "open"
+    },
+    {
+      "name": "Development Command System",
+      "weight": 5,
+      "verifiedPoints": 0,
+      "status": "partial"
+    }
+  ],
+  "externalEvidence": [
+    "evidence/portfolio.json",
+    "evidence/veilward-protection.json",
+    "evidence/runegrave-source-diagnostics.json",
+    "docs/QA_EVIDENCE.md"
+  ],
+  "nextOwner": "Sol"
+}

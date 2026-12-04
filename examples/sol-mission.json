@@ -1,0 +1,40 @@
+{
+  "owner": "Sol",
+  "assignment": [
+    "Continue the approved Foundry Version 1.0 master roadmap from the qualified foundation."
+  ],
+  "completed": [
+    "Phase 0 foundation",
+    "Core static diagnostic and continuity slices"
+  ],
+  "remaining": [
+    "Phase I diagnostic runtime, real defect replay and exact-commit campaign",
+    "Phases II through VIII and release qualification"
+  ],
+  "tests": [
+    "npm test",
+    "node tools/portfolio.mjs <clones-parent>"
+  ],
+  "evidence": [
+    "evidence/portfolio.json",
+    "evidence/veilward-protection.json",
+    "evidence/runegrave-source-diagnostics.json",
+    "docs/QA_EVIDENCE.md"
+  ],
+  "defects": [
+    "See docs/DEFECT_REGISTER.md"
+  ],
+  "blockers": [
+    "See docs/EXTERNAL_BLOCKERS.md"
+  ],
+  "next": [
+    "Recover a reviewed browser failure scenario in an isolated FoldFarer or Runegrave copy. Pin launcher inputs, emit replay evidence and regress a genuine defect. Preserve Phase 0 contracts."
+  ],
+  "verify": [
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "node bin/foundry.mjs test"
+  ],
+  "rollback": [
+    "Use the exact prior qualified Foundry commit in a separate checkout."
+  ]
+}
