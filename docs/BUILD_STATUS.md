@@ -1,26 +1,17 @@
-# Foundation checkpoint · 2026-12-04
+# The Foundry qualification status · 2026-12-04
 
-**5% of the weighted Version 1.0 assignment has passed its acceptance gate.** Phase 0 earned its five points. Static diagnostics and developer handoffs have executable coverage; Phases I and VIII retain their full remaining weight until their broader gates pass.
+**70% of weighted phase acceptance is verified.** Phases 0, I, II, III, IV, V and VIII met their representative acceptance criteria in the tracked evidence. Mobile Workshop and Commerce Engine retain 15 points each. The local release preflight and campaign have separate exact-commit receipts; a passed suite does not award physical-device or provider qualification.
 
-| Phase 0 criterion | Evidence |
-|---|---|
-| Functioning repository and CLI | Existing Foundry remote, isolated development branch, revision 9a12f587ee09a76ce7ce5688a998d8a4f43f03f7, working command entrypoints |
-| Authenticated portfolio access | GitHub installation for hdog960, successful connected README reads for all eight games, pinned local trees |
-| Reuse inventory | 3,570 regular files, eight manifests/sidecars for discovery, 18 reviewed tool or authority candidates and their Git blob IDs |
-| Adapter contract | Versioned JSON Schema, origin and path checks, explicit inert commands and read-only permissions |
-| Foundational tests | Nine passing automated tests in a fresh clone, offline lockfile install, identical inventory contents on replay |
-| Continuity | Fresh clone verified owner, exact branch and SHA with live GitHub using the generated handoff |
+| Phase | Points | Acceptance evidence |
+| --- | ---: | --- |
+| Foundation and portfolio audit | 5 / 5 | Authenticated discovery of all eight game repositories, pinned adapter and committed-tree audits, CLI contract and foundation tests |
+| Diagnostic Engine | 15 / 15 | Synthetic fault coverage, historical FoldFarer red/green replay and reduction, protected source package, actual campaign with save/reload, Runegrave semantic scan and a release-wide local campaign |
+| Visual Forge | 10 / 10 | Primal Knight menu and Veilward character workflows, equivalent atlas and preview bytes with 72% and 93% fewer repeated authoring inputs, image and audio tests |
+| Simulation Engine | 10 / 10 | Deterministic Runegrave routes and combat, Dominion transport and game authority, Primal earned economy and Hearth multi-year saves, with known failures preserved |
+| Content Factory | 15 / 15 | Versioned batch tools, dialogue and locale validation, runtime Bit Bazaar catalog, isolated Runegrave authored rooms that compiled and played through engine checks, source-backed completeness and wiki filtering |
+| Persistence Guardian | 10 / 10 | Corruption and concurrent publication fixtures, pinned Bit Bazaar v1/v3 historical and real browser verification, FoldFarer offline cache interruption and save continuity |
+| Mobile Workshop | 0 / 15 | Actual browser and Android native emulator results available. Physical-device, lifecycle and signing/packaging gates stay open. |
+| Commerce Engine | 0 / 15 | Three restart-safe game-specific local sandbox pilots. Authorized StoreKit, Play Billing and test-ad provider acceptance stays open. |
+| Development Command System | 5 / 5 | A new session independently cloned, installed and resumed the exact live branch from the tracked handoff. FAST/FULL/RELEASE coverage, reusable skills and exact-commit receipts are implemented. |
 
-Implementation revision **9a12f587ee09a76ce7ce5688a998d8a4f43f03f7**. The transition commit adds the instructions and evidence ledger. Its own exact SHA is returned by `git rev-parse HEAD` and recorded in the external checkpoint receipt. No golden-master tag has been issued. See [progress](PROGRESS.json), [scope](MASTER_ROADMAP.md) and [handoff](CURRENT_HANDOFF.md).
-
-## Current Phase I increment
-
-FoldFarer historical second-thumb ACT replay is qualified for its two pinned revisions. Chromium fixture and CLI regressions pass. Broader Phase I acceptance and the 5% roadmap score remain as recorded above. See BROWSER_REPLAY.md.
-
-## Additional working increments
-
-Phase II, III and IV have pilot capabilities. See CONTENT_AND_VISUAL.md. Standalone fixtures and representative pilots earn no additional phase weight until the broader acceptance criteria pass.
-
-## Pilot qualification at this checkpoint
-
-All toolkit phases now have initial executable commands. Weighted verified completion remains **5%** because every broader phase has remaining acceptance work. FoldFarer and Hearth observations are in DEFECT_REGISTER.md. The Android/iOS staging and commerce sandbox results are local evidence. See CURRENT_HANDOFF.md for the next testable assignment and EXTERNAL_BLOCKERS.md for platform requirements.
+The exact current SHA and executable next actions are in the [handoff](CURRENT_HANDOFF.md) and external resume receipt. Game repositories retain their original production release status. The Foundry 1.0 release is withheld while [external qualification gates](EXTERNAL_BLOCKERS.md) remain open.

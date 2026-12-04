@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "baseVersion": 0,
+  "baseRevision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+  "templates": {
+    "ash-encounter": {
+      "kind": "room",
+      "category": "ash",
+      "references": ["enemy:draugr"],
+      "data": {"family": "ASH", "strength": 1}
+    }
+  },
+  "drafts": [{
+    "id": "room:ash-watch-draft",
+    "template": "ash-encounter",
+    "title": "Ash Watch",
+    "description": "A draugr keeps watch at the cold remains of a signal fire.",
+    "data": {"waves": [["draugr"]]}
+  }]
+}

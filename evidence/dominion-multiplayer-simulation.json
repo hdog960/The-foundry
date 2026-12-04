@@ -1,0 +1,204 @@
+{
+  "scope": "offline simulated transport and game authority",
+  "revision": "a327b2c48ff2f579035de8c0aaefafab7b6fdb36",
+  "mock": "two peers, adversarial packets and reconnect",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Host and guest each join one peer",
+      "pass": true
+    },
+    {
+      "name": "Round-trip ping comes from actual mock peer",
+      "pass": true
+    },
+    {
+      "name": "An unexpected third participant is never admitted",
+      "pass": true
+    },
+    {
+      "name": "Guest can send one legal-sized deck",
+      "pass": true
+    },
+    {
+      "name": "Only the known guest supplies the host loadout",
+      "pass": true
+    },
+    {
+      "name": "Invalid or overlength deck is refused",
+      "pass": true
+    },
+    {
+      "name": "Guest may send an action with authoritative revision",
+      "pass": true
+    },
+    {
+      "name": "Duplicated action sequence can reach host only once",
+      "pass": true
+    },
+    {
+      "name": "Duplicate delivery triggers an ACK callback without a second move",
+      "pass": true
+    },
+    {
+      "name": "Spoofed sender cannot inject a valid action",
+      "pass": true
+    },
+    {
+      "name": "Malformed intent and revision are rejected before host callback",
+      "pass": true
+    },
+    {
+      "name": "A newer sequenced guest action is admitted",
+      "pass": true
+    },
+    {
+      "name": "Accepted actions are sequenced without replay",
+      "pass": true
+    },
+    {
+      "name": "Old packets delivered out of order are ignored",
+      "pass": true
+    },
+    {
+      "name": "Host snapshot transfers only to the known guest",
+      "pass": true
+    },
+    {
+      "name": "Guest receives the host snapshot with revision",
+      "pass": true
+    },
+    {
+      "name": "Forged third-party snapshots are discarded",
+      "pass": true
+    },
+    {
+      "name": "Unsafe oversized state or invalid revisions never send",
+      "pass": true
+    },
+    {
+      "name": "Disconnect marks both peers unavailable without resetting the duel",
+      "pass": true
+    },
+    {
+      "name": "Guest cannot send an action while disconnected",
+      "pass": true
+    },
+    {
+      "name": "Reconnect restores one peer without admitting intruder",
+      "pass": true
+    },
+    {
+      "name": "Reconnected guest sends a new action with ordered sequence",
+      "pass": true
+    },
+    {
+      "name": "Host accepts the fresh reconnection packet",
+      "pass": true
+    },
+    {
+      "name": "Retry uses original sequence instead of creating a new command",
+      "pass": true
+    },
+    {
+      "name": "Lost-ACK retransmission is deduped and produces an ACK event",
+      "pass": true
+    },
+    {
+      "name": "Invalid retry sequence is never sent",
+      "pass": true
+    },
+    {
+      "name": "Guest can request an authoritative resynchronization",
+      "pass": true
+    },
+    {
+      "name": "Only the recognized peer can request a fresh host snapshot",
+      "pass": true
+    },
+    {
+      "name": "Other peers cannot trigger host snapshot responses",
+      "pass": true
+    },
+    {
+      "name": "Repeated snapshot requests are rate limited",
+      "pass": true
+    },
+    {
+      "name": "A snapshot-request burst cannot flood the host",
+      "pass": true
+    },
+    {
+      "name": "Host ACK sequence survives transport and reaches the guest",
+      "pass": true
+    },
+    {
+      "name": "Guest sees ACK for exactly the last accepted order",
+      "pass": true
+    },
+    {
+      "name": "Closed room ignores even a valid late guest packet",
+      "pass": true
+    },
+    {
+      "name": "Client startup signals network readiness",
+      "pass": true
+    }
+  ],
+  "authority": {
+    "finalRevision": 3,
+    "finalStateSha256": "419ac84f0eb43ed17b00987e8231541cbc28422add852886e380933c90017e7d",
+    "checks": [
+      {
+        "name": "Two reviewed game engines synchronized their real duel",
+        "pass": true
+      },
+      {
+        "name": "Host made first legal turn",
+        "pass": true
+      },
+      {
+        "name": "Dropped reply left guest behind while host applied move once",
+        "pass": true
+      },
+      {
+        "name": "Duplicate after lost ACK did not mutate the authoritative game again",
+        "pass": true
+      },
+      {
+        "name": "Competing packet for the same prior board revision did not apply twice",
+        "pass": true
+      },
+      {
+        "name": "Delayed and reordered state did not roll back the guest",
+        "pass": true
+      },
+      {
+        "name": "Game version mismatch was rejected even at a higher revision",
+        "pass": true
+      },
+      {
+        "name": "Malformed request did not mutate host",
+        "pass": true
+      },
+      {
+        "name": "Disconnection paused the actual duel without changing the turn",
+        "pass": true
+      },
+      {
+        "name": "Reconnection converged on the preserved authoritative board",
+        "pass": true
+      },
+      {
+        "name": "An obsolete transport and callbacks could not mutate the new game",
+        "pass": true
+      }
+    ]
+  },
+  "inputBlobs": {
+    "v30-net.js": "982cb68561be5e4c0163e05d670e0ff2f0c372ae",
+    "tools/v471_network_qa.mjs": "2c3935ccb9f81784fe8a65f95241c23abddc23c3",
+    "v45-engine.js": "fed66a962474bc28ef14e3a8188600770f4a6a19",
+    "v30-campaign-data.js": "48dde989e75d82f02ba851917df5010f7d9f4951"
+  }
+}

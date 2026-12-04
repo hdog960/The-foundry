@@ -1,0 +1,57 @@
+{
+  "scope": "representative offline integration with synthetic gameplay state and mock providers",
+  "repository": "hdog960/Primal-Knight",
+  "revision": "684f4233d98ee829006303b6f071daa9c82d3583",
+  "commerceMode": "disabled",
+  "fixtureMode": "sandbox",
+  "slot": "lobby-overlay",
+  "pass": true,
+  "gameSaveSha256Before": "6bae5cbe7c21b474c4d21684b59899f41cabf0f0eec4f98a342416ad40298610",
+  "gameSaveSha256After": "6bae5cbe7c21b474c4d21684b59899f41cabf0f0eec4f98a342416ad40298610",
+  "fixtureStages": [
+    {
+      "stage": "started",
+      "checks": [
+        "pending purchase and locked preview",
+        "explicit ad consent",
+        "archived premium gated before purchase"
+      ],
+      "gameSaveSha256": "6bae5cbe7c21b474c4d21684b59899f41cabf0f0eec4f98a342416ad40298610"
+    },
+    {
+      "stage": "recovered",
+      "checks": [
+        "verified ad completion after restart",
+        "purchase and duplicate",
+        "paid preview equipment",
+        "late archived premium claim"
+      ],
+      "gameSaveSha256": "6bae5cbe7c21b474c4d21684b59899f41cabf0f0eec4f98a342416ad40298610"
+    },
+    {
+      "stage": "interrupted",
+      "checks": [
+        "process terminated during uncommitted transaction"
+      ]
+    },
+    {
+      "stage": "reconciled",
+      "checks": [
+        "committed marker preserved",
+        "offline entitlement view",
+        "ad recovery without duplicate and durable cap",
+        "durable seasonal receipt",
+        "refund and stale restoration rejection",
+        "cosmetic fallback",
+        "trusted clock rollback rejected"
+      ],
+      "gameSaveSha256": "6bae5cbe7c21b474c4d21684b59899f41cabf0f0eec4f98a342416ad40298610"
+    }
+  ],
+  "inputBlobs": [
+    {
+      "path": "game.js",
+      "hash": "18c3a79dfa07387e48c408670bf16224e99bbe4d"
+    }
+  ]
+}

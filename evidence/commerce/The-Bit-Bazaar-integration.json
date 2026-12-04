@@ -1,0 +1,61 @@
+{
+  "scope": "representative offline integration with synthetic gameplay state and mock providers",
+  "repository": "hdog960/The-Bit-Bazaar",
+  "revision": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+  "commerceMode": "disabled",
+  "fixtureMode": "sandbox",
+  "slot": "showcase-overlay",
+  "pass": true,
+  "gameSaveSha256Before": "d1479200b05608703422f850009d416f93eaf7e6e5201272db8949da9351a4b6",
+  "gameSaveSha256After": "d1479200b05608703422f850009d416f93eaf7e6e5201272db8949da9351a4b6",
+  "fixtureStages": [
+    {
+      "stage": "started",
+      "checks": [
+        "pending purchase and locked preview",
+        "explicit ad consent",
+        "archived premium gated before purchase"
+      ],
+      "gameSaveSha256": "d1479200b05608703422f850009d416f93eaf7e6e5201272db8949da9351a4b6"
+    },
+    {
+      "stage": "recovered",
+      "checks": [
+        "verified ad completion after restart",
+        "purchase and duplicate",
+        "paid preview equipment",
+        "late archived premium claim"
+      ],
+      "gameSaveSha256": "d1479200b05608703422f850009d416f93eaf7e6e5201272db8949da9351a4b6"
+    },
+    {
+      "stage": "interrupted",
+      "checks": [
+        "process terminated during uncommitted transaction"
+      ]
+    },
+    {
+      "stage": "reconciled",
+      "checks": [
+        "committed marker preserved",
+        "offline entitlement view",
+        "ad recovery without duplicate and durable cap",
+        "durable seasonal receipt",
+        "refund and stale restoration rejection",
+        "cosmetic fallback",
+        "trusted clock rollback rejected"
+      ],
+      "gameSaveSha256": "d1479200b05608703422f850009d416f93eaf7e6e5201272db8949da9351a4b6"
+    }
+  ],
+  "inputBlobs": [
+    {
+      "path": "game-v0.62.0.js",
+      "hash": "2d27c09a622ea7cfad7db13afb41e91e40a20f39"
+    },
+    {
+      "path": "assets/decor-runtime-v0.52.js",
+      "hash": "41cdd0f3e633323e24779f4ed4365ddad68b799c"
+    }
+  ]
+}

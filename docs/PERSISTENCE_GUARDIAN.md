@@ -12,6 +12,7 @@ node bin/foundry.mjs saves migrate packages/persistence/examples/profile.json pa
 node bin/foundry.mjs saves migrate packages/persistence/examples/profile.json packages/persistence/examples/version-1.json /path/to/new-migrated.json
 node bin/foundry.mjs saves recover packages/persistence/examples/profile.json /path/to/new-recovery.json /path/to/primary.json /path/to/newest-backup.json /path/to/older-backup.json
 node bin/foundry.mjs saves verify-bit-bazaar /path/to/pinned-game-clone
+node bin/foundry.mjs saves verify-bit-bazaar-browser /path/to/pinned-game-clone --browser /path/to/chromium
 ~~~
 
 ## Adapt a game
@@ -35,4 +36,10 @@ The run passed legacy acceptance, modern shape checks, corrupt startup quarantin
 
 Developers previously invoked the game fixture directly in a checkout. The Foundry launcher binds it to a reviewed revision, isolates its bytes and emits structured results without rerouting existing game workflows. Five separate toolkit tests covered multi-hop migration, missing fields, invalid namespace, malformed/oversize saves, duplicate IDs, an interrupted publication, concurrent exclusive writers, missing backups, hard-link recovery, and gameplay reward retry.
 
-The historical fixture verifies that the game recognized a legacy layout. It does not execute an end-to-end legacy gameplay migration. Native storage quota, process termination under a native app, actual Files UI, offline gameplay, stale cache recovery, and real service-worker lifecycle still need browser or device evidence. No live player save or remote system was accessed.
+## Bit Bazaar browser migration and recovery
+
+The browser command runs the v0.62 preview from the same committed pin in a disposable Chromium context. The real game upgrades a synthetic 20-shelf payload from `bit-bazaar-save-v1` into the independent `bit-bazaar-save-v3` namespace. The test checks a completed row's new physical slot indices, lifetime mastery, selected figure, figure discovery, position orientation, figure-integrity audit, the unchanged source, and an identical reopen.
+
+The archived v0.49 preview starts its decoration-art script before the required decoration-sites script, which raised an uncaught error during browser replay. The v0.62 entrypoint uses the corrected order. The original v0.49 persistence fixture remains available as a separate historical check.
+
+A corrupt v3 payload holds autosaves. The recovery UI's raw export emits a Blob with the exact corrupt bytes. The browser file input then receives a malformed file, a valid backup while a targeted `QuotaExceededError` is injected, and finally that valid backup without the fault. The failed imports preserve the corrupt primary and previous good backup. The final import and reload preserve those recovery copies and reconstruct the chosen shop in the real gameplay runtime. No live player saves are used. The real iOS Files share sheet, native storage quota and native process termination remain device tests. [Browser evidence](../evidence/bit-bazaar-browser-persistence.json)

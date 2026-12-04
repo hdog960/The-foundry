@@ -4,7 +4,7 @@ import { git, snapshot } from '../core/snapshot.mjs';
 import { cleanCheckout } from './handoff.mjs';
 
 const owners = {
-  diagnostics:['browser-replay','foundation','protection'],
+  diagnostics:['browser-replay','diagnostics-qualification','foundation','mobile','protection'],
   content:['content','simulation'],
   visual:['visual'],
   simulation:['content','simulation'],
@@ -42,6 +42,15 @@ export function buildTestPlan(root,{mode = 'FULL',base} = {}) {
 export function releaseGate(progress, testsPassed, missingTools) {
   if (!Array.isArray(progress.phases) || progress.phases.length !== 9) throw Error('Missing authoritative phase acceptance records.');
   const openPhases = progress.phases.filter(p=>p.status !== 'accepted').map(p=>p.name);
-  return {mode:'RELEASE',testsPassed,missingTools,openPhases,
+  const weights = [5,15,10,10,15,10,15,15,5];
+  if (progress.phases.every(p=>Object.hasOwn(p,'weight'))) {
+    const points = progress.phases.reduce((total,p,index)=>{
+      const earned = p.status==='accepted'?weights[index]:0;
+      if (p.weight!==weights[index] || p.verifiedPoints!==earned) throw Error('Invalid verified roadmap weights.');
+      return total+earned;
+    },0);
+    if (points!==progress.overallVerifiedPercent) throw Error('Roadmap progress does not reconcile to its accepted phase weights.');
+  }
+  return {mode:'RELEASE',testsPassed,missingTools,openPhases,verifiedPercent:progress.overallVerifiedPercent,
     pass:testsPassed && !missingTools.length && !openPhases.length && progress.overallVerifiedPercent === 100};
 }

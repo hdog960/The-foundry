@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "revision": "048de9b39048c506fd26050553718db346e12bf1",
+  "scenario": "foldfarer-second-thumb-act",
+  "baseline": {
+    "method": "read complete affected sources and project authority files to start manual investigation",
+    "files": [
+      {
+        "path": "game.js",
+        "bytes": 54096
+      },
+      {
+        "path": "styles.css",
+        "bytes": 80590
+      },
+      {
+        "path": "docs/04-PROTECTED-SYSTEMS.md",
+        "bytes": 2396
+      },
+      {
+        "path": "docs/06-MANUAL-DEVELOPMENT-PROTOCOL.md",
+        "bytes": 2641
+      }
+    ],
+    "bytes": 139723,
+    "readElapsedMs": 229.09
+  },
+  "foundry": {
+    "method": "open compact reproduction and triage package",
+    "bytes": 1368
+  },
+  "scope": "Initial diagnosis input sizes. Actual analysis time, token use and output quality parity are not measured."
+}

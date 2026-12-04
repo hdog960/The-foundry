@@ -25,8 +25,8 @@ export async function runBrowserScenario({snap, scenario, executablePath, screen
   const duration = () => Math.round(performance.now()-start);
   const inputs = rawBlobs(snap,scenario.files,4*1024*1024);
   if (inputs.size !== scenario.files.length) throw Error('A reviewed runtime input is missing.');
-  const requests = limitedList(), runtime = limitedList();
-  let errors = 0;
+  const requests = limitedList(), runtime = limitedList(), networkFailures = limitedList();
+  let errors = 0, rejectedPromises = 0;
   const actions = [];
   const record = (action, detail = null) => actions.push({action,detail,elapsedMs:duration()});
   const browser = await chromium.launch({executablePath,headless:true,chromiumSandbox:true,timeout:15000});
@@ -50,18 +50,39 @@ export async function runBrowserScenario({snap, scenario, executablePath, screen
       }});
     });
     const page = await context.newPage();
+    const devtools = await context.newCDPSession(page);
+    await devtools.send('Runtime.enable');
+    devtools.on('Runtime.exceptionThrown',event=>{
+      if (/^Uncaught \(in promise\)/.test(event.exceptionDetails.text)) {
+        rejectedPromises++;
+        runtime.add({kind:'unhandled-promise'});
+      }
+    });
+    page.on('requestfailed',request=>{
+      const url = request.url(), pathname = URL.canParse(url) ? pathFor(new URL(url)) : null;
+      networkFailures.add({resource:request.resourceType(),path:inputs.has(pathname?.slice(1)) ? pathname : null});
+    });
     page.on('console',message=>{
       const level = message.type();
       if (level === 'error' || level === 'warning') {
         const path = message.location().url;
-        const pathname = path ? pathFor(new URL(path)) : null;
+        const pathname = URL.canParse(path) ? pathFor(new URL(path)) : null;
         runtime.add({kind:'console',level,path:inputs.has(pathname?.slice(1)) ? pathname : null,line:message.location().lineNumber+1});
       }
     });
     page.on('pageerror',()=>{errors++;runtime.add({kind:'pageerror'});});
     page.on('crash',()=>{errors++;runtime.add({kind:'crash'});});
-    const {expected,actual} = await scenario.replay({page,context,origin,record});
-    const pass = typeof actual === typeof expected && actual === expected && errors === 0;
+    let expected, actual, setupError, timer;
+    try {
+      const deadline = new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(Error('FoundryReplayDeadline')),40000);
+      });
+      ({expected,actual} = await Promise.race([scenario.replay({page,context,origin,record}),deadline]));
+    } catch (error) {
+      if (error?.message === 'FoundryReplayDeadline' || error?.name === 'TimeoutError') setupError='scenario-timeout';
+      else throw error;
+    } finally {clearTimeout(timer);}
+    const pass = !setupError && typeof expected !== 'undefined' && actual === expected && errors === 0 && rejectedPromises === 0;
     let screenshotSha256;
     if (screenshotPath) {
       const image = await page.screenshot({timeout:5000});
@@ -71,8 +92,9 @@ export async function runBrowserScenario({snap, scenario, executablePath, screen
     return {formatVersion:1,scenario:scenario.id,repository:scenario.repository,revision:snap.sha,
       inputBlobs:Object.fromEntries([...inputs.keys()].map(name=>[name,snap.files.get(name).hash])),
       browser:{engine:'chromium',version:browser.version(),mode:'headless touch emulation',viewport},
-      initialState:scenario.initialState,expected,actual,pass,runtimeErrors:errors,actions,
-      requests:requests.report(),runtime:runtime.report(),screenshotSha256,elapsedMs:duration()};
+      initialState:scenario.initialState,expected,actual,pass,setupError,runtimeErrors:errors,actions,
+      requests:requests.report(),requestFailures:networkFailures.report(),runtime:runtime.report(),rejectedPromises,
+      screenshotSha256,elapsedMs:duration()};
   } finally {
     await browser.close({reason:'Foundry replay finished'});
   }

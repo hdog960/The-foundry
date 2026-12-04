@@ -9,18 +9,43 @@ const types = {html:'text/html',css:'text/css',js:'text/javascript',svg:'image/s
   webmanifest:'application/manifest+json'};
 const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const shell = ['/','/index.html','/styles.css','/game.js','/icon.svg','/manifest.webmanifest'];
+const oldCache = 'foldfarer-shell-0.61';
+const newCache = 'foldfarer-shell-0.61-foundry-qualification';
+
+async function readCache(page, name) {
+  return page.evaluate(async ({name,paths})=>{
+    const active = (await caches.keys()).filter(key=>key.startsWith('foldfarer-shell-'));
+    const cache = active.includes(name) ? await caches.open(name) : null;
+    const resources = await Promise.all(paths.map(async path=>({path,present:Boolean(await cache?.match(path))})));
+    const cacheEntries = await Promise.all(active.map(async key=>({key,paths:(await (await caches.open(key)).keys())
+      .map(request=>new URL(request.url).pathname).sort()})));
+    return {active,resources,cacheEntries};
+  },{name,paths:shell});
+}
 
 export async function auditFoldFarerOffline(snap,executablePath) {
   const files = rawBlobs(snap,webFiles,4*1024*1024);
   if (!webFiles.every(file=>files.has(file) && snap.files.get(file).hash === webBlobs[file]))
     throw Error('The offline shell differs from its reviewed input bytes.');
+  const worker = files.get('sw.js').toString('utf8');
+  if (worker.split(oldCache).length !== 2) throw Error('The pinned worker cache version could not be identified.');
+  const updateWorker = worker.replace(oldCache,newCache);
   let served = 0;
+  let release = 'original';
+  let assetFailures = 0;
+  let disconnected = false;
   const server = createServer((request,response)=>{
+    if (disconnected) { response.destroy();return; }
     const pathname = (request.url ?? '').split('?')[0];
     const file = pathname === '/' ? 'index.html' : pathname.slice(1);
-    const body = files.get(file);
+    const body = file === 'sw.js' && release !== 'original' ? updateWorker : files.get(file);
     if (request.method !== 'GET' || !body) { response.writeHead(404).end();return; }
     served++;
+    if (release === 'interrupted' && file === 'styles.css') {
+      assetFailures++;
+      response.writeHead(503,{'cache-control':'no-store'}).end();
+      return;
+    }
     response.writeHead(200,{'content-type':types[file.split('.').at(-1)],
       'content-security-policy':policy,'x-content-type-options':'nosniff','cache-control':'no-store'}).end(body);
   });
@@ -51,12 +76,7 @@ export async function auditFoldFarerOffline(snap,executablePath) {
     await page.locator('#start').tap();
     await page.locator('#intro').waitFor({state:'hidden'});
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:9000});
-    const cache = await page.evaluate(async expected=>{
-      const names = await caches.keys();
-      const active = names.filter(name=>name.startsWith('foldfarer-shell-'));
-      const resources = await Promise.all(expected.map(async path=>({path,present:Boolean(await caches.match(path))})));
-      return {active,resources};
-    },shell);
+    const cache = await readCache(page,oldCache);
     const tavi = page.locator('#tavi');
     function position(transform) {
       const value = /^translate\(([\d.]+) ([\d.]+)\)/.exec(transform ?? '');
@@ -76,6 +96,7 @@ export async function auditFoldFarerOffline(snap,executablePath) {
       },initialX,{timeout:2500});
     } finally { await dev.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]}); }
     const movedX = position(await tavi.getAttribute('transform'));
+    disconnected = true;
     await context.setOffline(true);
     const requestsBefore = served;
     await page.reload({waitUntil:'load'});
@@ -87,16 +108,98 @@ export async function auditFoldFarerOffline(snap,executablePath) {
     await page.locator('#start').tap();
     await page.locator('#intro').waitFor({state:'hidden'});
     const offlineX = position(await tavi.getAttribute('transform'));
+    const saveBeforeUpdate = await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
+
+    await context.setOffline(false);
+    disconnected = false;
+    release = 'interrupted';
+    const interrupted = await page.evaluate(async ()=>{
+      const registration = await navigator.serviceWorker.ready;
+      const previous = navigator.serviceWorker.controller;
+      return new Promise((resolve,reject)=>{
+        const timer = setTimeout(()=>reject(Error('Install interruption was not observed.')),8000);
+        registration.addEventListener('updatefound',()=>{
+          const installing = registration.installing;
+          installing.addEventListener('statechange',()=>{
+            if (installing.state !== 'redundant') return;
+            clearTimeout(timer);
+            resolve({installationState:installing.state,
+              previousStillControlling:previous === navigator.serviceWorker.controller && previous === registration.active});
+          });
+        },{once:true});
+        registration.update().catch(error=>{ clearTimeout(timer); reject(error); });
+      });
+    });
+    const installFailures = assetFailures;
+    const interruptedCache = await readCache(page,oldCache);
+    // A failed install may leave an empty cache name behind. No successor shell may become active.
+    const incompleteCache = await readCache(page,newCache);
+    const oldWorkerSurvived = interrupted.previousStillControlling && interruptedCache.resources.every(item=>item.present) &&
+      !incompleteCache.resources.some(item=>item.present);
+    async function readOfflineProgress() {
+      await page.reload({waitUntil:'load'});
+      const checkpointMatches = await page.evaluate(({key,prior})=>{
+        const restored = JSON.parse(localStorage.getItem(key));
+        return Boolean(navigator.serviceWorker.controller) && Object.keys(prior).every(field=>
+          JSON.stringify(restored[field]) === JSON.stringify(prior[field]));
+      },{key:saveKey,prior:saveBeforeUpdate});
+      await page.locator('#start').tap();
+      await page.locator('#intro').waitFor({state:'hidden'});
+      return {checkpointMatches,x:position(await tavi.getAttribute('transform'))};
+    }
+    disconnected = true;
+    await context.setOffline(true);
+    const interruptedRequestsBefore = served;
+    const interruptedProgress = await readOfflineProgress();
+    const saveSurvivedInterruptedOfflineLaunch = served === interruptedRequestsBefore &&
+      interruptedProgress.checkpointMatches && Math.abs(interruptedProgress.x-movedX) < 2;
+    await context.setOffline(false);
+    disconnected = false;
+    release = 'updated';
+    await page.evaluate(async ()=>{
+      const registration = await navigator.serviceWorker.ready;
+      const previous = navigator.serviceWorker.controller;
+      return new Promise((resolve,reject)=>{
+        const timer = setTimeout(()=>reject(Error('Recovery worker did not take control.')),8000);
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{
+          const replacement = navigator.serviceWorker.controller;
+          if (!replacement || previous === replacement) return;
+          const complete = ()=>{
+            if (replacement.state !== 'activated') return;
+            clearTimeout(timer);
+            resolve();
+          };
+          replacement.addEventListener('statechange',complete);
+          complete();
+        });
+        registration.update().catch(error=>{ clearTimeout(timer); reject(error); });
+      });
+    });
+    const updatedCache = await readCache(page,newCache);
+    const staleCacheRemoved = updatedCache.active.length === 1 && updatedCache.active[0] === newCache &&
+      updatedCache.resources.every(item=>item.present);
+    disconnected = true;
+    await context.setOffline(true);
+    const updatedRequestsBefore = served;
+    const updatedProgress = await readOfflineProgress();
+    const saveSurvivedUpdatedOfflineLaunch = served === updatedRequestsBefore &&
+      updatedProgress.checkpointMatches && Math.abs(updatedProgress.x-movedX) < 2;
+    const update = {oldCache,newCache,installationState:interrupted.installationState,assetFailures:installFailures,oldWorkerSurvived,
+      saveSurvivedInterruptedOfflineLaunch,staleCacheRemoved,saveSurvivedUpdatedOfflineLaunch,updatedCache,
+      interruptedProgress,updatedProgress,
+      successorSource:'Pinned worker with only its cache version replaced for the qualification fixture'};
     const assertions = {
       distinctCache:cache.active.length === 1,shellComplete:cache.resources.every(item=>item.present),
       offlineControlled:progress.controlled,noServerRequestsDuringOffline:receivedDuringOffline === 0,
       savePreserved:progress.metMorrow === true && progress.area === 'folio' &&
         Math.abs(progress.x-movedX) < 2 && Math.abs(offlineX-movedX) < 2,
+      interruptedUpdatePreservedOldShell:installFailures === 1 && oldWorkerSurvived,
+      saveSurvivedInterruptedOfflineLaunch,staleCacheRemoved,saveSurvivedUpdatedOfflineLaunch,
       noUncaughtErrors:pageErrors === 0
     };
     return {formatVersion:1,repository,revision:snap.sha,scope:'Chromium loopback service worker and synthetic save',
       pass:Object.values(assertions).every(Boolean),assertions,browserVersion:browser.version(),viewport,
-      cache,movement:{initialX,movedX,offlineX},progress,receivedDuringOffline,pageErrors,inputBlobs:webBlobs};
+      cache,movement:{initialX,movedX,offlineX},progress,receivedDuringOffline,pageErrors,inputBlobs:webBlobs,update};
   } finally {
     try { await browser?.close(); }
     finally { server.closeAllConnections(); await new Promise(resolve=>server.close(()=>resolve())); }

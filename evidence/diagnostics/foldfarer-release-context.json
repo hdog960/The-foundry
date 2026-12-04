@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "repository": "hdog960/Fold-farer",
+  "sha": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+  "topic": "release",
+  "authority": [
+    "docs/00-PROJECT-AUTHORITY.md",
+    "docs/04-PROTECTED-SYSTEMS.md",
+    "docs/CURRENT_HANDOFF.md"
+  ],
+  "recentChanges": [],
+  "protectedSystems": [
+    "Preserve foldfarer.firstfold.0.1 saves, touch movement, landscape combat controls and network-first PWA."
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "files": [
+    "docs/CURRENT_HANDOFF.md",
+    "docs/00-PROJECT-AUTHORITY.md",
+    "docs/04-PROTECTED-SYSTEMS.md",
+    "docs/BUILD_STATUS.md",
+    "docs/RELEASE_LEDGER.md",
+    ".github/workflows/check.yml",
+    ".github/workflows/mobile-qa.yml",
+    "docs/05-VERIFICATION-AND-RELEASE.md",
+    ".github/workflows/capture-screenshots.yml",
+    "screenshots/16-dimensional-folio-buildings.png"
+  ],
+  "omitted": 0,
+  "commands": {
+    "build": [],
+    "test": [
+      "npm test"
+    ]
+  },
+  "interpretation": "Paths and declared commands are review leads. Read authority documents before executing project tools."
+}

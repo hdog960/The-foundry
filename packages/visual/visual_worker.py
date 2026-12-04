@@ -39,7 +39,9 @@ def digest(path):
 
 def raster(path):
     with Image.open(checked(path), formats=["PNG", "JPEG", "WEBP", "GIF", "BMP"]) as im:
-        return im.convert("RGBA")
+        decoded = im.convert("RGBA")
+        decoded.format = im.format
+        return decoded
 
 
 def inside(root, source):
@@ -69,6 +71,10 @@ def inventory(folder):
                 if ext in RASTERS:
                     im = raster(path)
                     entry.update(width=im.width, height=im.height, alphaRange=im.getchannel("A").getextrema())
+                    expected = "jpeg" if ext == ".jpg" else ext[1:]
+                    actual = im.format.lower()
+                    if expected != actual:
+                        entry["issues"].append(f"format-mismatch:extension-{expected}-content-{actual}")
                     if max(im.size) > 4096:
                         entry["issues"].append("texture-over-4096")
                     if not im.getbbox():
@@ -88,8 +94,57 @@ def integer(value, lo, hi):
     return type(value) is int and lo <= value <= hi
 
 
+def frame_plan(spec):
+    frames = spec.get("frames", [])
+    animations = spec.get("animations", [])
+    sets = spec.get("frameSets", [])
+    require(isinstance(frames, list) and isinstance(animations, list) and isinstance(sets, list),
+            "Frames, animations and frame sets must be arrays")
+    frames, animations = frames.copy(), animations.copy()
+    for group in sets:
+        require(isinstance(group, dict), "Invalid frame set")
+        shared = {key: group[key] for key in ("pivot", "provenance") if key in group}
+        if "files" in group:
+            require(set(group) <= {"files", "pivot", "provenance"}, "Invalid file frame set field")
+            files = group["files"]
+            require(isinstance(files, list) and files and len(frames) + len(files) <= 4096 and
+                    all(isinstance(name, str) and name for name in files), "Invalid file frame set")
+            frames.extend({"id": Path(name).stem, "source": name, **shared} for name in files)
+            continue
+        require(set(group) <= {"source", "cell", "origin", "rows", "count", "pivot", "provenance", "animation"},
+                "Invalid grid frame set field")
+        cell, origin = group.get("cell"), group.get("origin", [0, 0])
+        rows, count, source = group.get("rows"), group.get("count"), group.get("source")
+        require(isinstance(cell, list) and len(cell) == 2 and all(integer(v, 1, 65535) for v in cell) and
+                isinstance(origin, list) and len(origin) == 2 and all(integer(v, 0, 65535) for v in origin) and
+                isinstance(rows, list) and rows and all(isinstance(row, str) and row for row in rows) and
+                integer(count, 1, 4096) and len(frames) + len(rows) * count <= 4096 and
+                isinstance(source, str) and source, "Invalid grid frame set")
+        animation = group.get("animation")
+        if animation is not None:
+            require(isinstance(animation, dict) and
+                    set(animation) <= {"namePrefix", "steps", "durationMs", "uppercaseLabel"},
+                    "Invalid frame set animation")
+            steps, prefix = animation.get("steps"), animation.get("namePrefix")
+            upper = animation.get("uppercaseLabel", False)
+            require(isinstance(prefix, str) and len(prefix) <= 160 and type(upper) is bool and
+                    isinstance(steps, list) and 0 < len(steps) <= 256 and all(integer(step, 0, count - 1) for step in steps),
+                    "Invalid frame set animation")
+        width, height = cell
+        for index, row in enumerate(rows):
+            ids = [f"{row}-{column}" for column in range(count)]
+            frames.extend({"id": fid, "source": source, "rect": [origin[0] + column * width,
+                           origin[1] + index * height, width, height], **shared}
+                          for column, fid in enumerate(ids))
+            if animation is not None:
+                animations.append({"name": prefix + (row.upper() if upper else row),
+                                   "frames": [ids[step] for step in steps],
+                                   "durationMs": animation.get("durationMs", 100)})
+    return frames, animations
+
+
 def rgba_atlas(root, spec, stage):
-    frames = spec["frames"]
+    frames, animations = frame_plan(spec)
     scale = spec.get("scale", 1)
     columns = spec.get("columns", 8)
     require(isinstance(frames, list) and 0 < len(frames) <= 4096, "Invalid frame count")
@@ -156,7 +211,7 @@ def rgba_atlas(root, spec, stage):
     atlas.save(stage / "atlas.png", optimize=True)
     by_id = {e["id"]: i for i, e in enumerate(entries)}
     previews = []
-    for i, seq in enumerate(spec.get("animations", [])):
+    for i, seq in enumerate(animations):
         ids, duration = seq["frames"], seq.get("durationMs", 100)
         require(0 < len(ids) <= 256 and all(fid in seen for fid in ids) and integer(duration, 10, 10000), "Invalid animation frames or duration")
         # Anchor on the authored pivot so trimming never induces jitter.
@@ -229,8 +284,10 @@ def inspect_audio(path, target=None):
     with wave.open(str(path), "rb") as src:
         params = src.getparams()
         require(params.sampwidth == 2 and 1 <= params.nchannels <= 8 and params.comptype == "NONE", "Expected 16-bit PCM WAV")
+        declared = params.nframes * params.nchannels * params.sampwidth
+        require(declared <= path.stat().st_size, "Declared PCM exceeds input size")
         raw = src.readframes(params.nframes)
-        require(len(raw) == params.nframes*params.nchannels*2 and len(raw) > 0, "Empty or truncated WAV data")
+        require(len(raw) == declared and len(raw) > 0, "Empty or truncated WAV data")
     samples = array.array("h", raw)
     if sys.byteorder == "big":
         samples.byteswap()

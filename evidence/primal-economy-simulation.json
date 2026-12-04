@@ -1,0 +1,1311 @@
+{
+  "scope": "headless game economy with scripted play and earned rewards",
+  "revision": "684f4233d98ee829006303b6f071daa9c82d3583",
+  "inputBlobs": {
+    "game.js": "18c3a79dfa07387e48c408670bf16224e99bbe4d",
+    "style.css": "7e0e50873201386c3d9248a1aa1434a76a152e8b",
+    "index.html": "b5f1cb866143047d90607bcf565eded4de8b4522",
+    "tests/progression-economy-cohorts.js": "c91b4731f6666bfd184395648be1a0810485813d",
+    "tests/asset-version.js": "5b100651f77dcc90c2ad426b17b5ae9347a55c8a"
+  },
+  "pass": true,
+  "sieges": 72,
+  "cohorts": [
+    {
+      "policy": "combat",
+      "seed": 15411,
+      "sessions": [
+        {
+          "n": 1,
+          "outcome": "fallen",
+          "clears": 15,
+          "best": 15,
+          "minutes": 6.45,
+          "chapters": 1,
+          "level": 9,
+          "rankSpent": 155,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 2,
+          "outcome": "fallen",
+          "clears": 19,
+          "best": 19,
+          "minutes": 13.64,
+          "chapters": 2,
+          "level": 13,
+          "rankSpent": 397,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 3,
+          "outcome": "fallen",
+          "clears": 24,
+          "best": 24,
+          "minutes": 22.55,
+          "chapters": 3,
+          "level": 17,
+          "rankSpent": 836,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 4,
+          "outcome": "fallen",
+          "clears": 27,
+          "best": 27,
+          "minutes": 32.17,
+          "chapters": 3,
+          "level": 21,
+          "rankSpent": 1524,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 5,
+          "outcome": "fallen",
+          "clears": 29,
+          "best": 29,
+          "minutes": 42.14,
+          "chapters": 3,
+          "level": 24,
+          "rankSpent": 2529,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 6,
+          "outcome": "fallen",
+          "clears": 29,
+          "best": 29,
+          "minutes": 51.83,
+          "chapters": 3,
+          "level": 26,
+          "rankSpent": 2472,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 7,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 62.31,
+          "chapters": 4,
+          "level": 29,
+          "rankSpent": 2004,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 8,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 72.49,
+          "chapters": 4,
+          "level": 32,
+          "rankSpent": 2880,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 9,
+          "outcome": "fallen",
+          "clears": 38,
+          "best": 38,
+          "minutes": 84.15,
+          "chapters": 4,
+          "level": 35,
+          "rankSpent": 2740,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 10,
+          "outcome": "fallen",
+          "clears": 40,
+          "best": 40,
+          "minutes": 96.02,
+          "chapters": 4,
+          "level": 37,
+          "rankSpent": 3393,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 11,
+          "outcome": "fallen",
+          "clears": 43,
+          "best": 43,
+          "minutes": 108.78,
+          "chapters": 4,
+          "level": 40,
+          "rankSpent": 3938,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 12,
+          "outcome": "fallen",
+          "clears": 44,
+          "best": 44,
+          "minutes": 121.64,
+          "chapters": 4,
+          "level": 43,
+          "rankSpent": 4336,
+          "frontierCap": 80,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        }
+      ],
+      "chapters": 4,
+      "best": 44,
+      "activeMinutes": 121.64,
+      "level": 43,
+      "gold": 349035,
+      "essence": 4497,
+      "knowledge": 12372,
+      "ranks": {
+        "attunement": 0,
+        "studies": 0,
+        "midas": 0
+      },
+      "growthCost": {
+        "essence": 0,
+        "knowledge": 100,
+        "gold": 309
+      },
+      "history": 12
+    },
+    {
+      "policy": "growth",
+      "seed": 15411,
+      "sessions": [
+        {
+          "n": 1,
+          "outcome": "fallen",
+          "clears": 13,
+          "best": 13,
+          "minutes": 5.52,
+          "chapters": 1,
+          "level": 8,
+          "rankSpent": 143,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 2,
+          "outcome": "fallen",
+          "clears": 16,
+          "best": 16,
+          "minutes": 11.74,
+          "chapters": 2,
+          "level": 12,
+          "rankSpent": 370,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 3,
+          "outcome": "fallen",
+          "clears": 21,
+          "best": 21,
+          "minutes": 19.53,
+          "chapters": 3,
+          "level": 15,
+          "rankSpent": 791,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 4,
+          "outcome": "fallen",
+          "clears": 24,
+          "best": 24,
+          "minutes": 28.2,
+          "chapters": 3,
+          "level": 19,
+          "rankSpent": 1456,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 5,
+          "outcome": "fallen",
+          "clears": 26,
+          "best": 26,
+          "minutes": 37.31,
+          "chapters": 3,
+          "level": 22,
+          "rankSpent": 1959,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 6,
+          "outcome": "fallen",
+          "clears": 29,
+          "best": 29,
+          "minutes": 47.2,
+          "chapters": 3,
+          "level": 25,
+          "rankSpent": 2189,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 7,
+          "outcome": "fallen",
+          "clears": 31,
+          "best": 31,
+          "minutes": 57.51,
+          "chapters": 3,
+          "level": 28,
+          "rankSpent": 2174,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 8,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 68.05,
+          "chapters": 4,
+          "level": 30,
+          "rankSpent": 2638,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 9,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 78.28,
+          "chapters": 4,
+          "level": 33,
+          "rankSpent": 2750,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 10,
+          "outcome": "fallen",
+          "clears": 37,
+          "best": 37,
+          "minutes": 89.46,
+          "chapters": 4,
+          "level": 35,
+          "rankSpent": 3131,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 11,
+          "outcome": "fallen",
+          "clears": 38,
+          "best": 38,
+          "minutes": 100.86,
+          "chapters": 4,
+          "level": 38,
+          "rankSpent": 3526,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 12,
+          "outcome": "fallen",
+          "clears": 42,
+          "best": 42,
+          "minutes": 113.25,
+          "chapters": 4,
+          "level": 41,
+          "rankSpent": 3693,
+          "frontierCap": 80,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        }
+      ],
+      "chapters": 4,
+      "best": 42,
+      "activeMinutes": 113.25,
+      "level": 41,
+      "gold": 327189,
+      "essence": 4670,
+      "knowledge": 11998,
+      "ranks": {
+        "attunement": 3,
+        "studies": 3,
+        "midas": 3
+      },
+      "growthCost": {
+        "essence": 97,
+        "knowledge": 152,
+        "gold": 695
+      },
+      "history": 12
+    },
+    {
+      "policy": "combat",
+      "seed": 15423,
+      "sessions": [
+        {
+          "n": 1,
+          "outcome": "fallen",
+          "clears": 15,
+          "best": 15,
+          "minutes": 6.36,
+          "chapters": 1,
+          "level": 9,
+          "rankSpent": 155,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 2,
+          "outcome": "fallen",
+          "clears": 22,
+          "best": 22,
+          "minutes": 14.99,
+          "chapters": 3,
+          "level": 14,
+          "rankSpent": 397,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 3,
+          "outcome": "fallen",
+          "clears": 24,
+          "best": 24,
+          "minutes": 23.94,
+          "chapters": 3,
+          "level": 18,
+          "rankSpent": 836,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 4,
+          "outcome": "fallen",
+          "clears": 27,
+          "best": 27,
+          "minutes": 33.5,
+          "chapters": 3,
+          "level": 21,
+          "rankSpent": 1524,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 5,
+          "outcome": "fallen",
+          "clears": 28,
+          "best": 28,
+          "minutes": 43.22,
+          "chapters": 3,
+          "level": 24,
+          "rankSpent": 2529,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 6,
+          "outcome": "fallen",
+          "clears": 32,
+          "best": 32,
+          "minutes": 53.9,
+          "chapters": 3,
+          "level": 27,
+          "rankSpent": 2472,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 7,
+          "outcome": "fallen",
+          "clears": 32,
+          "best": 32,
+          "minutes": 64.35,
+          "chapters": 3,
+          "level": 30,
+          "rankSpent": 2754,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 8,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 74.6,
+          "chapters": 4,
+          "level": 32,
+          "rankSpent": 2487,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 9,
+          "outcome": "fallen",
+          "clears": 38,
+          "best": 38,
+          "minutes": 86.24,
+          "chapters": 4,
+          "level": 35,
+          "rankSpent": 2811,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 10,
+          "outcome": "fallen",
+          "clears": 40,
+          "best": 40,
+          "minutes": 98.31,
+          "chapters": 4,
+          "level": 38,
+          "rankSpent": 3398,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 11,
+          "outcome": "fallen",
+          "clears": 41,
+          "best": 41,
+          "minutes": 110.34,
+          "chapters": 4,
+          "level": 40,
+          "rankSpent": 3972,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 12,
+          "outcome": "fallen",
+          "clears": 44,
+          "best": 44,
+          "minutes": 123.13,
+          "chapters": 4,
+          "level": 43,
+          "rankSpent": 3897,
+          "frontierCap": 80,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        }
+      ],
+      "chapters": 4,
+      "best": 44,
+      "activeMinutes": 123.13,
+      "level": 43,
+      "gold": 351443,
+      "essence": 4529,
+      "knowledge": 12397,
+      "ranks": {
+        "attunement": 0,
+        "studies": 0,
+        "midas": 0
+      },
+      "growthCost": {
+        "essence": 0,
+        "knowledge": 100,
+        "gold": 309
+      },
+      "history": 12
+    },
+    {
+      "policy": "growth",
+      "seed": 15423,
+      "sessions": [
+        {
+          "n": 1,
+          "outcome": "fallen",
+          "clears": 13,
+          "best": 13,
+          "minutes": 5.72,
+          "chapters": 1,
+          "level": 8,
+          "rankSpent": 143,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 2,
+          "outcome": "fallen",
+          "clears": 16,
+          "best": 16,
+          "minutes": 11.84,
+          "chapters": 2,
+          "level": 12,
+          "rankSpent": 370,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 3,
+          "outcome": "fallen",
+          "clears": 22,
+          "best": 22,
+          "minutes": 20.27,
+          "chapters": 3,
+          "level": 16,
+          "rankSpent": 791,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 4,
+          "outcome": "fallen",
+          "clears": 22,
+          "best": 22,
+          "minutes": 28.03,
+          "chapters": 3,
+          "level": 19,
+          "rankSpent": 1456,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 5,
+          "outcome": "fallen",
+          "clears": 27,
+          "best": 27,
+          "minutes": 37.44,
+          "chapters": 3,
+          "level": 22,
+          "rankSpent": 1959,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 6,
+          "outcome": "fallen",
+          "clears": 29,
+          "best": 29,
+          "minutes": 47.28,
+          "chapters": 3,
+          "level": 25,
+          "rankSpent": 2199,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 7,
+          "outcome": "fallen",
+          "clears": 32,
+          "best": 32,
+          "minutes": 57.86,
+          "chapters": 3,
+          "level": 28,
+          "rankSpent": 2181,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 8,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 68.2,
+          "chapters": 4,
+          "level": 30,
+          "rankSpent": 2699,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 9,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 78.44,
+          "chapters": 4,
+          "level": 33,
+          "rankSpent": 3104,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 10,
+          "outcome": "fallen",
+          "clears": 38,
+          "best": 38,
+          "minutes": 90,
+          "chapters": 4,
+          "level": 36,
+          "rankSpent": 2709,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 11,
+          "outcome": "fallen",
+          "clears": 41,
+          "best": 41,
+          "minutes": 102.3,
+          "chapters": 4,
+          "level": 38,
+          "rankSpent": 3861,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 12,
+          "outcome": "fallen",
+          "clears": 43,
+          "best": 43,
+          "minutes": 115.07,
+          "chapters": 4,
+          "level": 41,
+          "rankSpent": 4404,
+          "frontierCap": 80,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        }
+      ],
+      "chapters": 4,
+      "best": 43,
+      "activeMinutes": 115.07,
+      "level": 41,
+      "gold": 341738,
+      "essence": 4710,
+      "knowledge": 12460,
+      "ranks": {
+        "attunement": 3,
+        "studies": 3,
+        "midas": 3
+      },
+      "growthCost": {
+        "essence": 97,
+        "knowledge": 152,
+        "gold": 695
+      },
+      "history": 12
+    },
+    {
+      "policy": "combat",
+      "seed": 15437,
+      "sessions": [
+        {
+          "n": 1,
+          "outcome": "fallen",
+          "clears": 15,
+          "best": 15,
+          "minutes": 6.37,
+          "chapters": 1,
+          "level": 9,
+          "rankSpent": 155,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 2,
+          "outcome": "fallen",
+          "clears": 21,
+          "best": 21,
+          "minutes": 14.7,
+          "chapters": 3,
+          "level": 14,
+          "rankSpent": 397,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 3,
+          "outcome": "fallen",
+          "clears": 25,
+          "best": 25,
+          "minutes": 24.09,
+          "chapters": 3,
+          "level": 18,
+          "rankSpent": 836,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 4,
+          "outcome": "fallen",
+          "clears": 27,
+          "best": 27,
+          "minutes": 33.79,
+          "chapters": 3,
+          "level": 21,
+          "rankSpent": 1524,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 5,
+          "outcome": "fallen",
+          "clears": 29,
+          "best": 29,
+          "minutes": 43.77,
+          "chapters": 3,
+          "level": 24,
+          "rankSpent": 2529,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 6,
+          "outcome": "fallen",
+          "clears": 32,
+          "best": 32,
+          "minutes": 54.33,
+          "chapters": 3,
+          "level": 27,
+          "rankSpent": 2817,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 7,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 64.88,
+          "chapters": 4,
+          "level": 30,
+          "rankSpent": 2475,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 8,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 75.08,
+          "chapters": 4,
+          "level": 32,
+          "rankSpent": 2541,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 9,
+          "outcome": "fallen",
+          "clears": 39,
+          "best": 39,
+          "minutes": 86.89,
+          "chapters": 4,
+          "level": 35,
+          "rankSpent": 2975,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 10,
+          "outcome": "fallen",
+          "clears": 40,
+          "best": 40,
+          "minutes": 98.8,
+          "chapters": 4,
+          "level": 38,
+          "rankSpent": 3542,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 11,
+          "outcome": "fallen",
+          "clears": 42,
+          "best": 42,
+          "minutes": 111.2,
+          "chapters": 4,
+          "level": 41,
+          "rankSpent": 3998,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 12,
+          "outcome": "fallen",
+          "clears": 45,
+          "best": 45,
+          "minutes": 124.21,
+          "chapters": 4,
+          "level": 43,
+          "rankSpent": 4046,
+          "frontierCap": 80,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        }
+      ],
+      "chapters": 4,
+      "best": 45,
+      "activeMinutes": 124.21,
+      "level": 43,
+      "gold": 359804,
+      "essence": 4750,
+      "knowledge": 12727,
+      "ranks": {
+        "attunement": 0,
+        "studies": 0,
+        "midas": 0
+      },
+      "growthCost": {
+        "essence": 0,
+        "knowledge": 100,
+        "gold": 309
+      },
+      "history": 12
+    },
+    {
+      "policy": "growth",
+      "seed": 15437,
+      "sessions": [
+        {
+          "n": 1,
+          "outcome": "fallen",
+          "clears": 13,
+          "best": 13,
+          "minutes": 5.49,
+          "chapters": 1,
+          "level": 8,
+          "rankSpent": 143,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 2,
+          "outcome": "fallen",
+          "clears": 18,
+          "best": 18,
+          "minutes": 12.79,
+          "chapters": 2,
+          "level": 12,
+          "rankSpent": 370,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 3,
+          "outcome": "fallen",
+          "clears": 22,
+          "best": 22,
+          "minutes": 21.04,
+          "chapters": 3,
+          "level": 16,
+          "rankSpent": 791,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 1,
+            "knowledge": 1,
+            "gold": 1
+          }
+        },
+        {
+          "n": 4,
+          "outcome": "fallen",
+          "clears": 24,
+          "best": 24,
+          "minutes": 29.73,
+          "chapters": 3,
+          "level": 19,
+          "rankSpent": 1456,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 5,
+          "outcome": "fallen",
+          "clears": 26,
+          "best": 26,
+          "minutes": 38.81,
+          "chapters": 3,
+          "level": 22,
+          "rankSpent": 2190,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 6,
+          "outcome": "fallen",
+          "clears": 30,
+          "best": 30,
+          "minutes": 48.99,
+          "chapters": 3,
+          "level": 25,
+          "rankSpent": 2004,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 7,
+          "outcome": "fallen",
+          "clears": 32,
+          "best": 32,
+          "minutes": 59.52,
+          "chapters": 3,
+          "level": 28,
+          "rankSpent": 2577,
+          "frontierCap": 35,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 8,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 69.89,
+          "chapters": 4,
+          "level": 31,
+          "rankSpent": 2774,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 9,
+          "outcome": "fallen",
+          "clears": 33,
+          "best": 33,
+          "minutes": 80.07,
+          "chapters": 4,
+          "level": 33,
+          "rankSpent": 2899,
+          "frontierCap": 50,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 10,
+          "outcome": "fallen",
+          "clears": 39,
+          "best": 39,
+          "minutes": 91.91,
+          "chapters": 4,
+          "level": 36,
+          "rankSpent": 2920,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 11,
+          "outcome": "fallen",
+          "clears": 40,
+          "best": 40,
+          "minutes": 103.84,
+          "chapters": 4,
+          "level": 39,
+          "rankSpent": 3908,
+          "frontierCap": 65,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        },
+        {
+          "n": 12,
+          "outcome": "fallen",
+          "clears": 43,
+          "best": 43,
+          "minutes": 116.49,
+          "chapters": 4,
+          "level": 41,
+          "rankSpent": 4295,
+          "frontierCap": 80,
+          "perks": {
+            "essence": 0,
+            "knowledge": 0,
+            "gold": 0
+          }
+        }
+      ],
+      "chapters": 4,
+      "best": 43,
+      "activeMinutes": 116.49,
+      "level": 41,
+      "gold": 343361,
+      "essence": 4666,
+      "knowledge": 12629,
+      "ranks": {
+        "attunement": 3,
+        "studies": 3,
+        "midas": 3
+      },
+      "growthCost": {
+        "essence": 97,
+        "knowledge": 152,
+        "gold": 695
+      },
+      "history": 12
+    }
+  ]
+}

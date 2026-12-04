@@ -38,3 +38,12 @@ The integrated release preflight executed 35 tests with zero failures or skips. 
 ## FoldFarer browser persistence
 
 The exact compatibility pin also passed a loopback Chromium offline reload with the actual service worker, real touch movement and synthetic Folio checkpoint preservation in three runs. The six required caches were present and no request reached the server while offline. See MOBILE_WORKSHOP.md.
+
+## Version 1.0 campaign evidence
+
+- The FoldFarer historical chronology, action reduction and integrated campaign are in evidence/diagnostics. A new Codex session reproduced checkout and owner validation without access to earlier conversation history.
+- Runegrave verified the authored room build and original regression suite. Visual Forge recorded two equivalent-output benchmarks and measured repetitive inputs. Runegrave, Dominion, Primal Knight and Hearth & Harbor simulation reports describe scripted rather than rendered play.
+- The Bit Bazaar browser migration exercised real startup and restore with synthetic saves. The FoldFarer interrupted cache installation left the active shell and checkpoint intact.
+- The mobile folder contains Android debug compile, package asset verification and emulator results. The platform gates document physical-device and signing requirements.
+- Commerce reports show an isolated SQLite-backed integration for each pinned game, durability across process interruption and unchanged game-save hashes. Store and ad-provider acceptance remains open.
+- A registry advisory snapshot reported zero known advisories for the locked Foundry Node dependencies on 2026-12-04.

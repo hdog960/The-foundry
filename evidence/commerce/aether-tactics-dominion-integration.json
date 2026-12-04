@@ -1,0 +1,57 @@
+{
+  "scope": "representative offline integration with synthetic gameplay state and mock providers",
+  "repository": "hdog960/aether-tactics-dominion",
+  "revision": "a327b2c48ff2f579035de8c0aaefafab7b6fdb36",
+  "commerceMode": "disabled",
+  "fixtureMode": "sandbox",
+  "slot": "profile-overlay",
+  "pass": true,
+  "gameSaveSha256Before": "b750e52892ba7c3fc9ed3a5cac72bd8fc6c8522ff6fb7385118c667838caaa5d",
+  "gameSaveSha256After": "b750e52892ba7c3fc9ed3a5cac72bd8fc6c8522ff6fb7385118c667838caaa5d",
+  "fixtureStages": [
+    {
+      "stage": "started",
+      "checks": [
+        "pending purchase and locked preview",
+        "explicit ad consent",
+        "archived premium gated before purchase"
+      ],
+      "gameSaveSha256": "b750e52892ba7c3fc9ed3a5cac72bd8fc6c8522ff6fb7385118c667838caaa5d"
+    },
+    {
+      "stage": "recovered",
+      "checks": [
+        "verified ad completion after restart",
+        "purchase and duplicate",
+        "paid preview equipment",
+        "late archived premium claim"
+      ],
+      "gameSaveSha256": "b750e52892ba7c3fc9ed3a5cac72bd8fc6c8522ff6fb7385118c667838caaa5d"
+    },
+    {
+      "stage": "interrupted",
+      "checks": [
+        "process terminated during uncommitted transaction"
+      ]
+    },
+    {
+      "stage": "reconciled",
+      "checks": [
+        "committed marker preserved",
+        "offline entitlement view",
+        "ad recovery without duplicate and durable cap",
+        "durable seasonal receipt",
+        "refund and stale restoration rejection",
+        "cosmetic fallback",
+        "trusted clock rollback rejected"
+      ],
+      "gameSaveSha256": "b750e52892ba7c3fc9ed3a5cac72bd8fc6c8522ff6fb7385118c667838caaa5d"
+    }
+  ],
+  "inputBlobs": [
+    {
+      "path": "v45-engine.js",
+      "hash": "fed66a962474bc28ef14e3a8188600770f4a6a19"
+    }
+  ]
+}

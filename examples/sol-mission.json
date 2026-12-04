@@ -4,24 +4,23 @@
     "Continue the approved Foundry Version 1.0 master roadmap."
   ],
   "completed": [
-    "Phase 0 foundation",
-    "FoldFarer historical red/green ACT replay and diagnostic package",
-    "Runegrave and Bit Bazaar content pilots and deterministic local simulations",
-    "Visual, persistence, mobile and offline commerce pilot commands",
-    "Real FoldFarer offline reload through the service worker and pinned save preservation"
+    "Phases 0, I, II, III, IV, V and VIII acceptance",
+    "Exact campaign and automated receipts are distributed with the handoff"
   ],
   "remaining": [
-    "Complete Phase I release-wide Diagnostic Engine acceptance.",
-    "Complete the independent later-phase integration and Version 1.0 qualification gates."
+    "Phase VI physical device and platform qualification",
+    "Phase VII authorized store and ad sandbox tests",
+    "Final 1.0 release gate"
   ],
   "tests": [
-    "node bin/foundry.mjs test",
-    "node bin/foundry.mjs release"
+    "Clean locked install and exact-head tests. Consult the matching verification JSON for exit codes and totals.",
+    "Campaign receipt is bound to the current candidate SHA."
   ],
   "evidence": [
+    "Foundry-1.0-local-verification.json",
+    "Foundry-1.0-local-campaign.json",
     "docs/QA_EVIDENCE.md",
-    "docs/CURRENT_HANDOFF.md",
-    "docs/PROGRESS.json"
+    "docs/EXTERNAL_BLOCKERS.md"
   ],
   "defects": [
     "D-02 FoldFarer phone journal target",
@@ -31,14 +30,14 @@
     "See docs/EXTERNAL_BLOCKERS.md"
   ],
   "next": [
-    "Extend Phase I with a reviewed integrated gameplay scenario and replay reduction, then preserve its exact revision evidence.",
-    "Expand real game integrations under the recorded roadmap and evidence limits."
+    "Run physical Android and iPhone checks of the pinned FoldFarer shell under the device owner approval.",
+    "Connect only the designated app and test storefront/ad accounts after their roles and approved products are identified."
   ],
   "verify": [
     "npm ci --ignore-scripts --no-audit --no-fund",
     "node bin/foundry.mjs test"
   ],
   "rollback": [
-    "Use the prior qualified Foundry commit in a separate clean checkout."
+    "In a separate Foundry checkout run git checkout --detach 249356afbfc44aa551fa94f0a40247cf99636d50, then npm ci --ignore-scripts --no-audit --no-fund."
   ]
 }

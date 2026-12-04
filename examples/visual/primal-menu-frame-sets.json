@@ -1,0 +1,11 @@
+{
+  "provenance": "Primal Knight committed menu emblems at 684f4233d98ee829006303b6f071daa9c82d3583",
+  "columns": 4,
+  "frameSets": [{
+    "pivot": [48, 40],
+    "files": [
+      "battle.png", "fortress.png", "gear.png", "hero.png", "power.png", "research.png",
+      "runes.png", "skills.png", "stations.png", "suppression.png", "training.png"
+    ]
+  }]
+}

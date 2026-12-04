@@ -1,0 +1,306 @@
+{
+  "formatVersion": 1,
+  "scenario": "bit-bazaar-historical-save-browser",
+  "repository": "hdog960/The-Bit-Bazaar",
+  "revision": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+  "inputBlobs": {
+    "preview-v0.62.0.html": "f110ddfe78c5f3d55ada9d2cc613eeed0fa871a4",
+    "style-v0.62.0.css": "01a5d47710950fa96aa22153da4c91ba3a0684c4",
+    "game-v0.62.0.js": "2d27c09a622ea7cfad7db13afb41e91e40a20f39",
+    "manifest.webmanifest": "b929f81946eafb2c02f6ebddfa7303fd6c83e1f3",
+    "icon.png": "9a7dee01fc03cf79cb75db3a540be6d98ed77872",
+    "assets/collection.js": "ee184c675c690505a43a852dd2a0b9d6f8ca2a39",
+    "assets/collection-extension.js": "01ffa8f1de9519dab434573d9534ff9976079c15",
+    "assets/optimized-sprites.js": "c82d4351860e5b9e73423cfa3fa9e6863dacec59",
+    "assets/figurines.png": "e5998375643d3b4b9a9bff94a171722c4e30e6b0",
+    "assets/decor-v0.19.js": "f6deb7714f628c6fac938734fec9b22cf70c6c7a",
+    "assets/decor-expansion-v0.20.js": "01cf0104036773b3d8274d53b2916bb49690a5c4",
+    "assets/decor-expansion-v0.21.js": "aa66f659bc82649a9987dd6160982460bc165ebc",
+    "assets/decor-expansion-v0.22.js": "27925f71971aee5734323848ba6645dbcf3d9934",
+    "assets/decor-expansion-v0.25.js": "439ff2905f89504213c01005c972d12750c542ac",
+    "assets/decor-sites-v0.26.js": "d8ac784b675f5f4e92ce5e4465aac33b919660e4",
+    "assets/decor-endcaps-v0.28.js": "4b8effe4da2f77de9102d36097da533468ffbc1e",
+    "assets/decor-art-v0.28.js": "2443ece7f321fe01c38e3b0d0e9bd35e941a13be",
+    "assets/decor-art-v0.29.js": "fbab379dc496089bbd5403bf404d7421c83e5f6f",
+    "assets/decor-art-v0.32.js": "ae48639900dd34a79b6e6ded5b8bf13e6df85867",
+    "assets/decor-sites-v0.32.js": "6ba620635f7adcbafa0c8dc7f8fbff4baac78a99",
+    "assets/decor-art-v0.33.js": "9ec9dbadc5e776d89b76c91f113df3f4f04075a1",
+    "assets/decor-sites-v0.33.js": "4df55f5818be47ca7d0c19ccb7b971185099560c",
+    "assets/decor-art-v0.34.js": "0831692bbf792b059195b8923a3c390f9f66d37a",
+    "assets/decor-sites-v0.34.js": "5a1bf32a486643727a67b08422cbd4d3103de02f",
+    "assets/decor-art-v0.35.js": "b862021436e99ff4de03ec1f10060d6e8d4fc31c",
+    "assets/decor-sites-v0.35.js": "bb09b35aa421b74dcc294f10c3c026057bffd58e",
+    "assets/decor-art-v0.36.js": "6f4e00aa94f23d4e1f37646c146bbc47076c000b",
+    "assets/decor-art-v0.37.js": "8823af6261c30ae22cac26fdb0c02d2c0b0bdab7",
+    "assets/decor-sites-v0.36.js": "47bfa553159cb201985aab3268e7f19265e85f7e",
+    "assets/decor-workshop-v0.46.js": "87fae117f2c719efb6c7063bcea49808f2393f95",
+    "assets/room-workshop-v0.46.js": "ad9b5bb83d2b8efbb3d373ac7fcfc7ef2fcafb75",
+    "assets/decor-runtime-v0.52.js": "41cdd0f3e633323e24779f4ed4365ddad68b799c",
+    "assets/decor-map-v0.38.js": "a0743dbd93a2848c54bc09fdbb7c9ada38e2ef28",
+    "assets/decor-world-v0.41.js": "8cab54b093ea3a816c5d64877f6cc4b22e6743ff",
+    "assets/decor-visibility-v0.41.js": "f1ed5f4db5aeaafc62531aa5c8d071403c210979",
+    "assets/figure-integrity-v0.43.js": "f3cb4e406aac241c650f9e5765073f062cde743c",
+    "assets/achievements-v0.57.js": "13d1af93b680017914b20cafc2dbe68c6fdbe52e",
+    "assets/finale-v0.58.js": "d3c750a06fcb85590fa0830a7a8e4022b8a0e13b",
+    "assets/postgame-v0.59.js": "cf76b8b978a483ad5c82c8dbb993d0e83acd0007",
+    "assets/showcase-v0.60.js": "4d657c75565b09f6cf6eae4c2f61e0295ae645ef",
+    "assets/postcards-v0.61.js": "40030ad6f55fe896b8bacaef33ce3cf95769104b",
+    "assets/visibility-v0.62.js": "7a947ce7702038699faae3d0eb7eb38a44f5cff1",
+    "assets/save-manager-v0.58.js": "cd8f17d58f14cd5b9a2144e046895ed41125f518",
+    "assets/cowards-glasses-v0.54.js": "1c3de10862366825f8d15f4c1f3ef33c9aa553ba",
+    "assets/lifetime-honors-v0.55.js": "9fc8b7ad5cde2b694614ca609e7a7af0fef0ea1e",
+    "assets/journeys-v0.56.js": "1d9230ca26239bf958d14014f8fe33d2917aed5e",
+    "assets/boot-recovery-v0.50.js": "08c24378b644a8fb3a6c106fbbf02dfce01ce305",
+    "assets/device-qa-v0.52.js": "1e10a58aa2f6b3c2d0ffe7df8d44a491f37a3945"
+  },
+  "browser": {
+    "engine": "chromium",
+    "version": "158.0.8127.89",
+    "mode": "headless touch emulation",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    }
+  },
+  "initialState": {
+    "namespace": "bit-bazaar-save-v1",
+    "rows": 20,
+    "source": "synthetic"
+  },
+  "expected": true,
+  "actual": true,
+  "pass": true,
+  "runtimeErrors": 0,
+  "actions": [
+    {
+      "action": "Legacy migration preserves progression",
+      "detail": {
+        "pass": true
+      },
+      "elapsedMs": 1403
+    },
+    {
+      "action": "Migrated shop reopens without changing progression",
+      "detail": {
+        "pass": true
+      },
+      "elapsedMs": 1618
+    },
+    {
+      "action": "Corrupt startup holds autosaves and exports exact raw bytes",
+      "detail": {
+        "pass": true
+      },
+      "elapsedMs": 1938
+    },
+    {
+      "action": "Malformed and quota-rejected files preserve recovery copies",
+      "detail": {
+        "pass": true
+      },
+      "elapsedMs": 2015
+    },
+    {
+      "action": "Valid backup file restores and reopens live progression",
+      "detail": {
+        "pass": true
+      },
+      "elapsedMs": 2220
+    }
+  ],
+  "requests": {
+    "events": [
+      {
+        "method": "GET",
+        "resource": "document",
+        "path": "/preview-v0.62.0.html",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "stylesheet",
+        "path": "/style-v0.62.0.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/collection.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/collection-extension.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/optimized-sprites.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-v0.19.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-expansion-v0.20.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-expansion-v0.21.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-expansion-v0.22.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-expansion-v0.25.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-sites-v0.26.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-endcaps-v0.28.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.28.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.29.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.32.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-sites-v0.32.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.33.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-sites-v0.33.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.34.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-sites-v0.34.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.35.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-sites-v0.35.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.36.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-sites-v0.36.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-art-v0.37.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-workshop-v0.46.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/room-workshop-v0.46.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-runtime-v0.52.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-map-v0.38.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "resource": "script",
+        "path": "/assets/decor-world-v0.41.js",
+        "status": 200
+      }
+    ],
+    "dropped": 158
+  },
+  "requestFailures": {
+    "events": [],
+    "dropped": 0
+  },
+  "runtime": {
+    "events": [],
+    "dropped": 0
+  },
+  "rejectedPromises": 0,
+  "elapsedMs": 2220
+}

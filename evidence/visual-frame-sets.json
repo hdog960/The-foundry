@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "pass": true,
+  "measurement": "Scalar JSON values per authored manifest. Includes frame IDs, paths, numbers and preview instructions. Build wall times are recorded for both variants.",
+  "results": [
+    {
+      "style": "primal-menu",
+      "repository": "hdog960/Primal-Knight",
+      "revision": "684f4233d98ee829006303b6f071daa9c82d3583",
+      "inputBlobs": {
+        "assets/menu/battle.png": "d8071524fb72c969ffe6e720762979c994bd0659",
+        "assets/menu/fortress.png": "e82d0ff06fda1e66a022049ec647c08ac6213a0b",
+        "assets/menu/gear.png": "593d884b45a78d0069a10b8f716f746532dec2cc",
+        "assets/menu/hero.png": "45bfe24728ab93ece6a6a27196d8c93524cd9887",
+        "assets/menu/power.png": "13ab39aabe765c0e46cf2ca3f019936446cd318b",
+        "assets/menu/research.png": "216c0290de81bcac46955ac64e95cf6b1a09f8ad",
+        "assets/menu/runes.png": "1dc02baef076d789202494b670173a1a4d2cb1ee",
+        "assets/menu/skills.png": "8f443cbe6c5ee71f870fdcf26420d1260938d63a",
+        "assets/menu/stations.png": "e82d0ff06fda1e66a022049ec647c08ac6213a0b",
+        "assets/menu/suppression.png": "f03b06c1ea6d5ec02beb07312b87a1e5342c78e5",
+        "assets/menu/training.png": "13ab39aabe765c0e46cf2ca3f019936446cd318b"
+      },
+      "explicit": {
+        "manifestScalarValues": 46,
+        "buildWallMs": [
+          288,
+          306,
+          305,
+          238
+        ]
+      },
+      "compact": {
+        "manifestScalarValues": 15,
+        "buildWallMs": [
+          296,
+          447,
+          270,
+          244
+        ]
+      },
+      "reductionPercent": 67,
+      "byteIdenticalOutputFiles": 14,
+      "result": {
+        "frames": 11,
+        "animations": 0,
+        "atlasSize": [
+          328,
+          153
+        ],
+        "atlasSha256": "cc8dbe7008e8e4fe24f971df599e5e22da327fdffcb314405f9aedfb385b2346",
+        "issues": 0
+      }
+    },
+    {
+      "style": "veilward-wanderer",
+      "repository": "hdog960/Vielward",
+      "revision": "e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+      "inputBlobs": {
+        "assets/hero_approved_8way_v12.webp": "6c41591697ca4e5b39185b110f7332b676e3c25d"
+      },
+      "explicit": {
+        "manifestScalarValues": 298,
+        "buildWallMs": [
+          1017,
+          527,
+          569,
+          1495
+        ]
+      },
+      "compact": {
+        "manifestScalarValues": 22,
+        "buildWallMs": [
+          706,
+          761,
+          1522,
+          1746
+        ]
+      },
+      "reductionPercent": 93,
+      "byteIdenticalOutputFiles": 43,
+      "result": {
+        "frames": 32,
+        "animations": 8,
+        "atlasSize": [
+          432,
+          1208
+        ],
+        "atlasSha256": "a6b3b336b0b57de21bc80fdf2bf0b44ba99f4066141d73c64174ac6bce040771",
+        "issues": 0
+      }
+    }
+  ]
+}

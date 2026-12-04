@@ -1,3 +1,5 @@
+import { commerceState } from './state.mjs';
+
 const idPattern = /^[a-z0-9][a-z0-9._-]{0,95}$/;
 const awardKinds = new Set(['cosmetic','permanent','premium','expansion','season-pass']);
 const storefronts = new Set(['app-store','google-play']);
@@ -25,7 +27,7 @@ export function catalogPlan(plan) {
   if (mode !== 'disabled' && mode !== 'sandbox') throw Error('Unsupported commerce mode.');
   const ids = new Set(), skus = new Set();
   const products = plan.products.map(product=>{
-    const {id,kind,title,description,entitlements,storeIds} = product;
+    const {id,kind,title,description,entitlements,storeIds,seasonIds} = product;
     if (!identifier(id) || ids.has(id) || !awardKinds.has(kind) || !validListingText(title,100) ||
       !validListingText(description,1000) || !Array.isArray(entitlements) || entitlements.length === 0 ||
       entitlements.length > 32 || entitlements.some(key=>!identifier(key)) || new Set(entitlements).size !== entitlements.length ||
@@ -35,6 +37,9 @@ export function catalogPlan(plan) {
       (product.proposedPrice !== undefined && (!Number.isSafeInteger(product.proposedPrice?.minorUnits) ||
         product.proposedPrice.minorUnits < 0 || !/^[A-Z]{3}$/.test(product.proposedPrice.currency))))
       throw Error('Invalid or duplicate product definition.');
+    if (seasonIds !== undefined && (!Array.isArray(seasonIds) || !seasonIds.length || seasonIds.length > 120 ||
+        seasonIds.some(seasonId=>!identifier(seasonId)) || new Set(seasonIds).size !== seasonIds.length))
+      throw Error('Invalid or duplicate planned season IDs.');
     if (!storeIds || Object.keys(storeIds).length === 0) throw Error('Product needs at least one explicit storefront ID.');
     ids.add(id);
     const bindings = {};
@@ -45,10 +50,11 @@ export function catalogPlan(plan) {
       bindings[store] = sku;
     }
     return {id,kind,title,description,entitlements:[...entitlements],storeIds:bindings,
+      ...(seasonIds ? {seasonIds:[...seasonIds]} : {}),
       assetRefs: product.assetRefs ? [...product.assetRefs] : undefined,
       proposedPrice:product.proposedPrice ? {minorUnits:product.proposedPrice.minorUnits,currency:product.proposedPrice.currency} : undefined};
   });
-  return {schemaVersion:1,app:plan.app,mode,products,checklist:['Confirm product IDs and entitlement mappings',
+  return {schemaVersion:1,app:plan.app,mode,products,checklist:['Confirm product IDs, entitlement mappings and applicable season IDs',
     'Approve pricing in each local storefront','Verify restoration and revoked purchases in sandbox',
     'Confirm privacy inventory and creator approval before submitting listings']};
 }
@@ -63,20 +69,25 @@ function normalizedPurchase(claim) {
 }
 
 // Verification is supplied by the host. Purchase inputs never drive state directly.
-export function purchaseLedger(plan, {account, verify} = {}) {
+export function purchaseLedger(plan, {account, verify, store} = {}) {
   const catalog = catalogPlan(plan);
   if (!identifier(account)) throw Error('Purchase ledger requires an account identifier.');
   if (catalog.mode === 'sandbox' && typeof verify !== 'function') throw Error('Sandbox mode requires a verifier.');
-  const bindings = new Map(), transactions = new Map();
+  const bindings = new Map();
+  const state = commerceState(store,['purchases',catalog.app,account],{transactions:{}});
   for (const product of catalog.products)
     for (const [store,sku] of Object.entries(product.storeIds)) bindings.set(store+'\0'+sku,product);
 
-  function ownership() {
+  function entitlements({transactions}) {
     const grants = new Set();
-    for (const {purchase,product} of transactions.values())
-      if (purchase.status === 'purchased') for (const key of product.entitlements) grants.add(key);
+    for (const purchase of Object.values(transactions)) {
+      const product = bindings.get(purchase.store+'\0'+purchase.sku);
+      if (purchase.status === 'purchased' && product)
+        for (const key of product.entitlements) grants.add(key);
+    }
     return [...grants].sort();
   }
+  function ownership() { return catalog.mode === 'sandbox' ? entitlements(state.read()) : []; }
 
   async function apply(assertion) {
     if (catalog.mode === 'disabled') return {result:'disabled',entitlements:[]};
@@ -91,16 +102,19 @@ export function purchaseLedger(plan, {account, verify} = {}) {
     const product = bindings.get(purchase.store+'\0'+purchase.sku);
     if (!product) return result('unknown-product');
     const key = purchase.store+'\0'+purchase.transaction;
-    const previous = transactions.get(key)?.purchase;
-    if (previous) {
-      if (previous.sku !== purchase.sku) return result('transaction-conflict');
-      if (purchase.revision < previous.revision) return result('stale');
-      if (purchase.revision === previous.revision) return result(previous.status === purchase.status ? 'duplicate' : 'transaction-conflict');
-      if (!transitions[previous.status].has(purchase.status)) return result('invalid-transition');
-    }
-    // The read, comparison and write share one synchronous turn after provider verification.
-    transactions.set(key,{purchase,product});
-    return result('applied');
+    return state.update(draft=>{
+      const outcome = result=>({result,entitlements:entitlements(draft)});
+      const previous = draft.transactions[key];
+      if (previous) {
+        if (previous.sku !== purchase.sku) return outcome('transaction-conflict');
+        if (purchase.revision < previous.revision) return outcome('stale');
+        if (purchase.revision === previous.revision)
+          return outcome(previous.status === purchase.status ? 'duplicate' : 'transaction-conflict');
+        if (!transitions[previous.status].has(purchase.status)) return outcome('invalid-transition');
+      }
+      draft.transactions[key] = purchase;
+      return outcome('applied');
+    });
   }
   return {apply,ownership};
 }

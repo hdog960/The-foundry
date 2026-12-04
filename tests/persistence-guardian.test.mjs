@@ -109,3 +109,17 @@ test('gameplay reward receipt is replay-safe after a lost acknowledgement and re
   assert.deepEqual(replay.state.items,[{id:'ore',amount:6}]);
   assert.throws(()=>applyGameplayReward(delivered.state,{...claim,amount:5},6),/Conflicting/);
 });
+
+test('Bit Bazaar historical web build migrates and restores browser saves',
+  {skip:!(process.env.FOUNDRY_TEST_CHROMIUM && process.env.FOUNDRY_TEST_BIT_BAZAAR) &&
+    'Set FOUNDRY_TEST_CHROMIUM and FOUNDRY_TEST_BIT_BAZAAR.'},async()=>{
+    const report=await run(['verify-bit-bazaar-browser',process.env.FOUNDRY_TEST_BIT_BAZAAR,
+      '--browser',process.env.FOUNDRY_TEST_CHROMIUM]);
+    assert.equal(report.pass,true);
+    assert.equal(report.runtimeErrors,0);
+    assert.deepEqual(report.actions.filter(entry=>entry.detail?.pass).map(entry=>entry.action),[
+      'Legacy migration preserves progression', 'Migrated shop reopens without changing progression',
+      'Corrupt startup holds autosaves and exports exact raw bytes', 'Malformed and quota-rejected files preserve recovery copies',
+      'Valid backup file restores and reopens live progression',
+    ]);
+  });

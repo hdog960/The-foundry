@@ -1,7 +1,7 @@
 import ts from 'typescript';
 import { blobs, originSlug } from '../core/snapshot.mjs';
 
-const reviewed = '9a7ec72d6d83414141ff2c02aa20f22484afcb17';
+export const runegraveRevision = '9a7ec72d6d83414141ff2c02aa20f22484afcb17';
 const route = 'src/run/firstSoul.ts';
 const enemy = 'src/enemies/encounters.ts';
 const realms = 'src/content/realmCatalog.ts';
@@ -22,7 +22,7 @@ function readValue(node) {
 }
 
 export function importRunegrave(snap) {
-  if (originSlug(snap.root)?.toLowerCase() !== 'hdog960/runegrave' || snap.sha !== reviewed)
+  if (originSlug(snap.root)?.toLowerCase() !== 'hdog960/runegrave' || snap.sha !== runegraveRevision)
     throw Error('Runegrave catalog import requires the reviewed game pin.');
   const sources = blobs(snap,[route,enemy,realms]);
   function read(path,name) {

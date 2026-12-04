@@ -32,7 +32,19 @@ The command copies nine committed assets, produces their Git blob and SHA-256 re
 
 From the staging directory, use the commands in `NATIVE.md` to install the lock and add the target platforms. Verify each copy with `mobile verify-shell <directory> --platform android` or `--platform ios`. Use the generated plan for app identifier, landscape policy, icon sources and pending version decisions.
 
-Android SDK was unavailable on this Windows host and native iOS compilation requires a supported Mac and Xcode. Compiled apps, simulators, physical devices, code signing, native launch visuals, save migration across origins, platform lifecycle and app-store preparation remain pending. The local file copy preserves the existing PWA files without deploying them. [Native prep evidence](../evidence/mobile/foldfarer-native.json) · [Capacitor environment requirements](https://capacitorjs.com/docs/getting-started/environment-setup)
+The local file copy preserves the existing PWA files without deploying them. [Native prep evidence](../evidence/mobile/foldfarer-native.json) · [Capacitor environment requirements](https://capacitorjs.com/docs/getting-started/environment-setup)
+
+## Android native build and emulator
+
+On Windows, `:app:assembleDebug` completed with 62 executed tasks using Temurin JDK 21.0.13.1+2, SDK 37, Gradle 9.8.2, and Android Gradle Plugin 9.4.1. The APK's Android debug signature verified, and all nine web asset byte counts and SHA-256 hashes matched the bundle receipt inside the APK. No release signing keys were needed. [Android evidence](../evidence/mobile/foldfarer-android.json)
+
+In a hardware-accelerated AOSP Android 17 (API 37) Pixel 6 emulator, a fresh debug install opened offline with airplane mode on and Wi-Fi and mobile data off. Touch input moved Tavi from `(355, 654)` to `(377.5, 629.25)` in the Folio. Android reported a successful hot return from Home and a cold launch after `am force-stop`. Continue Adventure reopened gameplay with the moved position and facing. The tested debug shell follows OS orientation, so it can briefly return to portrait before rotating back. The pinned web app's portrait prompt says “iPhone” on Android. The separately delivered `Foundry-Android-evidence` folder contains the debug APK and the fresh launch, Continue Adventure, and restored gameplay screenshots. The repository evidence records their SHA-256 hashes. [Artifact receipt](../evidence/mobile/foldfarer-android.json)
+
+## Remaining platform gates
+
+To compile and run the iOS shell, use an Apple silicon Mac on macOS Tahoe 26.6 or newer, Xcode 27 or newer, command-line tools and a supported iOS Simulator runtime. Physical iPhone qualification also needs a paired iPhone, Developer Mode and development signing. TestFlight requires an Apple Developer Program team, a registered bundle ID and an authorized App Store Connect role. [Xcode 27 requirements](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes) · [Apple device setup](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) · [TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/)
+
+Physical Android certification needs an authorized device with USB or wireless debugging and an appropriate WebView. Play distribution needs the release app's registered package, authorized Play Console account and upload key. Native visual polish, audio interruption, system share, cross-origin save import and performance on physical hardware remain separate device or release checks. [Android device setup](https://developer.android.com/studio/run/device) · [Android signing](https://developer.android.com/studio/publish/app-signing)
 
 ## Maintain
 
@@ -40,4 +52,6 @@ The browser audit uses Chromium's experimental safe-area override and evaluates 
 
 ## Offline service-worker pilot
 
-Run `node bin/foundry.mjs mobile offline-foldfarer <foldfarer-root> --browser <chromium>`. It starts an ephemeral IPv4 loopback server serving only the nine pinned web assets. A fresh browser context initializes a synthetic save once, waits for the actual service worker, verifies all six shell cache entries, and moves Tavi before forcing an offline reload. After reload it checks the active worker, companion flag, area and restored position. No offline request reached the server in three passing runs. Interrupted updates and stale cache migration remain separate checks. [Offline evidence](../evidence/mobile/foldfarer-offline.json)
+Run `node bin/foundry.mjs mobile offline-foldfarer <foldfarer-root> --browser <chromium>`. It starts an ephemeral IPv4 loopback server serving the nine pinned web assets. A fresh browser context initializes a synthetic save once, waits for the actual service worker, verifies all six shell cache entries, and moves Tavi before forcing an offline reload. After reload it checks the active worker, companion flag, area and restored position. [Initial offline evidence](../evidence/mobile/foldfarer-offline.json)
+
+The same run then serves a synthetic successor whose worker differs only in its cache version. A single CSS request returns HTTP 503 during `install` and the installing worker becomes redundant. The old worker stays in control with a complete shell and reloads the persisted checkpoint while offline. After the fault is removed, the successor reaches `activated`, evicts the stale cache, and starts offline with the same persisted state and on-screen position. These checks cover the browser lifecycle on one origin. Native WebView and installed Safari lifecycle have separate device gates. [Interrupted update evidence](../evidence/mobile/foldfarer-update.json)

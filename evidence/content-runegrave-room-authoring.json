@@ -1,0 +1,1180 @@
+{
+  "formatVersion": 1,
+  "pass": true,
+  "revision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+  "batchSha256": "e8d49d01124ba8d23a6c7562869303a7c81ffcc13507da9f5c00336a8677f4c9",
+  "integration": {
+    "source": "src/run/firstSoul.ts",
+    "inputBlob": "9ef2258cdc3ed297deb5c3ea06a54e4a1f2e1800",
+    "replacements": [
+      {
+        "id": "room:fs-04",
+        "line": 23,
+        "column": 43,
+        "original": "[['draugr','wisp']]",
+        "replacement": "[[\"archer\",\"shade\"],[\"charger\"]]"
+      },
+      {
+        "id": "room:fs-12",
+        "line": 25,
+        "column": 23,
+        "original": "[['draugr','sentinel']]",
+        "replacement": "[[\"sentinel\",\"wisp\"],[\"shade\"],[\"draugr\",\"archer\"]]"
+      }
+    ]
+  },
+  "build": {
+    "pass": true,
+    "typescript": "5.8.3",
+    "sourceSha256": "e2500bdf3e3bf06755730136e724641273dfc02f4bcd450c87e67d2f6102e2a6",
+    "compiledRegistrySha256": "7b9793a3d5da241491ccad17930fca22582122ddf069816e14436982b32917f5",
+    "sourceInputBlobs": {
+      "package.json": "dd18e8ee80fdd18969ed948fdd391d349a4cb549",
+      "tsconfig.json": "592630d93edc1dda6163850f3480c0dcfb065392",
+      "index.html": "ad109b150a6b42a3789a72528e37e31f3453ab97",
+      "styles.css": "7085ef0a688eaffe801ce233cde66efdfda22a9b",
+      "sw.js": "ed1f6fbc9a464c915003d8bb6885abacdc9288e4",
+      "manifest.webmanifest": "68de216d97e1f729c75b49c88472d168435204f2",
+      ".github/workflows/pages.yml": "da88a894978bbdf68ce26bf1ad9f4c4ee6527743",
+      ".github/workflows/ci.yml": "a4cf0e5d0b942465b87a5bebe201584ad4e3979c",
+      "js/combat/combatArt.js": "8a1b3b5845fa32330e6db972f2bfcd09b4cdc784",
+      "js/combat/sagaImpactCarvings.js": "a0291c6229cb4e0549bf601fc83b5e5600ed0e4b",
+      "js/combat/sagaPracticeCarvings.js": "39fe0e3052bcf6870bf6b37adac495e2507acb5d",
+      "js/combat/sagaSoulboltRuneInk.js": "b16cdea6bcdcdab46f79425068afb8cc08e863d0",
+      "js/combat/soulbolts.js": "1e07d4d5edd26b2d1404a21dad497d29796dd079",
+      "js/content/realmCatalog.js": "5486a8719f40d07ec73453b93b65ed309824773f",
+      "js/core/ids.js": "9c96ffa337e5e96f700787c26403e280b3eddef9",
+      "js/core/rng.js": "d14f7c715322ca3ad9ee71f9ad371a68a049b1fd",
+      "js/core/version.js": "ad2a5c8a4a1a37e819b52982a3db814a3aca966a",
+      "js/enemies/armorAccents.js": "99822b576998539238f353c262cca5e93a8abf52",
+      "js/enemies/attackLaneInk.js": "ad101a3f507ec4e2981cdfea703953a904e62bde",
+      "js/enemies/attackPoseFrames.js": "702bd798da9c40f5957b5e2515f3d9a69d839fe8",
+      "js/enemies/encounters.js": "d875c6ace6df535be4b92e35a37bf166e7856138",
+      "js/enemies/enemyArt.js": "66ed8a330d07e44f04388aefa71801850f2a375f",
+      "js/enemies/gestureArt.js": "4c15f6fafc8563a4b892e34436eb8af96719a502",
+      "js/enemies/hostileProjectileArt.js": "6de9d4a8f19b659cff9eb417d75f43849d4f0609",
+      "js/enemies/ritualWarningInk.js": "5a78d4d32e1b957e469f03c85f1d019a33565801",
+      "js/enemies/sagaCastWards.js": "9ffd8d924e72d1d1dfcd6f56e2d27d551933ff6c",
+      "js/enemies/sagaFlightRunes.js": "122058ee37167f3781a2c7f69d6392b6b9717795",
+      "js/enemies/strikeSilhouettes.js": "dbb236acdaa63266d28587b8d626081a379dff57",
+      "js/enemies/visualMotion.js": "c6a4329f4cb975101294d68742d5c7f27de61601",
+      "js/enemies/warningClarity.js": "f642ff5e9a1f07780a91be08af1f6044b8cf64eb",
+      "js/health/emberTrial.js": "d00d77256f0beb6764827c83759f089d9dafe75d",
+      "js/health/healthArt.js": "aeff680eea31a8d317a6f9fff3b4ce3671f329c4",
+      "js/health/mortalHearts.js": "dcf3a8340bb1f6aadd9fe43b9653a31b71befc77",
+      "js/input/twinStick.js": "49689eb9a2e317461ba046900648f8c97050e8a2",
+      "js/input/vector.js": "b273785ea9bcf292cdb05a3c1c7ed54739b694d1",
+      "js/main.js": "1933eb450d78f33841496f7580efbb4a5ce30e1a",
+      "js/physics/fixedStep.js": "381f0cc4678b936e2cdc0100bdec19c979aba38e",
+      "js/physics/world.js": "b7f90036f8904ba4e24c0d5a57e95f5736e30ef2",
+      "js/platform/firstRunGuide.js": "c0fda077c68aba2321277792a93a67cb62fd5c9e",
+      "js/platform/pwa.js": "37a64abed71d30cb7093030fd71457bd3fca8d72",
+      "js/platform/relicDiscovery.js": "3638f58f8fa0b336826357f42bf3dbf656efca0a",
+      "js/run/firstSoul.js": "713c48e9e1222d8207d4b8c9ad3d6e407aa80136",
+      "js/run/lootArt.js": "bc8fba6b9512edf2148ce6fdae5f59e7fcf0b72a",
+      "js/run/relicBattleArt.js": "b6af17d2e61906ead151a5a17c72a7376ea8886b",
+      "js/run/relicCrests.js": "f2da5ef09133126421fb230ddb8c908b22e90cc3",
+      "js/run/relicImpact.js": "37f79447a5facce5dbe9dcbf02b9090c8b46e952",
+      "js/run/sagaEarnedRelicSeals.js": "e4286048c6de1aeffc9e19ea7c1720905d966bf7",
+      "js/run/sagaPlinthArt.js": "9cb5d6ed64dcf232d673f4d56c962ddf6c9d4d31",
+      "js/run/wayfinding.js": "6763aa0e3a83f95bbe2de5943e8e19f50e3c4d63",
+      "js/scene/ageStoneArt.js": "71ea6dffb6d5928d4b201bf13a18117d7ea37f0f",
+      "js/scene/chamberAmbience.js": "fe2c55517a11d3d02f21a4716b25688ebd72fe8e",
+      "js/scene/chamberSetpieces.js": "b7f8f3e8ceefe6ddf9ff3fa9b5a52319aebe6748",
+      "js/scene/chronicleFloor.js": "2da68c11861c09fd49a40da11367ab4f835c1923",
+      "js/scene/combatFeedback.js": "888e254b78597c82a6ca2f9309a236277d4974c8",
+      "js/scene/doorArt.js": "c78e47a8ff50c58470fa1612696c8666250438f2",
+      "js/scene/eddicCornice.js": "b5c35f5cfafa659453596d557a0f8b6cf8020ee3",
+      "js/scene/familyArt.js": "63deb0e66fc080792d5ad2508029f87762076f34",
+      "js/scene/familyRelief.js": "ce9e120987ff1ff3dd2216fa4d1319f07faafe96",
+      "js/scene/familyTrim.js": "3fb51e970bd186d256143b616f318079fe7cab4b",
+      "js/scene/heroActionSilhouette.js": "d27cef5dea7075d58bec8c2d3d76f2c5f685d725",
+      "js/scene/kineticInk.js": "d9339aa02afbc9d4146a0581b2b4feae3f86a31c",
+      "js/scene/landmarkArt.js": "4665a0dcb4d5ba53b7b23cc1c575bd22114bdc76",
+      "js/scene/motionTrails.js": "98da0fe82db1783f87230c8ceb599fbccc759de5",
+      "js/scene/pixelSpriteAtlas.js": "c29a1fe790f39d6fea09fc2dd3def1a668687237",
+      "js/scene/roomHeraldry.js": "d5024fcac37db266fb17fe7a41c78e96ade741b9",
+      "js/scene/roomReliefs.js": "e96237b91d765bd73ab8ca32d5598b770f352268",
+      "js/scene/routeArt.js": "084e82750b4f24f3717760deabd850547eb5beba",
+      "js/scene/sagaArtwork.js": "5042df688bee44f14f501efb55c39604562039e7",
+      "js/scene/sagaBodyLanguage.js": "c7947758c9c9a651e13b732d3f408fb48e639123",
+      "js/scene/sagaDeathRites.js": "4df57aa66edaf7d973ef38fd73b38dd2e12afc69",
+      "js/scene/sagaExpression.js": "8ad566fa1ce1003b51174cb02b94c6251a4998fc",
+      "js/scene/sagaFloorFrieze.js": "1e74e3b70ebf379c7c891fbc7ee80d52b770217e",
+      "js/scene/sagaFootfalls.js": "ef35a73e334caf5cd83e2815e2b0389fbcee0440",
+      "js/scene/sagaGateArt.js": "8eb52f1e6bc6ec3022f9017e4a9b8adc40f52316",
+      "js/scene/sagaImpactFractures.js": "3fe81d5704a2380d05d141dcb009ad3bb0735b88",
+      "js/scene/sagaPillarRelief.js": "ed552a55a23f404131ee8d9a84716e3f24b5ba5f",
+      "js/scene/sagaRecoveryInk.js": "e23a80dbd0ed1bb1d7acb13a8ba0b1d406c940c8",
+      "js/scene/sagaThresholdReliefs.js": "2bf913cc33f36cbb49fb41d7bd91f6a49f7f5593",
+      "js/scene/sagaVaultCanopies.js": "e5bd93b681ded83ed2ecc9210029028ff49ce400",
+      "js/scene/sagaVitalRunes.js": "94007897adfdba5bfee9cabc6d5b907aaf0b0e8f",
+      "js/scene/sagaWayfarerOathstaff.js": "4ecc5f06f1600d53619f04a09c430dfc334447a6",
+      "js/scene/sagaWeaponAtlas.js": "c92c84892be605a858c0fe4d4c7dd60fcf265564",
+      "js/scene/sanctuaryArt.js": "1cd0ce415d90f99db5ee9470a28a7322b1720cd8",
+      "js/scene/stage.js": "057c5fc28898a7d1adfe5e8eae4b9a94d5617e6b",
+      "js/scene/threatReadout.js": "7bbbde460573dfee6c701ac8ba5494f0866718d6",
+      "js/scene/vaultDepthArt.js": "02649a1df656c392fc3cfddd7a583213e81614f8",
+      "js/scene/wardenUnboundInk.js": "996c97176f50378c3bd58593c2dcfe57314c335b",
+      "js/scene/wayfarerEmblems.js": "f5de5f506890b8a25e8eb28557542380ca79d388",
+      "js/scene/wayfarerFrameArt.js": "173fa5aee7e844a305cfacb2b3c57ccdec979a4c",
+      "js/scene/wayfarerHurtInk.js": "aeb944961dd92becd0876871a98d51b231d788d2",
+      "js/scene/wayfarerMotion.js": "4409e254e087f31c6b698f879d16d49893df02c8",
+      "js/scene/wayfarerProfileArt.js": "e7ce875d00bb338e0d17202f16e29a8f3f6691d0",
+      "js/scene/woundSigilInk.js": "19490fdb0698288196f253531470b86b8f7eb8f5",
+      "public/art/world-tree.svg": "4b3c69b9c0650303f065c0b1ab8fa64bd4693202",
+      "public/icons/runegrave-180.png": "e5d60baab1500cc01b880f4297a215fbd54a2330",
+      "public/icons/runegrave-192.png": "b6960b4291707ae6e53662164743f0ab1b62ac93",
+      "public/icons/runegrave-512.png": "d59de7313e8d4e1187a8514d8e7fc3956b891e82",
+      "public/manifest.webmanifest": "68de216d97e1f729c75b49c88472d168435204f2",
+      "public/sw.js": "ed1f6fbc9a464c915003d8bb6885abacdc9288e4",
+      "src/combat/combatArt.ts": "b36db7aeff000fd2cefb179f8ca1b4e0c72f8b79",
+      "src/combat/sagaImpactCarvings.ts": "6c0196a77030638a09f641d521107b23baae4bd7",
+      "src/combat/sagaPracticeCarvings.ts": "860e07397340359406eafcb31e2e22190bb740ee",
+      "src/combat/sagaSoulboltRuneInk.ts": "86f35acc1ba43843cf0f7c8cf131d79534b36a63",
+      "src/combat/soulbolts.ts": "ad41ccb88197acb7b9b908054b2de768ef55bf97",
+      "src/content/realmCatalog.ts": "d6be862aa3ae400533fa20746e6fd326c85c2468",
+      "src/core/ids.ts": "188b4c5be8d3d6f73b563434e1ce631be3b0fcd3",
+      "src/core/rng.ts": "ad02a9fc9600ab104404ea65c08b689da5102379",
+      "src/core/version.ts": "0c23957328a13ee4c073a03a55db939efb344ee7",
+      "src/enemies/armorAccents.ts": "959e3adea9e388517a4d1db339b5f6d13b11cc31",
+      "src/enemies/attackLaneInk.ts": "9330309053ddf8cabecadd0c6d0f3a3ea3c9d527",
+      "src/enemies/attackPoseFrames.ts": "9b2109de4213ba3fa520c726ceb5a9a246d5f058",
+      "src/enemies/encounters.ts": "410946737bc407b5bfc2113b4b8a7e2ddd27078b",
+      "src/enemies/enemyArt.ts": "dfa6a90eaabb09982327c2ab6554d43224d1ffc9",
+      "src/enemies/gestureArt.ts": "42dbc4022f07c0f3894c4c41623d24770c015a2d",
+      "src/enemies/hostileProjectileArt.ts": "e8d260e9ba0c9386b933f221db8c932c5da000b9",
+      "src/enemies/ritualWarningInk.ts": "1bf7f5efe497b6deae276bead82a2ade7e58e94b",
+      "src/enemies/sagaCastWards.ts": "18db13c41a83ef996ace6a248556657b126d698e",
+      "src/enemies/sagaFlightRunes.ts": "6105b840bd699a2887d6dae991a00f5f9d8b0357",
+      "src/enemies/strikeSilhouettes.ts": "7d037dd135550f6b19f6b980357e09de2d8e4ab9",
+      "src/enemies/visualMotion.ts": "bb9fd91c1fe494d2472e9ae7f08f60f67d24e9fc",
+      "src/enemies/warningClarity.ts": "38629a5340da8c99ae6bd7381990a469dac86cdb",
+      "src/health/emberTrial.ts": "5cb10b980d5c2a207f0ae1984ed4e91807a4c940",
+      "src/health/healthArt.ts": "db98db020cfca2af56f3590b3fa6c208c3a4e25a",
+      "src/health/mortalHearts.ts": "22bf10033245358ad756717a1b9b0ebc4b78463c",
+      "src/input/twinStick.ts": "9e5b2577bdb7c89c7c2b7bd62da334b8a922965e",
+      "src/input/vector.ts": "1183bbc9c8b3589979647bdd33623c5408d0ae10",
+      "src/main.ts": "cf3f4acf0c33b7a0a82ec98a1bc77dba2429e951",
+      "src/physics/fixedStep.ts": "f492a2c92d9b614e6a66ef22e09e1e11d1cfca16",
+      "src/physics/world.ts": "1c4b789fc98709ef6f7372e1eb94db8fa94629e2",
+      "src/platform/firstRunGuide.ts": "a665573a43ebfc67178d9ecb7aa49096bb76b2f6",
+      "src/platform/pwa.ts": "7adcbe4aecbe853f854071d8f147135658b3f267",
+      "src/platform/relicDiscovery.ts": "3bcefeabc958c0abe2ed6a1088f1465697a840d7",
+      "src/run/firstSoul.ts": "9ef2258cdc3ed297deb5c3ea06a54e4a1f2e1800",
+      "src/run/lootArt.ts": "a57b98818c55943d3dd5d5757bd0944a7a07dabe",
+      "src/run/relicBattleArt.ts": "d53055ff856fe01bc1a7df88fe162cda81248d4c",
+      "src/run/relicCrests.ts": "60148574ccd01b26b0232aeeaafd8b9200017379",
+      "src/run/relicImpact.ts": "a576930f06e060d753b59910a7538ca9dde88d1b",
+      "src/run/sagaEarnedRelicSeals.ts": "b8033c01dd78f49632ef2e3178b9ae6acee6a315",
+      "src/run/sagaPlinthArt.ts": "bbfdf730db1be2178097b807bcdb360a9d3fa62b",
+      "src/run/wayfinding.ts": "11ed35a5da7ac78da670efbc851c9c42980eaa67",
+      "src/scene/ageStoneArt.ts": "9abf8f58b14fffedd4a93610875ccda502cd198e",
+      "src/scene/chamberAmbience.ts": "989c8321b544794db5cf68808d0d83d241c10cfd",
+      "src/scene/chamberSetpieces.ts": "9a6c83c4ec5a415eb1b6fb5df0a4c714985968af",
+      "src/scene/chronicleFloor.ts": "06ab6a92e24018612b1af3dc518219d9bffa8ce2",
+      "src/scene/combatFeedback.ts": "98f371becbe3c29b03c8ed58bc0027f46f0d5f31",
+      "src/scene/doorArt.ts": "dfd75b843731b06355c7929bc38afac075cbc367",
+      "src/scene/eddicCornice.ts": "fdeb83ea656f994998c032ca3238e0fa9251b1d7",
+      "src/scene/familyArt.ts": "b19a5c1ad33c95408485b21d63a4787b8a4dbf6f",
+      "src/scene/familyRelief.ts": "36df999c506ac8a2de98adeb50049c4d4ce7c5bc",
+      "src/scene/familyTrim.ts": "f048116f9403c95c24626244f30f43cf95f07ae5",
+      "src/scene/heroActionSilhouette.ts": "87c9110fdcf04eaade83c8fada9b94f5cdda2401",
+      "src/scene/kineticInk.ts": "5fdc84cbe2071b6b16995060f6b2b40abb3f6684",
+      "src/scene/landmarkArt.ts": "e7c5606a65af9591c45e9650eee83d0c48374d0e",
+      "src/scene/motionTrails.ts": "a9b7b518840bc4ed0916a1e8df78ced454a5214c",
+      "src/scene/pixelSpriteAtlas.ts": "e0c1c2fa9a54cb2e0ecb65c00fb413faac2ee612",
+      "src/scene/roomHeraldry.ts": "a9e085ecea970f79f279250b8ce21a08092e7e26",
+      "src/scene/roomReliefs.ts": "8a6bf52f739d3b31573be2e21562fadcde3bbc7a",
+      "src/scene/routeArt.ts": "237bc3084473d78265c26040f565716e5bd18a04",
+      "src/scene/sagaArtwork.ts": "b88f77d839b937b7ac3c14851baa50537ad53c6d",
+      "src/scene/sagaBodyLanguage.ts": "28bd9e4eefd83f47331763bd661d22828aa3b75d",
+      "src/scene/sagaDeathRites.ts": "027900e0461fc3ba288a3800007d41a98be0508a",
+      "src/scene/sagaExpression.ts": "5c28d7d114b6ca5c1d9e07da61176b98f1ff2ccb",
+      "src/scene/sagaFloorFrieze.ts": "a2e2b0e379443306addaad2ef56bcdde5ff94e46",
+      "src/scene/sagaFootfalls.ts": "bf12764b879e8a5516369afe1f986d44ef974976",
+      "src/scene/sagaGateArt.ts": "7ed2665248815898637352790ad1f17afaf5f6f7",
+      "src/scene/sagaImpactFractures.ts": "da86008ef4cfb36761dff4c9aff19cbbbaeb3eb9",
+      "src/scene/sagaPillarRelief.ts": "5c9fdbbd952ee4c0896888b53814a9acaa124872",
+      "src/scene/sagaRecoveryInk.ts": "db9f6a65328c0a9d6be10e4629177cbe91751c69",
+      "src/scene/sagaThresholdReliefs.ts": "2198dd1ac5d21468e2d66b411c56b57bcaa300d6",
+      "src/scene/sagaVaultCanopies.ts": "c49b111cd43dd43599c4b469b3b06c26d1ebf608",
+      "src/scene/sagaVitalRunes.ts": "d8e2523e209d3c2c42c73ddf54a1e83c20c156a2",
+      "src/scene/sagaWayfarerOathstaff.ts": "19c7d2fcb3b14472719ebc3598e94d833cf4cce6",
+      "src/scene/sagaWeaponAtlas.ts": "f5d13a875cb88c556464c828c46aba3093b8bc89",
+      "src/scene/sanctuaryArt.ts": "ee9e73b385265424903f3e2c36ec29ac6cd66367",
+      "src/scene/stage.ts": "bfd55f82051ecd7698be2e8998f201056ad6c1e2",
+      "src/scene/threatReadout.ts": "23ea8f8be585a75424ec6ed11d1f91ee4e30aea4",
+      "src/scene/vaultDepthArt.ts": "d7fabf5bf4f6b4a4f458ac2919c21229d8999b39",
+      "src/scene/wardenUnboundInk.ts": "62351c3451244c6430cc8abee4bf5e8c6d3dd7e2",
+      "src/scene/wayfarerEmblems.ts": "26f4ced9d35a1acea0ccf3e8e3b59c18e06e211b",
+      "src/scene/wayfarerFrameArt.ts": "8ba7a06f2de4438585c8f909ff2a7a97c742aec8",
+      "src/scene/wayfarerHurtInk.ts": "18b20b4ab9413bf0bf6298d6513ec416774c3039",
+      "src/scene/wayfarerMotion.ts": "78d099bf3bdb79d75bba4517d7c021549cf1feed",
+      "src/scene/wayfarerProfileArt.ts": "c9b17a8d4039f820bee6a9efbe8b51644b1e8ada",
+      "src/scene/woundSigilInk.ts": "cf6b50427696b474bddae6e0fad7c2fcf0c8aaa0"
+    }
+  },
+  "gameTests": {
+    "pass": true,
+    "tests": 319,
+    "files": 58
+  },
+  "runtime": {
+    "replayedSeeds": 128,
+    "distinctRoomConfigurations": 25,
+    "rooms": [
+      {
+        "id": "room:fs-04",
+        "wavesPassed": 2,
+        "enemySpawns": 18,
+        "cameraCases": 6,
+        "routeAppearances": 37
+      },
+      {
+        "id": "room:fs-12",
+        "wavesPassed": 3,
+        "enemySpawns": 30,
+        "cameraCases": 6,
+        "routeAppearances": 38
+      }
+    ],
+    "sha256": "8017679ab1b96b19414f42beea7c3cbf71a2199997fef6bc1a9fc1bd8753e8c9"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "project": "runegrave",
+    "revision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+    "entries": [
+      {
+        "id": "enemy:draugr",
+        "kind": "enemy",
+        "title": "draugr",
+        "stage": "implemented",
+        "evidence": [
+          "src/enemies/encounters.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "enemy:wisp",
+        "kind": "enemy",
+        "title": "wisp",
+        "stage": "implemented",
+        "evidence": [
+          "src/enemies/encounters.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "enemy:archer",
+        "kind": "enemy",
+        "title": "archer",
+        "stage": "implemented",
+        "evidence": [
+          "src/enemies/encounters.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "enemy:charger",
+        "kind": "enemy",
+        "title": "charger",
+        "stage": "implemented",
+        "evidence": [
+          "src/enemies/encounters.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "enemy:sentinel",
+        "kind": "enemy",
+        "title": "sentinel",
+        "stage": "implemented",
+        "evidence": [
+          "src/enemies/encounters.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "enemy:shade",
+        "kind": "enemy",
+        "title": "shade",
+        "stage": "implemented",
+        "evidence": [
+          "src/enemies/encounters.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "room:fs-01",
+        "kind": "room",
+        "title": "ASHEN THRESHOLD · 1",
+        "stage": "implemented",
+        "references": [
+          "enemy:draugr"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "draugr"
+            ]
+          ],
+          "family": "ASH",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-02",
+        "kind": "room",
+        "title": "ASHEN THRESHOLD · 2",
+        "stage": "implemented",
+        "references": [
+          "enemy:wisp"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "wisp"
+            ]
+          ],
+          "family": "ASH",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-03",
+        "kind": "room",
+        "title": "ASHEN THRESHOLD · 3",
+        "stage": "implemented",
+        "references": [
+          "enemy:archer"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "archer"
+            ]
+          ],
+          "family": "ASH",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-04",
+        "kind": "room",
+        "title": "ASHEN THRESHOLD · 4",
+        "stage": "reachable",
+        "references": [
+          "enemy:archer",
+          "enemy:shade",
+          "enemy:charger"
+        ],
+        "data": {
+          "waves": [
+            [
+              "archer",
+              "shade"
+            ],
+            [
+              "charger"
+            ]
+          ],
+          "family": "ASH",
+          "strength": 1
+        },
+        "description": "An archer and a shade guard the threshold. A charger arrives after the first wave falls.",
+        "playerData": {
+          "waves": 2
+        },
+        "evidence": [
+          "Isolated base 9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+          "Compiled registry 7b9793a3d5da241491ccad17930fca22582122ddf069816e14436982b32917f5",
+          "Seeded route and encounter checks 8017679ab1b96b19414f42beea7c3cbf71a2199997fef6bc1a9fc1bd8753e8c9"
+        ]
+      },
+      {
+        "id": "room:fs-05",
+        "kind": "room",
+        "title": "ASHEN THRESHOLD · 5",
+        "stage": "implemented",
+        "references": [
+          "enemy:draugr",
+          "enemy:archer"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "draugr",
+              "archer"
+            ]
+          ],
+          "family": "ASH",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-06",
+        "kind": "room",
+        "title": "COLD IRON VAULT · 1",
+        "stage": "implemented",
+        "references": [
+          "enemy:charger"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "charger"
+            ]
+          ],
+          "family": "IRON",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-07",
+        "kind": "room",
+        "title": "COLD IRON VAULT · 2",
+        "stage": "implemented",
+        "references": [
+          "enemy:sentinel"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "sentinel"
+            ]
+          ],
+          "family": "IRON",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-08",
+        "kind": "room",
+        "title": "COLD IRON VAULT · 3",
+        "stage": "implemented",
+        "references": [
+          "enemy:shade"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "shade"
+            ]
+          ],
+          "family": "IRON",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-09",
+        "kind": "room",
+        "title": "COLD IRON VAULT · 4",
+        "stage": "implemented",
+        "references": [
+          "enemy:charger",
+          "enemy:draugr"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "charger",
+              "draugr"
+            ]
+          ],
+          "family": "IRON",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-10",
+        "kind": "room",
+        "title": "COLD IRON VAULT · 5",
+        "stage": "implemented",
+        "references": [
+          "enemy:sentinel",
+          "enemy:archer"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "sentinel",
+              "archer"
+            ]
+          ],
+          "family": "IRON",
+          "strength": 1
+        }
+      },
+      {
+        "id": "room:fs-11",
+        "kind": "room",
+        "title": "WHISPERING ROOTS · 1",
+        "stage": "implemented",
+        "references": [
+          "enemy:wisp",
+          "enemy:shade"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "wisp",
+              "shade"
+            ]
+          ],
+          "family": "ROOT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-12",
+        "kind": "room",
+        "title": "WHISPERING ROOTS · 2",
+        "stage": "reachable",
+        "references": [
+          "enemy:sentinel",
+          "enemy:wisp",
+          "enemy:shade",
+          "enemy:draugr",
+          "enemy:archer"
+        ],
+        "data": {
+          "waves": [
+            [
+              "sentinel",
+              "wisp"
+            ],
+            [
+              "shade"
+            ],
+            [
+              "draugr",
+              "archer"
+            ]
+          ],
+          "family": "ROOT",
+          "strength": 2
+        },
+        "description": "A sentinel and a wisp hold the roots. A shade follows, then a draugr and an archer close the encounter.",
+        "playerData": {
+          "waves": 3
+        },
+        "evidence": [
+          "Isolated base 9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+          "Compiled registry 7b9793a3d5da241491ccad17930fca22582122ddf069816e14436982b32917f5",
+          "Seeded route and encounter checks 8017679ab1b96b19414f42beea7c3cbf71a2199997fef6bc1a9fc1bd8753e8c9"
+        ]
+      },
+      {
+        "id": "room:fs-13",
+        "kind": "room",
+        "title": "WHISPERING ROOTS · 3",
+        "stage": "implemented",
+        "references": [
+          "enemy:archer",
+          "enemy:wisp"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "archer",
+              "wisp"
+            ]
+          ],
+          "family": "ROOT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-14",
+        "kind": "room",
+        "title": "WHISPERING ROOTS · 4",
+        "stage": "implemented",
+        "references": [
+          "enemy:charger",
+          "enemy:shade"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "charger",
+              "shade"
+            ]
+          ],
+          "family": "ROOT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-15",
+        "kind": "room",
+        "title": "WHISPERING ROOTS · 5",
+        "stage": "implemented",
+        "references": [
+          "enemy:archer",
+          "enemy:shade"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "archer",
+              "shade"
+            ]
+          ],
+          "family": "ROOT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-16",
+        "kind": "room",
+        "title": "WRAITH LANTERN · 1",
+        "stage": "implemented",
+        "references": [
+          "enemy:draugr",
+          "enemy:wisp",
+          "enemy:archer"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "draugr",
+              "wisp",
+              "archer"
+            ]
+          ],
+          "family": "SPIRIT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-17",
+        "kind": "room",
+        "title": "WRAITH LANTERN · 2",
+        "stage": "implemented",
+        "references": [
+          "enemy:charger",
+          "enemy:sentinel"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "charger",
+              "sentinel"
+            ]
+          ],
+          "family": "SPIRIT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-18",
+        "kind": "room",
+        "title": "WRAITH LANTERN · 3",
+        "stage": "implemented",
+        "references": [
+          "enemy:wisp",
+          "enemy:sentinel"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "wisp",
+              "sentinel"
+            ]
+          ],
+          "family": "SPIRIT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-19",
+        "kind": "room",
+        "title": "WRAITH LANTERN · 4",
+        "stage": "implemented",
+        "references": [
+          "enemy:shade",
+          "enemy:sentinel"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "shade",
+              "sentinel"
+            ]
+          ],
+          "family": "SPIRIT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-20",
+        "kind": "room",
+        "title": "WRAITH LANTERN · 5",
+        "stage": "implemented",
+        "references": [
+          "enemy:charger",
+          "enemy:archer"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "charger",
+              "archer"
+            ]
+          ],
+          "family": "SPIRIT",
+          "strength": 2
+        }
+      },
+      {
+        "id": "room:fs-21",
+        "kind": "room",
+        "title": "FATE-KNOT HALL · 1",
+        "stage": "implemented",
+        "references": [
+          "enemy:draugr",
+          "enemy:charger",
+          "enemy:wisp"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "draugr",
+              "charger"
+            ],
+            [
+              "wisp"
+            ]
+          ],
+          "family": "FATE",
+          "strength": 3
+        }
+      },
+      {
+        "id": "room:fs-22",
+        "kind": "room",
+        "title": "FATE-KNOT HALL · 2",
+        "stage": "implemented",
+        "references": [
+          "enemy:archer",
+          "enemy:shade",
+          "enemy:sentinel"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "archer",
+              "shade"
+            ],
+            [
+              "sentinel"
+            ]
+          ],
+          "family": "FATE",
+          "strength": 3
+        }
+      },
+      {
+        "id": "room:fs-23",
+        "kind": "room",
+        "title": "FATE-KNOT HALL · 3",
+        "stage": "implemented",
+        "references": [
+          "enemy:wisp",
+          "enemy:draugr",
+          "enemy:charger"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "wisp",
+              "draugr"
+            ],
+            [
+              "charger"
+            ]
+          ],
+          "family": "FATE",
+          "strength": 3
+        }
+      },
+      {
+        "id": "room:fs-24",
+        "kind": "room",
+        "title": "FATE-KNOT HALL · 4",
+        "stage": "implemented",
+        "references": [
+          "enemy:sentinel",
+          "enemy:wisp",
+          "enemy:archer"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "sentinel",
+              "wisp"
+            ],
+            [
+              "archer"
+            ]
+          ],
+          "family": "FATE",
+          "strength": 3
+        }
+      },
+      {
+        "id": "room:fs-25",
+        "kind": "room",
+        "title": "FATE-KNOT HALL · 5",
+        "stage": "implemented",
+        "references": [
+          "enemy:shade",
+          "enemy:charger",
+          "enemy:draugr",
+          "enemy:wisp"
+        ],
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "waves": [
+            [
+              "shade",
+              "charger"
+            ],
+            [
+              "draugr",
+              "wisp"
+            ]
+          ],
+          "family": "FATE",
+          "strength": 3
+        }
+      },
+      {
+        "id": "relic:wyrd-fang",
+        "kind": "relic",
+        "title": "Wyrd Fang",
+        "description": "+1 Soulbolt damage",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᚦ",
+          "quality": 2
+        }
+      },
+      {
+        "id": "relic:skald-drum",
+        "kind": "relic",
+        "title": "Skald Drum",
+        "description": "20% faster Soulbolt cadence",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᚱ",
+          "quality": 2
+        }
+      },
+      {
+        "id": "relic:storm-feather",
+        "kind": "relic",
+        "title": "Storm Feather",
+        "description": "25% faster Soulbolts",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᛊ",
+          "quality": 2
+        }
+      },
+      {
+        "id": "relic:hugin-lens",
+        "kind": "relic",
+        "title": "Hugin Lens",
+        "description": "30% longer Soulbolt reach",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᛟ",
+          "quality": 2
+        }
+      },
+      {
+        "id": "relic:ash-anchor",
+        "kind": "relic",
+        "title": "Ash Anchor",
+        "description": "70% stronger knockback",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᛉ",
+          "quality": 2
+        }
+      },
+      {
+        "id": "relic:shieldroot",
+        "kind": "relic",
+        "title": "Shieldroot Bark",
+        "description": "+1 Mortal Heart container",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᛒ",
+          "quality": 3
+        }
+      },
+      {
+        "id": "relic:eir-thread",
+        "kind": "relic",
+        "title": "Eir’s Thread",
+        "description": "Heal half a Heart on room clear",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᛖ",
+          "quality": 3
+        }
+      },
+      {
+        "id": "relic:raven-hoard",
+        "kind": "relic",
+        "title": "Raven Hoard",
+        "description": "+3 silver on each silver pickup",
+        "stage": "implemented",
+        "evidence": [
+          "src/run/firstSoul.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ],
+        "data": {
+          "rune": "ᚠ",
+          "quality": 3
+        }
+      },
+      {
+        "id": "realm:midgard",
+        "kind": "realm",
+        "title": "Midgard",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:niflheim",
+        "kind": "realm",
+        "title": "Niflheim",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:svartalfheim",
+        "kind": "realm",
+        "title": "Svartalfheim",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:alfheim",
+        "kind": "realm",
+        "title": "Alfheim",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:vanaheim",
+        "kind": "realm",
+        "title": "Vanaheim",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:jotunheim",
+        "kind": "realm",
+        "title": "Jötunheim",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:muspelheim",
+        "kind": "realm",
+        "title": "Muspelheim",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:helheim",
+        "kind": "realm",
+        "title": "Helheim",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      },
+      {
+        "id": "realm:asgard",
+        "kind": "realm",
+        "title": "Asgard",
+        "stage": "planned",
+        "evidence": [
+          "src/content/realmCatalog.ts @ 9a7ec72d6d83414141ff2c02aa20f22484afcb17"
+        ]
+      }
+    ],
+    "contentVersion": 1
+  },
+  "authoring": {
+    "schemaVersion": 1,
+    "project": "runegrave",
+    "revision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+    "pass": true,
+    "distinctEntries": 48,
+    "totals": {
+      "planned": 9,
+      "drafted": 2,
+      "authored": 0,
+      "visually-complete": 0,
+      "implemented": 37,
+      "integrated": 0,
+      "tested": 0,
+      "reachable": 0,
+      "qualified": 0
+    },
+    "issues": [],
+    "unreachableCandidates": null
+  },
+  "completeness": {
+    "schemaVersion": 1,
+    "project": "runegrave",
+    "revision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+    "pass": true,
+    "distinctEntries": 48,
+    "totals": {
+      "planned": 9,
+      "drafted": 0,
+      "authored": 0,
+      "visually-complete": 0,
+      "implemented": 37,
+      "integrated": 0,
+      "tested": 0,
+      "reachable": 2,
+      "qualified": 0
+    },
+    "issues": [],
+    "unreachableCandidates": null
+  },
+  "wiki": {
+    "minimumStage": "reachable",
+    "entries": 2,
+    "audience": "public",
+    "records": [
+      {
+        "id": "room:fs-04",
+        "kind": "room",
+        "title": "ASHEN THRESHOLD · 4",
+        "stage": "reachable",
+        "description": "An archer and a shade guard the threshold. A charger arrives after the first wave falls.",
+        "playerData": {
+          "waves": 2
+        }
+      },
+      {
+        "id": "room:fs-12",
+        "kind": "room",
+        "title": "WHISPERING ROOTS · 2",
+        "stage": "reachable",
+        "description": "A sentinel and a wisp hold the roots. A shade follows, then a draugr and an archer close the encounter.",
+        "playerData": {
+          "waves": 3
+        }
+      }
+    ],
+    "markdown": "# runegrave content\n\n| ID | Title | Stage | Description |\n| --- | --- | --- | --- |\n| room:fs-04 | ASHEN THRESHOLD · 4 | reachable | An archer and a shade guard the threshold. A charger arrives after the first wave falls. |\n| room:fs-12 | WHISPERING ROOTS · 2 | reachable | A sentinel and a wisp hold the roots. A shade follows, then a draugr and an archer close the encounter. |\n"
+  }
+}

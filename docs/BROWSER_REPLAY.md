@@ -28,3 +28,13 @@ With both worktrees and the locked install already present, the three failing CL
 The current CLI allowlist binds this scenario to the exact two FoldFarer commits. It serves approved committed inputs from memory through browser route interception. No network listener is opened. A fresh context starts with synthetic storage, blocks service workers, downloads and WebSockets, and rejects requests beyond the reviewed asset map. Chromium sandboxing is enabled. Browser route rules are scoped controls for reviewed scenarios. App code runs in Chromium, so arbitrary game repositories must stay on the read-only inspection path.
 
 Run the browser fixture regression by setting `FOUNDRY_TEST_CHROMIUM` to a trusted local Chromium executable before running `node bin/foundry.mjs test`. The suite exercises committed byte selection, bounded event recording, uncaught errors and the exact-revision gate.
+
+## Integrated campaign and reduction
+
+`replay <FoldFarer repo> --scenario foldfarer-first-fold --browser <chromium>` starts from the reviewed synthetic Folio checkpoint. The browser mends the bridge, earns the letter through actual dialogue, navigates to the Scrapper, completes the original combat, verifies the journal and reloads the earned state. It exercises keyboard, touch, mouse, battle timings, numerical health and save transitions. [Campaign evidence](../evidence/diagnostics/foldfarer-campaign.json)
+
+`reduce-replay <historical FoldFarer repo> --browser <chromium>` tries removing optional preparatory actions while preserving the exact observable failure. The historical ACT case removed journal inspection and actor inspection. Four runs verified reduction and the final witness. Required movement and the second-thumb touch remain. [Reduction evidence](../evidence/diagnostics/foldfarer-act-reduction.json)
+
+`typecheck <repo> --scope src --strict` checks committed TypeScript with local bundled type libraries and a standalone configuration. It never executes scripts or resolves project dependencies from the host filesystem. The Runegrave pin checked 85 source files with zero findings. `debug --deep` adds candidate duplicate element identities, missing CSS resources, debugger statements, tracked placeholders, save-authority collisions, unreferenced modules, credential shapes and configuration concerns. It classifies results as candidates where project evidence is needed. [Typecheck evidence](../evidence/diagnostics/runegrave-typecheck.json)
+
+The browser runner records rejected promises and failed requests separately from console warnings and uncaught errors. Scenario timeout returns a bounded setup result. Logs omit raw message bodies, personal storage and query strings.

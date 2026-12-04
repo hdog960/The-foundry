@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "quest": "quest:lantern",
+  "locale": "en",
+  "entry": "offer",
+  "flags": ["trusted"],
+  "requiredOutcomes": ["ending:declined", "ending:helped"],
+  "text": {
+    "line.offer": "The west stair went dark before the tide turned.",
+    "line.retry": "You can make this right.",
+    "line.helped": "The lantern shines from shore to shore.",
+    "line.declined": "I will ask someone else before the tide returns.",
+    "choice.miss": "Tell the keeper you forgot the oil.",
+    "choice.decline": "Leave the keeper to the stairs.",
+    "choice.retry": "Bring your spare oil and light the lantern."
+  },
+  "nodes": [
+    {"id":"offer", "stage":"offer", "line":"line.offer", "choices":[
+      {"label":"choice.miss", "to":"retry", "when":{"none":["trusted"]}},
+      {"label":"choice.decline", "to":"declined"}
+    ]},
+    {"id":"retry", "stage":"retry", "line":"line.retry", "choices":[
+      {"label":"choice.retry", "to":"helped", "set":["trusted"]}
+    ]},
+    {"id":"helped", "stage":"complete", "line":"line.helped", "ending":"ending:helped"},
+    {"id":"declined", "stage":"failed", "line":"line.declined", "ending":"ending:declined"}
+  ]
+}

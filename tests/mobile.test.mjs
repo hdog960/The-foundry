@@ -61,4 +61,10 @@ test('FoldFarer reloads through its real service worker offline and preserves pr
     assert.equal(report.cache.resources.length,6);
     assert.equal(report.receivedDuringOffline,0);
     assert.ok(report.progress.x > report.movement.initialX + 7);
+    assert.equal(report.update.installationState,'redundant');
+    assert.equal(report.update.assetFailures,1);
+    assert.equal(report.update.oldWorkerSurvived,true);
+    assert.equal(report.update.saveSurvivedInterruptedOfflineLaunch,true);
+    assert.equal(report.update.staleCacheRemoved,true);
+    assert.equal(report.update.saveSurvivedUpdatedOfflineLaunch,true);
   });

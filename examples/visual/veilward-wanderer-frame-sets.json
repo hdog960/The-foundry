@@ -1,0 +1,17 @@
+{
+  "provenance": "Veilward creator-approved Wanderer atlas at e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+  "columns": 4,
+  "frameSets": [{
+    "source": "hero_approved_8way_v12.webp",
+    "cell": [160, 180],
+    "pivot": [80, 168],
+    "rows": ["s", "se", "e", "ne", "n", "nw", "w", "sw"],
+    "count": 4,
+    "animation": {
+      "namePrefix": "Wanderer walk ",
+      "uppercaseLabel": true,
+      "steps": [1, 2, 3],
+      "durationMs": 120
+    }
+  }]
+}

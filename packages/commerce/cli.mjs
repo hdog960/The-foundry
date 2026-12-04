@@ -4,6 +4,7 @@ import { originSlug, snapshot } from '../core/snapshot.mjs';
 import { catalogPlan, identifier, purchaseLedger } from './purchases.mjs';
 import { projectRevenue } from './revenue.mjs';
 import { simulateSeasons } from './seasons.mjs';
+import { runPilotIntegration } from './integration.mjs';
 
 const pilots = {
   'hdog960/the-bit-bazaar':{
@@ -23,8 +24,7 @@ const pilots = {
   }
 };
 
-function auditPilot(repository) {
-  const project = snapshot(repository);
+function auditPilot(project) {
   const origin = originSlug(project.root);
   const pilot = pilots[origin?.toLowerCase()];
   if (!pilot || pilot.revision !== project.sha) throw Error('Checkout is outside the three pinned commerce audits.');
@@ -71,10 +71,14 @@ async function runSandbox(fixture) {
 export async function run(args) {
   if (!args.length || (args.length === 1 && ['help','--help'].includes(args[0])))
     return {commands:['catalog <plan.json>','seasons <calendar.json>','sandbox <fixture.json>',
-      'revenue <scenario.json>','audit <game-repo>']};
-  if (args.length !== 2) throw Error('Use commerce catalog|seasons|sandbox|revenue <json-file> or commerce audit <repository>.');
+      'revenue <scenario.json>','audit <game-repo>','integrate <game-repo>']};
+  if (args.length !== 2) throw Error('Use commerce catalog|seasons|sandbox|revenue <json-file> or commerce audit|integrate <repository>.');
   const [action,path] = args;
-  if (action === 'audit') return auditPilot(path);
+  if (action === 'audit' || action === 'integrate') {
+    const project = snapshot(path);
+    const audit = auditPilot(project);
+    return action === 'audit' ? audit : runPilotIntegration(project,audit);
+  }
   if (action === 'catalog') return catalogPlan(readJSON(path));
   if (action === 'seasons') return simulateSeasons(readJSON(path));
   if (action === 'sandbox') return runSandbox(readJSON(path));

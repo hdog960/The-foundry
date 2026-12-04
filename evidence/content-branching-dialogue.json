@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "quest": "quest:lantern",
+  "pass": true,
+  "issues": [],
+  "visitedStates": 4,
+  "reachableOutcomes": [
+    "ending:declined",
+    "ending:helped"
+  ],
+  "rewardCatalogChecked": false,
+  "localization": {
+    "locale": "en",
+    "entries": {
+      "choice.decline": "Leave the keeper to the stairs.",
+      "choice.miss": "Tell the keeper you forgot the oil.",
+      "choice.retry": "Bring your spare oil and light the lantern.",
+      "line.declined": "I will ask someone else before the tide returns.",
+      "line.helped": "The lantern shines from shore to shore.",
+      "line.offer": "The west stair went dark before the tide turned.",
+      "line.retry": "You can make this right."
+    }
+  }
+}

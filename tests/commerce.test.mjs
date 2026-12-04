@@ -32,6 +32,15 @@ test('sandbox fixture checks purchases, offline view, cancelled and failed event
   assert.equal(report.observations.length,11);
 });
 
+test('catalog carries planned seasonal availability by stable release IDs', async()=>{
+  const plan = await load('catalog');
+  const product = plan.products[0];
+  product.seasonIds = ['fixture-2027-03','fixture-2027-04'];
+  assert.deepEqual(catalogPlan(plan).products[0].seasonIds,product.seasonIds);
+  product.seasonIds.push('fixture-2027-03');
+  assert.throws(()=>catalogPlan(plan),/season/i);
+});
+
 test('purchase verification separates accounts and environments and preserves overlapping ownership on refund',async()=>{
   const {plan,account,assertions} = await load('purchase-sandbox');
   const ledger = purchaseLedger(plan,{account,verify:async assertion=>assertion});

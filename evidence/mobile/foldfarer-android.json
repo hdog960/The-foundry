@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "repository": "hdog960/Fold-farer",
+  "revision": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+  "scope": "Locally compiled debug APK on hardware-accelerated Android Emulator",
+  "pass": true,
+  "toolchain": {
+    "java": "Temurin 21.0.13.1+2",
+    "gradle": "9.8.2",
+    "androidGradlePlugin": "9.4.1",
+    "sdk": 37,
+    "buildTools": "37.0.0",
+    "build": "gradlew.bat --no-daemon :app:assembleDebug",
+    "buildExecutedTasks": 62
+  },
+  "apk": {
+    "appId": "com.example.foldfarerpilot",
+    "versionName": "1.0",
+    "versionCode": 1,
+    "compileSdk": 37,
+    "targetSdk": 37,
+    "minSdk": 26,
+    "debugSignatureScheme": "v2",
+    "bytes": 4783285,
+    "sha256": "ef4df3f14c956c60649866515d157064f3f423b55ce38922d6ed5684c96f235e",
+    "pinnedAssets": [
+      {
+        "path": "index.html",
+        "apkHash": "a3cd41ef1e417e13d250ad0b2c9860557fd476f21e656ba3d1518fe80558d251",
+        "matches": true
+      },
+      {
+        "path": "styles.css",
+        "apkHash": "9d5d3d6f3c4c7e0c1d50b7cf77df7afe656d1a37597bbaf458cd5c517fd87729",
+        "matches": true
+      },
+      {
+        "path": "game.js",
+        "apkHash": "8edc97f6feb3f9aec2e5daa259610aeef46e6961d0591a250354dcd61a837b98",
+        "matches": true
+      },
+      {
+        "path": "sw.js",
+        "apkHash": "97713acc94571207f1b4573ed3631b681f97bdf8e07a40fe60221d43593b0282",
+        "matches": true
+      },
+      {
+        "path": "manifest.webmanifest",
+        "apkHash": "9bdc267746df36d6fbfc1127be16221f354fc807bf934a5ab45d83649c283e2d",
+        "matches": true
+      },
+      {
+        "path": "icon.svg",
+        "apkHash": "63f0274f70aff5cede97f8ebb44c3cc874866f3f222f4aabc0233dbab4135efc",
+        "matches": true
+      },
+      {
+        "path": "icon-192.png",
+        "apkHash": "a7eaa7d3c1c1f58047ae41ebebeffc547968f04b52d36bfde286642f93baaad2",
+        "matches": true
+      },
+      {
+        "path": "icon-512.png",
+        "apkHash": "6425619ad15979ac1ce9e0268a6bdebe6fc0f72153f15cf7fee6c3e589bd0fad",
+        "matches": true
+      },
+      {
+        "path": "apple-touch-icon.png",
+        "apkHash": "edc43cfa3195c09dad6a4a88b48a510c1f90d4c2f116173ad96b858e0d6021eb",
+        "matches": true
+      }
+    ],
+    "file": "foldfarer-android-debug.apk"
+  },
+  "emulator": {
+    "version": "37.3.10",
+    "profile": "Pixel 6",
+    "systemImage": "Android 17.0 AOSP default x86_64",
+    "acceleration": "WHPX",
+    "api": 37,
+    "webView": "145.0.7632.218",
+    "landscapePixels": [
+      2400,
+      1080
+    ],
+    "airplaneMode": true,
+    "wifi": false,
+    "mobileData": false
+  },
+  "checks": {
+    "freshOfflineStart": "Observed Open the Book on the first app launch with airplane mode enabled",
+    "runtimeTouchMovement": "ADB directional holds changed the persisted Folio position",
+    "backgroundResume": "Android reported a successful hot return to the existing task",
+    "forceStopRelaunch": "Android reported a cold launch. Continue Adventure reopened gameplay with Tavi facing up in the moved position",
+    "saveInspection": "Chromium Local Storage logs recorded the initial and moved checkpoints. The reopened WebView storage table retained the moved position and direction."
+  },
+  "checkpoint": {
+    "area": "folio",
+    "initial": [
+      355,
+      654
+    ],
+    "moved": [
+      377.5,
+      629.25
+    ],
+    "restoredFacing": "up"
+  },
+  "screenshots": [
+    {
+      "file": "foldfarer-android-start.png",
+      "sha256": "e9bd405448fdc8945cbccf1118bd7aa7110e3ad409a44575ad6331a3890e7365"
+    },
+    {
+      "file": "foldfarer-android-continue.png",
+      "sha256": "93de0ffdef5910ceadd462e49116bf1013ee4adedeef11c18090e5ed16695104"
+    },
+    {
+      "file": "foldfarer-android-restored.png",
+      "sha256": "df0fa58970e0b9dd732f8deba5099941b1baadaf1d77718a170c8fc22b73be93"
+    }
+  ]
+}

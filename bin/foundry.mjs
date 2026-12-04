@@ -9,28 +9,40 @@ import { loadAdapter, readJSON } from '../packages/core/adapter.mjs';
 import { audit, context } from '../packages/intelligence/index.mjs';
 import { diagnose } from '../packages/diagnostics/static.mjs';
 import { protectedAssets } from '../packages/diagnostics/protection.mjs';
-import { checkpoint, resume } from '../packages/command/handoff.mjs';
+import { checkpoint, cleanCheckout, resume } from '../packages/command/handoff.mjs';
 
 const home = fileURLToPath(new URL('../',import.meta.url));
 const usage = [
-  'doctor', 'test [--mode FAST|FULL|RELEASE] [--base commit]', 'release',
+  'doctor', 'test [--mode FAST|FULL|RELEASE] [--base commit]', 'release [--campaign campaign.json]',
+  'campaign <portfolio-parent> --browser executable --python executable --expect candidate-sha',
   'guard <repo> --baseline file', 'audit <repo> [--adapter file]', 'adapter <repo> --adapter file',
-  'context <repo> --topic domain [--adapter file]', 'debug <repo> [--scope file-or-directory] [--strict]',
+  'context <repo> --topic domain [--adapter file] [--recent]', 'debug <repo> [--scope file-or-directory] [--strict] [--deep]',
+  'typecheck <repo> [--scope file-or-directory] [--strict]',
   'checkpoint <repo> --mission file', 'resume <repo> --handoff file --owner id',
-  'replay <repo> --scenario foldfarer-second-thumb-act --browser executable [--screenshot new-file.png]',
+  'replay <repo> --scenario foldfarer-second-thumb-act|foldfarer-first-fold --browser executable [--screenshot new-file.png]',
+  'reduce-replay <repo> --browser executable',
   'debug-package <repo> --report replay.json [--adapter file]',
   'content validate <catalog.json>', 'content batch <catalog.json> <drafts.json>',
-  'content wiki <catalog.json> [minimum-stage]', 'content import-runegrave <repo>',
+  'content wiki <catalog.json> [minimum-stage] [public|spoilers|developer]', 'content import-runegrave <repo>',
   'content import-bit-bazaar <repo> <chromium>',
+  'content author <catalog.json> <batch.json>', 'content qualify-runegrave <repo> <batch.json>',
+  'content dialogue <quest.json> [catalog.json]',
   'visual help', 'simulate runegrave <repo> [seed-prefix] [runs]', 'simulate hearth <repo> [days]',
+  'simulate dominion <repo>', 'simulate primal <repo>',
   'saves help', 'mobile help', 'commerce help'
 ];
 async function main() {
   const [cmd,...args] = process.argv.slice(2);
   if (!cmd || ['help','--help','-h'].includes(cmd)) return {version:'0.1.0',commands:usage};
   if (cmd === 'content') {
-    const [action,input,extra] = args;
-    if (!input || args.length > 3) throw Error('Invalid content arguments. Run foundry help.');
+    const [action,input,extra,audience] = args;
+    if (!input || args.length > (action === 'wiki' ? 4 : 3)) throw Error('Invalid content arguments. Run foundry help.');
+    if (['author','qualify-runegrave','dialogue'].includes(action)) {
+      const { run } = await import('../packages/content/cli.mjs');
+      const report = await run(args);
+      if (report.pass === false) process.exitCode=1;
+      return report;
+    }
     const { inspectCatalog, appendDrafts, wiki } = await import('../packages/content/catalog.mjs');
     if (action === 'import-runegrave' && !extra) {
       const { importRunegrave } = await import('../packages/content/runegrave.mjs');
@@ -51,32 +63,27 @@ async function main() {
       return report;
     }
     if (action === 'batch' && extra) return appendDrafts(catalog,readJSON(extra));
-    if (action === 'wiki') return wiki(catalog,extra);
+    if (action === 'wiki') return wiki(catalog,extra,audience);
     throw Error('Invalid content arguments. Run foundry help.');
   }
   const modules = {
     visual:()=>import('../packages/visual/cli.mjs'),
-    simulate:()=>import('../packages/simulation/runegrave.mjs'),
+    simulate:()=>import('../packages/simulation/cli.mjs'),
     saves:()=>import('../packages/persistence/cli.mjs'),
     mobile:()=>import('../packages/mobile/cli.mjs'),
     commerce:()=>import('../packages/commerce/cli.mjs')
   };
-  if (cmd === 'simulate' && args[0] === 'hearth' && args.length <= 3) {
-    const { simulateHearth } = await import('../packages/simulation/hearth.mjs');
-    const report = await simulateHearth(args[1],args[2]);
-    if (!report.pass) process.exitCode=1;
-    return report;
-  }
   if (Object.hasOwn(modules,cmd)) {
     const { run } = await modules[cmd]();
     const report = await run(args);
     if (report.pass === false) process.exitCode=1;
     return report;
   }
-  const flags = {doctor:[],test:['mode','base'],release:[],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic'],debug:['scope','strict'],checkpoint:['mission'],resume:['handoff','owner'],
-    replay:['scenario','browser','screenshot'],'debug-package':['report','adapter']};
+  const flags = {doctor:[],test:['mode','base'],release:['campaign'],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic','recent'],debug:['scope','strict','deep'],checkpoint:['mission'],resume:['handoff','owner'],
+    replay:['scenario','browser','screenshot'],'reduce-replay':['browser'],'debug-package':['report','adapter'],typecheck:['scope','strict'],
+    campaign:['browser','python','expect']};
   if (!Object.hasOwn(flags,cmd)) throw Error('Unknown command. Run foundry help.');
-  const {positionals,values} = parseArgs({args,allowPositionals:true,options:Object.fromEntries(flags[cmd].map(k => [k,{type:k === 'strict'?'boolean':'string'}]))});
+  const {positionals,values} = parseArgs({args,allowPositionals:true,options:Object.fromEntries(flags[cmd].map(k => [k,{type:['strict','deep','recent'].includes(k)?'boolean':'string'}]))});
   if (positionals.length !== (['doctor','test','release'].includes(cmd)?0:1)) throw Error('Invalid arguments. Run foundry help.');
   if (cmd === 'doctor') {
     const git = spawnSync('git',['--version'],{encoding:'utf8',windowsHide:true});
@@ -93,22 +100,46 @@ async function main() {
     process.exitCode = result.status ?? 1;
     if (plan.selected === 'RELEASE') {
       const missingTools = ['FOUNDRY_TEST_CHROMIUM','FOUNDRY_PYTHON','FOUNDRY_TEST_FOLDFARER',
-        'FOUNDRY_TEST_RUNEGRAVE','FOUNDRY_TEST_HEARTH'].filter(name=>!process.env[name]);
+        'FOUNDRY_TEST_RUNEGRAVE','FOUNDRY_TEST_HEARTH','FOUNDRY_TEST_BIT_BAZAAR',
+        'FOUNDRY_TEST_DOMINION','FOUNDRY_TEST_PRIMAL'].filter(name=>!process.env[name]);
       const gate = releaseGate(readJSON(join(home,'docs','PROGRESS.json')),result.status===0,missingTools);
+      const candidate = snapshot(home);
+      const campaign = values.campaign && readJSON(values.campaign);
+      gate.candidate = candidate.sha;
+      gate.cleanCheckout = cleanCheckout(candidate);
+      gate.exactCandidateCampaignPassed = Boolean(campaign?.candidate === candidate.sha && campaign.pass &&
+        campaign.checks?.length >= 25 && campaign.checks.every(check=>check.pass));
+      gate.pass &&= gate.cleanCheckout && gate.exactCandidateCampaignPassed;
       process.exitCode = gate.pass ? 0 : 1;
       return gate;
     }
     return;
   }
-  const snap = snapshot(realpathSync(resolve(positionals[0])));
-  if (cmd === 'replay') {
-    const { foldfarerAct } = await import('../packages/diagnostics/scenarios/foldfarer-act.mjs');
-    if (!values.browser || values.scenario !== foldfarerAct.id) throw Error('Choose a reviewed scenario and supply the trusted Chromium executable with --browser.');
-    if (originSlug(snap.root)?.toLowerCase() !== foldfarerAct.repository.toLowerCase() ||
-        !foldfarerAct.revisions.includes(snap.sha)) throw Error('This scenario is available only for its two reviewed FoldFarer revisions.');
-    const { runBrowserScenario } = await import('../packages/diagnostics/browser.mjs');
-    const report = await runBrowserScenario({snap,scenario:foldfarerAct,executablePath:resolve(values.browser),screenshotPath:values.screenshot});
+  if (cmd === 'campaign') {
+    const { runCampaign } = await import('../packages/command/campaign.mjs');
+    const report = await runCampaign(home,{root:positionals[0],...values});
     if (!report.pass) process.exitCode=1;
+    return report;
+  }
+  const snap = snapshot(realpathSync(resolve(positionals[0])));
+  if (cmd === 'replay' || cmd === 'reduce-replay') {
+    const { foldfarerAct } = await import('../packages/diagnostics/scenarios/foldfarer-act.mjs');
+    const { foldfarerCampaign } = await import('../packages/diagnostics/scenarios/foldfarer-campaign.mjs');
+    const scenario = cmd === 'reduce-replay' ? foldfarerAct : [foldfarerAct,foldfarerCampaign].find(item=>item.id === values.scenario);
+    if (!values.browser || !scenario) throw Error('Choose a reviewed scenario and supply the trusted Chromium executable with --browser.');
+    if (originSlug(snap.root)?.toLowerCase() !== scenario.repository.toLowerCase() ||
+        !scenario.revisions.includes(snap.sha)) throw Error(scenario === foldfarerAct ?
+          'This scenario is available only for its two reviewed FoldFarer revisions.' : 'Campaign requires its reviewed FoldFarer revision.');
+    const { runBrowserScenario } = await import('../packages/diagnostics/browser.mjs');
+    const executablePath = resolve(values.browser);
+    if (cmd === 'reduce-replay') {
+      const { reduceReplay } = await import('../packages/diagnostics/reduction.mjs');
+      const result = await reduceReplay(['inspect-journal','inspect-actor'],warmups=>
+        runBrowserScenario({snap,scenario:{...scenario,warmups},executablePath}));
+      return result;
+    }
+    const report = await runBrowserScenario({snap,scenario,executablePath,screenshotPath:values.screenshot});
+    if (!report.pass) process.exitCode=report.setupError ? 2 : 1;
     return report;
   }
   const adapter = values.adapter ? loadAdapter(values.adapter,snap) : null;
@@ -126,9 +157,20 @@ async function main() {
     return report;
   }
   if (cmd === 'audit') return audit(snap,adapter);
-  if (cmd === 'context') return context(snap,values.topic,adapter);
+  if (cmd === 'context') return context(snap,values.topic,adapter,24,{includeRecent:values.recent});
   if (cmd === 'debug') {
     const report = diagnose(snap,values.scope);
+    if (values.deep) {
+      const { inspectContracts } = await import('../packages/diagnostics/contracts.mjs');
+      report.extended = inspectContracts(snap,values.scope);
+      report.completeWithinLimits &&= report.extended.completeWithinLimits;
+    }
+    if (values.strict && (!report.completeWithinLimits || report.findings.some(f=>f.confidence==='confirmed'))) process.exitCode=1;
+    return report;
+  }
+  if (cmd === 'typecheck') {
+    const { diagnoseTypes } = await import('../packages/diagnostics/types.mjs');
+    const report = diagnoseTypes(snap,values.scope);
     if (values.strict && (!report.completeWithinLimits || report.findings.some(f=>f.confidence==='confirmed'))) process.exitCode=1;
     return report;
   }

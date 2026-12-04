@@ -1,4 +1,5 @@
 import { identifier } from './purchases.mjs';
+import { commerceState, trustedTimestamp } from './state.mjs';
 
 const dayMs = 86400000;
 const monthPattern = /^(?:19|20|21)\d\d-(?:0[1-9]|1[0-2])$/;
@@ -87,45 +88,44 @@ export function simulateSeasons(input) {
 }
 
 // Progress and entitlement lookup belong to the host, independently of gameplay save imports.
-export function seasonClaims(schedule, {now, progress, owns}) {
+export function seasonClaims(schedule, {now, progress, owns, store, app, account}) {
   if ([now,progress,owns].some(value=>typeof value !== 'function')) throw Error('Season claims require trusted clock, progress and ownership sources.');
-  const receiptByKey = new Map();
-  let highWater = -Infinity;
-  function clock() {
-    const instant = now();
-    if (!Number.isSafeInteger(instant) || Math.abs(instant) > 8640000000000000 || instant < highWater) return null;
-    highWater = instant;
-    return instant;
-  }
+  if (store && (!identifier(app) || !identifier(account))) throw Error('Stored season claims require an app and account.');
+  const state = commerceState(store,['seasons',app,account],{receipts:{},highWater:null});
+  const clock = draft=>trustedTimestamp(draft,now(),-8640000000000000,8640000000000000);
   async function claim(seasonId,milestoneId) {
     const season = schedule.releases.find(release=>release.id === seasonId);
     const milestone = season?.rewards.get(milestoneId);
     if (!milestone) return {result:'unknown-milestone'};
     const key = seasonId+'\0'+milestoneId;
-    const previous = receiptByKey.get(key);
+    const previous = state.read().receipts[key];
     if (previous) return {result:'duplicate',receipt:{...previous}};
-    const start = clock();
+    const start = state.update(clock);
     if (start === null) return {result:'clock-unavailable'};
     const xp = await progress(seasonId);
     if (!Number.isSafeInteger(xp) || xp < milestone.xp) return {result:'progress-required'};
     if (milestone.track === 'premium' && await owns(season.premiumEntitlement) !== true) return {result:'entitlement-required'};
-    const at = clock();
-    if (at === null) return {result:'clock-unavailable'};
-    const view = viewSeason(schedule,at);
-    if (view.active !== seasonId && !(schedule.archiveClaims && view.archived.includes(seasonId)))
-      return {result:'season-unavailable'};
-    const concurrent = receiptByKey.get(key);
-    if (concurrent) return {result:'duplicate',receipt:{...concurrent}};
-    const receipt = {seasonId,milestoneId,reward:milestone.reward,grantedAt:at};
-    receiptByKey.set(key,receipt);
-    return {result:'awarded',receipt:{...receipt}};
+    return state.update(draft=>{
+      const concurrent = draft.receipts[key];
+      if (concurrent) return {result:'duplicate',receipt:{...concurrent}};
+      const at = clock(draft);
+      if (at === null) return {result:'clock-unavailable'};
+      const view = viewSeason(schedule,at);
+      if (view.active !== seasonId && !(schedule.archiveClaims && view.archived.includes(seasonId)))
+        return {result:'season-unavailable'};
+      const receipt = {seasonId,milestoneId,reward:milestone.reward,grantedAt:at};
+      draft.receipts[key] = receipt;
+      return {result:'awarded',receipt:{...receipt}};
+    });
   }
   return {
     claim,
     view(){
-      const at = clock();
-      if (at === null && highWater === -Infinity) return {active:null,archived:[],readOnly:true};
-      return {...viewSeason(schedule,at ?? highWater),readOnly:at === null};
+      return state.update(draft=>{
+        const at = clock(draft);
+        if (draft.highWater === null) return {active:null,archived:[],readOnly:true};
+        return {...viewSeason(schedule,at ?? draft.highWater),readOnly:at === null};
+      });
     }
   };
 }

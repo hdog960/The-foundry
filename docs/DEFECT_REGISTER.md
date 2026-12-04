@@ -23,3 +23,10 @@ Confirmed at 048de9b39048c506fd26050553718db346e12bf1 and repaired by the game o
 |---|---|---|---|
 | D-02 | FoldFarer 020caae8478deb0e8543355ae6f87d2efbe0917b | P2 candidate | Chromium measured the journal button at 29 × 29 CSS pixels in four phone profiles. The 30 px floor comes from existing QA and Foundry extended it to the journal action. See evidence/mobile/foldfarer-layout.json. Game-owner triage remains open. |
 | D-03 | Hearth & Harbor 91c534a86aa86b8459e991627f2dcde66e7ffa18 | P3 | From day 1 with aging enabled, run the reviewed synthetic household scenario to day 8,405. The game returns one new milestone even though no resident advances beyond 300 years. The cap reduces the increment to zero while the branch still records the milestone. See evidence/hearth-aging-9000.json. Game-owner repair remains open. |
+
+## Additional game-owned observations
+
+| ID | Scope | Severity | Evidence |
+|---|---|---|---|
+| D-04 | The Bit Bazaar v0.49 historical HTML | P2 candidate | Historical page script order causes an uncaught decoration registration error. The v0.62 pin passed the Chromium migration and restore pilot without errors. |
+| D-05 | Pinned FoldFarer Android emulator portrait orientation | P3 | The portrait rotation prompt says iPhone on Android. The emulator otherwise reached the offline start, played movement and restored the save after native process termination. |

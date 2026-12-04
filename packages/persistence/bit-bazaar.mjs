@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 import { execFile } from 'node:child_process';
 import { originSlug, rawBlobs, snapshot } from '../core/snapshot.mjs';
 
-const game='hdog960/The-Bit-Bazaar';
+export const game='hdog960/The-Bit-Bazaar';
 const reviewStamp='426b534372affd7e3f2ca8f0b674cb12ab7bec1c';
 const entry='tests/phase4-v049.test.cjs';
 const paths=[entry,'assets/boot-recovery-v0.49.js','assets/save-manager-v0.49.js',
@@ -15,10 +15,15 @@ const paths=[entry,'assets/boot-recovery-v0.49.js','assets/save-manager-v0.49.js
 const passMarker='PASS v0.49: fresh/legacy/modern boots, corrupt source quarantine, raw export, safe Files restore, previous backup preservation, double-confirm reset, normal/Low FX/PWA wiring.';
 const execute = promisify(execFile);
 
-export async function verifyBitBazaar(repo) {
+export function bitBazaarSnapshot(repo) {
   const snap=snapshot(repo);
   if (originSlug(snap.root)?.toLowerCase() !== game.toLowerCase() || snap.sha !== reviewStamp)
     throw Error('Bit Bazaar persistence verification requires the reviewed repository pin.');
+  return snap;
+}
+
+export async function verifyBitBazaar(repo) {
+  const snap=bitBazaarSnapshot(repo);
   const inputs=rawBlobs(snap,paths);
   if (inputs.size !== paths.length) throw Error('Required historical fixtures are missing.');
   const root=await mkdtemp(join(tmpdir(),'foundry-bazaar-'));

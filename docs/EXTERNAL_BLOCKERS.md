@@ -1,7 +1,13 @@
 # External qualification gates
 
-The Windows host produced a native staging package and generated Gradle and SwiftPM project sources for FoldFarer. Android compilation still requires a compatible Android SDK toolchain. iOS compilation and simulators require a supported Mac and Xcode. Signing, TestFlight, production distribution and representative physical iPhone/Android qualification require the appropriate accounts and devices.
+## Mobile
 
-The offline Commerce Engine ran mock receipts and verified approved discovery pins. A durable host authority, actual StoreKit and Play Billing sandbox accounts, a test-ad provider and game-owner approval are required for the corresponding integration and store qualification. No live purchases, ads or product publication occurred.
+The locked FoldFarer shell compiled as an Android debug APK and passed offline first launch, actual direction input, background return, force-stop/relaunch and progression preservation on the API 37 Pixel 6 emulator. Evidence distinguishes WebView emulation from physical hardware. The public Foundry repository has an isolated iOS simulator qualification run that uses the free standard Xcode 27 runner.
 
-Creator art acceptance and applicable store review remain independent gates. The foldfarer mobile journal observation and Hearth aging limit behavior require separate game-owner repair assignments. Foundry can continue with isolated tooling and expanded local pilots. Mythwrought Alpha stays with its current development owner and is available to Foundry only for read-only applicability.
+The remaining device gate needs access to physical Android and iPhone test devices, or an authorized test operator on those devices. A debug Android install uses explicit device selection. iPhone development signing needs a paired compatible device with Developer Mode, a supported Xcode host, and an authorized Apple development team. Distribution and TestFlight need their separate account roles, identifiers and owner approval. [Android device setup](https://developer.android.com/studio/run/device) · [Apple device testing](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) · [iOS simulator pilot](https://github.com/hdog960/The-foundry/actions/runs/47382686700)
+
+## Commerce
+
+The Bit Bazaar, Dominion and Primal Knight passed representative mock integration with durable receipts and unchanged synthetic gameplay saves. The next step needs the owner to select an approved disposable test app and authorize its products, provider roles and test accounts. Verify real StoreKit and Play Billing sandbox flows and provider-backed test ads, with no production spend or activation. Use scoped delegated access instead of sharing credentials. StoreKit sandbox requires a registered test application and Sandbox Apple Accounts. Google requires a Play Console app and licensed test accounts for test purchases. [Apple sandbox guidance](https://developer.apple.com/documentation/storekit/testing-in-app-purchases-with-sandbox) · [Google Play Billing testing](https://developer.android.com/google/play/billing/test)
+
+The Foundry follows existing game ownership and publication gates. Unapproved art, game fixes and live products remain separate assignments. Mythwrought Alpha is available to Foundry only for read-only applicability.

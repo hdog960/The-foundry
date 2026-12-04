@@ -1,0 +1,24 @@
+{
+  "verified": true,
+  "repository": "hdog960/The-Foundry",
+  "branch": "development/toolkit",
+  "sha": "249356afbfc44aa551fa94f0a40247cf99636d50",
+  "owner": "Sol",
+  "next": [
+    "Extend Phase I with a reviewed integrated gameplay scenario and replay reduction, then preserve its exact revision evidence.",
+    "Expand real game integrations under the recorded roadmap and evidence limits."
+  ],
+  "verify": [
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "node bin/foundry.mjs test"
+  ],
+  "freshClone": true,
+  "offlineInstall": true,
+  "tests": {
+    "total": 36,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 6
+  },
+  "scope": "Independent clean Codex session from repository and receipt only. Optional integration inputs intentionally omitted."
+}

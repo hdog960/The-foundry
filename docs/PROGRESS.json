@@ -4,8 +4,8 @@
   "repository": "hdog960/The-Foundry",
   "branch": "development/toolkit",
   "qualifiedImplementationSha": "9a12f587ee09a76ce7ce5688a998d8a4f43f03f7",
-  "overallVerifiedPercent": 5,
-  "method": "Only whole master-roadmap phase acceptance gates earn weight at this checkpoint. Partial implementations are described separately.",
+  "overallVerifiedPercent": 70,
+  "method": "Weight is awarded after the representative phase acceptance criteria pass. Physical device and provider qualification remain separate release requirements.",
   "phases": [
     {
       "name": "Foundation and portfolio audit",
@@ -16,32 +16,32 @@
     {
       "name": "Diagnostic Engine",
       "weight": 15,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 15,
+      "status": "accepted"
     },
     {
       "name": "Visual Forge",
       "weight": 10,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 10,
+      "status": "accepted"
     },
     {
       "name": "Simulation Engine",
       "weight": 10,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 10,
+      "status": "accepted"
     },
     {
       "name": "Content Factory",
       "weight": 15,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 15,
+      "status": "accepted"
     },
     {
       "name": "Persistence Guardian",
       "weight": 10,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 10,
+      "status": "accepted"
     },
     {
       "name": "Mobile Workshop",
@@ -58,8 +58,8 @@
     {
       "name": "Development Command System",
       "weight": 5,
-      "verifiedPoints": 0,
-      "status": "partial"
+      "verifiedPoints": 5,
+      "status": "accepted"
     }
   ],
   "externalEvidence": [
@@ -78,7 +78,18 @@
     "evidence/mobile/foldfarer-native.json",
     "evidence/commerce/purchase-sandbox.json",
     "evidence/commerce/season-boundaries.json",
-    "evidence/mobile/foldfarer-offline.json"
+    "evidence/mobile/foldfarer-offline.json",
+    "evidence/diagnostics/foldfarer-campaign.json",
+    "evidence/diagnostics/foldfarer-act-reduction.json",
+    "evidence/diagnostics/runegrave-typecheck.json",
+    "evidence/visual-frame-sets.json",
+    "evidence/content-runegrave-room-authoring.json",
+    "evidence/bit-bazaar-browser-persistence.json",
+    "evidence/mobile/foldfarer-update.json",
+    "evidence/mobile/foldfarer-android.json",
+    "evidence/dominion-multiplayer-simulation.json",
+    "evidence/primal-economy-simulation.json",
+    "evidence/diagnostics/cold-handoff.json"
   ],
   "nextOwner": "Sol"
 }

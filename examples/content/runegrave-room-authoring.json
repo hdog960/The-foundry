@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "baseVersion": 0,
+  "baseRevision": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+  "edits": [
+    {
+      "id": "room:fs-04",
+      "description": "An archer and a shade guard the threshold. A charger arrives after the first wave falls.",
+      "data": {"waves": [["archer", "shade"], ["charger"]]}
+    },
+    {
+      "id": "room:fs-12",
+      "description": "A sentinel and a wisp hold the roots. A shade follows, then a draugr and an archer close the encounter.",
+      "data": {"waves": [["sentinel", "wisp"], ["shade"], ["draugr", "archer"]]}
+    }
+  ]
+}

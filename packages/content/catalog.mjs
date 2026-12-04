@@ -4,16 +4,37 @@ const stages = ['planned','drafted','authored','visually-complete','implemented'
 const id = {type:'string',pattern:'^[a-z][a-z0-9-]{0,47}(?::[a-z0-9][a-z0-9-]{0,63})?$'};
 const links = {type:'array',items:id,uniqueItems:true,maxItems:100};
 const label = {type:'string',minLength:1,maxLength:200,pattern:'^[^\\u0000-\\u001f]+$'};
+const version = {type:'integer',minimum:0,maximum:Number.MAX_SAFE_INTEGER};
+const sha = {type:'string',pattern:'^[a-f0-9]{40}$'};
+const metadata = {
+  title:label, description:{type:'string',maxLength:4000}, requires:links, references:links,
+  category:id, asset:{type:'string',maxLength:240,pattern:'^[a-zA-Z0-9_-]+(?:[./][a-zA-Z0-9_-]+)*$'},
+  visibility:{enum:['public','spoilers','developer']},
+  data:{type:'object',maxProperties:100}, playerData:{type:'object',maxProperties:100}
+};
 const entry = {type:'object',additionalProperties:false,required:['id','kind','title','stage'],properties:{
-  id,kind:id,title:label,stage:{enum:stages},description:{type:'string',maxLength:4000},requires:links,references:links,
-  evidence:{type:'array',items:label,uniqueItems:true,maxItems:20},data:{type:'object',maxProperties:100}
+  ...metadata,id,kind:id,stage:{enum:stages},evidence:{type:'array',items:label,uniqueItems:true,maxItems:20}
 }};
 export const schema = {type:'object',additionalProperties:false,required:['schemaVersion','project','entries'],properties:{
-  schemaVersion:{const:1},project:id,revision:{type:'string',pattern:'^[a-f0-9]{40}$'},
+  schemaVersion:{const:1},project:id,revision:sha,contentVersion:version,
   roots:links,entries:{type:'array',items:entry,maxItems:20000}
 }};
-const validate = new Ajv().compile(schema);
-const validateEntries = new Ajv().compile({type:'array',items:entry,maxItems:20000});
+const ajv = new Ajv({ownProperties:true});
+const validate = ajv.compile(schema);
+const validateEntries = ajv.compile({type:'array',items:entry,maxItems:20000});
+const validateBatch = ajv.compile({
+  type:'object',additionalProperties:false,required:['schemaVersion','baseVersion'],
+  properties:{
+    schemaVersion:{const:1},baseVersion:version,baseRevision:sha,
+    templates:{type:'object',maxProperties:100,propertyNames:id,additionalProperties:{
+      type:'object',additionalProperties:false,required:['kind'],properties:{...metadata,kind:id}
+    }},
+    drafts:{type:'array',maxItems:20000,items:{type:'object',additionalProperties:false,
+      required:['id'],properties:{...metadata,id,kind:id,template:id}}},
+    edits:{type:'array',maxItems:20000,items:{type:'object',additionalProperties:false,
+      required:['id'],minProperties:2,properties:{...metadata,id}}}
+  }
+});
 
 export function inspectCatalog(catalog) {
   if (!validate(catalog)) throw Error('Invalid content catalog at '+validate.errors[0].instancePath+'.');
@@ -70,12 +91,50 @@ export function appendDrafts(catalog, drafts) {
   return result;
 }
 
-export function wiki(catalog, stage = 'qualified') {
+export function authorBatch(catalog, batch) {
+  if (!inspectCatalog(catalog).pass) throw Error('Repair existing catalog findings before authoring.');
+  if (!validateBatch(batch)) throw Error('Invalid batch metadata at '+validateBatch.errors[0].instancePath+'.');
+  const {templates = {}, drafts = [], edits = []} = batch;
+  const current = catalog.contentVersion ?? 0;
+  if (batch.baseVersion !== current || batch.baseRevision !== catalog.revision || current >= Number.MAX_SAFE_INTEGER)
+    throw Error('Batch base version and revision must match the catalog.');
+  if (!edits.length && !drafts.length) throw Error('Batch must contain an edit or draft.');
+  const remaining = new Map(edits.map(edit=>[edit.id,edit]));
+  if (remaining.size !== edits.length) throw Error('Batch contains conflicting edits.');
+  const entries = catalog.entries.map(item=>{
+    const edit = remaining.get(item.id);
+    if (!edit) return item;
+    remaining.delete(item.id);
+    const {evidence, ...unverified} = item;
+    return {...unverified,...edit,stage:'drafted'};
+  });
+  if (remaining.size) throw Error('Batch edit targets an unknown ID: '+remaining.keys().next().value);
+  for (const {template,...draft} of drafts) {
+    const defaults = template === undefined ? {} : Object.hasOwn(templates,template) && templates[template];
+    if (!defaults) throw Error('Unknown draft template: '+template);
+    const row = {...defaults,...draft,stage:'drafted'};
+    if (defaults.data && draft.data) row.data = {...defaults.data,...draft.data};
+    entries.push(row);
+  }
+  const result = {...catalog,contentVersion:current+1,entries};
+  if (!inspectCatalog(result).pass) throw Error('Batch contains conflicting IDs, invalid references or cyclic prerequisites.');
+  return result;
+}
+
+export function wiki(catalog, stage = 'qualified', audience = 'public') {
   if (!['implemented','integrated','tested','reachable','qualified'].includes(stage)) throw Error('Invalid minimum wiki stage.');
+  if (!['public','spoilers','developer'].includes(audience)) throw Error('Invalid wiki audience.');
   if (!inspectCatalog(catalog).pass) throw Error('Repair catalog findings before exporting.');
-  const entries = catalog.entries.filter(e=>stages.indexOf(e.stage) >= stages.indexOf(stage)).sort((a,b)=>a.id.localeCompare(b.id,'en'));
+  const records = catalog.entries.filter(e=>stages.indexOf(e.stage) >= stages.indexOf(stage) &&
+    (audience === 'developer' || !e.visibility || e.visibility === 'public' ||
+      audience === 'spoilers' && e.visibility === 'spoilers')).sort((a,b)=>a.id.localeCompare(b.id,'en')).map(e=>{
+    if (audience === 'developer') return e;
+    const {id,kind,title,stage,description,category,asset,playerData} = e;
+    return Object.fromEntries(Object.entries({id,kind,title,stage,description,category,asset,playerData})
+      .filter(([,value])=>value !== undefined));
+  });
   const safe = value => value.replace(/[\r\n]/g,' ').replace(/[&<>|[\]\\]/g,char=>'&#'+char.charCodeAt(0)+';');
   const lines = ['# '+safe(catalog.project)+' content', '', '| ID | Title | Stage | Description |', '| --- | --- | --- | --- |'];
-  for (const e of entries) lines.push('| '+[e.id,safe(e.title),e.stage,safe(e.description ?? '')].join(' | ')+' |');
-  return {minimumStage:stage,entries:entries.length,markdown:lines.join('\n')+'\n'};
+  for (const e of records) lines.push('| '+[e.id,safe(e.title),e.stage,safe(e.description ?? '')].join(' | ')+' |');
+  return {minimumStage:stage,entries:records.length,audience,records,markdown:lines.join('\n')+'\n'};
 }

@@ -53,3 +53,7 @@ The [pilot guide](docs/CONTENT_AND_VISUAL.md) covers versioned content import an
 `test --mode FAST --base <sha>` selects reviewed Foundry suites from committed changes in a clean checkout. Shared changes fall back to FULL. FULL is the default. `release` runs the full Foundry suites and reports unmet readiness gates. It reports a failing exit code while a phase or qualification prerequisite remains open.
 
 See [Persistence Guardian](docs/PERSISTENCE_GUARDIAN.md), [Mobile Workshop](docs/MOBILE_WORKSHOP.md), and [Commerce Engine](docs/COMMERCE_ENGINE.md) for their verified commands and remaining platform work.
+
+## Qualification
+
+Use [the release-wide campaign](docs/RELEASE_CAMPAIGN.md) at an exact fresh candidate. Install the optional Foundry qualification skill from `skills/foundry-module-qualification` alongside the discovery skill. It routes each module's evidence and handoff workflow.

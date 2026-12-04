@@ -28,6 +28,17 @@ export const foldfarerAct = {
     await dialogue.waitFor({state:'hidden'});
     await page.locator('#intro').waitFor({state:'hidden'});
     record('start-from-synthetic-folio-checkpoint');
+    for (const step of this.warmups ?? []) {
+      if (step === 'inspect-journal') {
+        await page.keyboard.press('Escape');
+        await page.locator('#journal').waitFor({state:'visible'});
+        await page.keyboard.press('Escape');
+        await page.locator('#journal').waitFor({state:'hidden'});
+      } else if (step === 'inspect-actor') {
+        await state();
+      } else throw Error('Unknown replay warmup.');
+      record(step);
+    }
     const targets = ['[data-move="right"]','#interact'];
     const contacts = [];
     for (const [i,selector] of targets.entries()) {
