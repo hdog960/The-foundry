@@ -1,0 +1,63 @@
+#!/usr/bin/env node
+import { parseArgs } from 'node:util';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { realpathSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { snapshot } from '../packages/core/snapshot.mjs';
+import { loadAdapter, readJSON } from '../packages/core/adapter.mjs';
+import { audit, context } from '../packages/intelligence/index.mjs';
+import { diagnose } from '../packages/diagnostics/static.mjs';
+import { protectedAssets } from '../packages/diagnostics/protection.mjs';
+import { checkpoint, resume } from '../packages/command/handoff.mjs';
+
+const home = fileURLToPath(new URL('../',import.meta.url));
+const usage = [
+  'doctor', 'test', 'guard <repo> --baseline file', 'audit <repo> [--adapter file]', 'adapter <repo> --adapter file',
+  'context <repo> --topic domain [--adapter file]', 'debug <repo> [--scope file-or-directory] [--strict]',
+  'checkpoint <repo> --mission file', 'resume <repo> --handoff file --owner id'
+];
+async function main() {
+  const [cmd,...args] = process.argv.slice(2);
+  if (!cmd || ['help','--help','-h'].includes(cmd)) return {version:'0.1.0',commands:usage};
+  const flags = {doctor:[],test:[],guard:['baseline'],audit:['adapter'],adapter:['adapter'],context:['adapter','topic'],debug:['scope','strict'],checkpoint:['mission'],resume:['handoff','owner']};
+  if (!Object.hasOwn(flags,cmd)) throw Error('Unknown command. Run foundry help.');
+  const {positionals,values} = parseArgs({args,allowPositionals:true,options:Object.fromEntries(flags[cmd].map(k => [k,{type:k === 'strict'?'boolean':'string'}]))});
+  if (positionals.length !== (['doctor','test'].includes(cmd)?0:1)) throw Error('Invalid arguments. Run foundry help.');
+  if (cmd === 'doctor') {
+    const git = spawnSync('git',['--version'],{encoding:'utf8',windowsHide:true});
+    const match = /version (\d+)\.(\d+)/.exec(git.stdout ?? '');
+    const supported = process.versions.node.split('.')[0] === '24' && !!match && (+match[1] > 2 || (+match[1] === 2 && +match[2] >= 48));
+    if (!supported) process.exitCode=1;
+    return {node:process.version,git:git.stdout?.trim(),supported,networkRequired:false};
+  }
+  if (cmd === 'test') {
+    const test = spawnSync(process.execPath,['--test','tests/*.test.mjs'],{cwd:home,stdio:'inherit',windowsHide:true});
+    process.exitCode = test.status ?? 1; return;
+  }
+  const snap = snapshot(realpathSync(resolve(positionals[0])));
+  const adapter = values.adapter ? loadAdapter(values.adapter,snap) : null;
+  if (cmd === 'adapter') {
+    if (!adapter) throw Error('Supply --adapter file.');
+    return {validated:true,id:adapter.id,sha:snap.sha};
+  }
+  if (cmd === 'guard' && values.baseline) {
+    const report = protectedAssets(snap,readJSON(values.baseline));
+    if (!report.pass) process.exitCode=1;
+    return report;
+  }
+  if (cmd === 'audit') return audit(snap,adapter);
+  if (cmd === 'context') return context(snap,values.topic,adapter);
+  if (cmd === 'debug') {
+    const report = diagnose(snap,values.scope);
+    if (values.strict && (!report.completeWithinLimits || report.findings.some(f=>f.confidence==='confirmed'))) process.exitCode=1;
+    return report;
+  }
+  if (cmd === 'checkpoint' && values.mission) return checkpoint(snap,readJSON(values.mission));
+  if (cmd === 'resume' && values.handoff && values.owner) return resume(snap,readJSON(values.handoff),values.owner);
+  throw Error('Missing required option. Run foundry help.');
+}
+try {
+  const report = await main();
+  if (report !== undefined) console.log(JSON.stringify(report,null,2));
+} catch (e) { console.error(JSON.stringify({error:e.message})); process.exitCode=2; }

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "runegrave",
+  "name": "Runegrave",
+  "repository": "hdog960/Runegrave",
+  "source": [
+    "src",
+    "js"
+  ],
+  "assets": [
+    "art",
+    "icons"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [
+    "src/content/realmCatalog.ts",
+    "src/run/firstSoul.ts"
+  ],
+  "saveFixtures": [],
+  "simulationHooks": [
+    "src/run/firstSoul.ts",
+    "src/combat/soulbolts.ts"
+  ],
+  "authority": [
+    "docs/README_START_HERE.md",
+    "docs/CONTENT_LEDGER.md",
+    "docs/HANDHELD_CONTROLLER_LAYOUT.md"
+  ],
+  "protectedSystems": [
+    "Controller grips and HUD must preserve the combat viewport.",
+    "Separate realm planning metadata from playable routes."
+  ],
+  "commands": {
+    "build": [
+      "npm run build"
+    ],
+    "test": [
+      "npm test",
+      "npm run typecheck"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}

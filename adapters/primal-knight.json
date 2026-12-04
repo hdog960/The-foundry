@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "primal-knight",
+  "name": "Primal Knight",
+  "repository": "hdog960/Primal-Knight",
+  "source": [
+    "game.js"
+  ],
+  "assets": [
+    "art",
+    "assets"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [],
+  "saveFixtures": [],
+  "simulationHooks": [
+    "tests/progression-economy-cohorts.js"
+  ],
+  "authority": [
+    "README.md"
+  ],
+  "protectedSystems": [
+    "Preserve earned combat progression and save checkpoints; creator visual approval is a separate gate."
+  ],
+  "commands": {
+    "build": [],
+    "test": [
+      "node tests/save-checkpoint-recovery.js"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}

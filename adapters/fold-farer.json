@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "fold-farer",
+  "name": "FoldFarer",
+  "repository": "hdog960/Fold-farer",
+  "source": [
+    "game.js"
+  ],
+  "assets": [
+    "icon.svg"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [],
+  "saveFixtures": [],
+  "simulationHooks": [
+    "tests/simulation.mjs"
+  ],
+  "authority": [
+    "docs/00-PROJECT-AUTHORITY.md",
+    "docs/04-PROTECTED-SYSTEMS.md",
+    "docs/CURRENT_HANDOFF.md"
+  ],
+  "protectedSystems": [
+    "Preserve foldfarer.firstfold.0.1 saves, touch movement, landscape combat controls and network-first PWA."
+  ],
+  "commands": {
+    "build": [],
+    "test": [
+      "npm test"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}

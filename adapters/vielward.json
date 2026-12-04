@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "vielward",
+  "name": "Veilward",
+  "repository": "hdog960/Vielward",
+  "source": [
+    "game.js",
+    "world_routes.js",
+    "combat.js"
+  ],
+  "assets": [
+    "assets"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [
+    "quest.js"
+  ],
+  "saveFixtures": [],
+  "simulationHooks": [
+    "world_routes.js"
+  ],
+  "authority": [
+    "AGENTS.md",
+    "docs/overworld/protected_assets.json"
+  ],
+  "protectedSystems": [
+    "Preserve protected overworld assets and existing route, collision and visual gates."
+  ],
+  "commands": {
+    "build": [],
+    "test": [
+      "npm test"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}

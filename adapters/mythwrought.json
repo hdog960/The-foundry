@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "mythwrought",
+  "name": "Mythwrought",
+  "repository": "hdog960/Mythwrought",
+  "source": [
+    "src"
+  ],
+  "assets": [
+    "assets"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [],
+  "saveFixtures": [],
+  "simulationHooks": [
+    "src/movement12/replay-determinism.mjs"
+  ],
+  "authority": [
+    "AGENTS.md",
+    "docs/DEVELOPER_EFFICIENCY.md"
+  ],
+  "protectedSystems": [
+    "Alpha ownership and release gates; read-only future applicability only."
+  ],
+  "commands": {
+    "build": [],
+    "test": [
+      "npm test"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}

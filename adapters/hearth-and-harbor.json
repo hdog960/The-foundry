@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "hearth-and-harbor",
+  "name": "Hearth & Harbor",
+  "repository": "hdog960/Hearth-and-harbor",
+  "source": [
+    "game.js",
+    "life-seasons-v2536.js"
+  ],
+  "assets": [
+    "assets"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [],
+  "saveFixtures": [],
+  "simulationHooks": [
+    "life-seasons-v2536.js"
+  ],
+  "authority": [
+    "CLAUDE_DEVELOPER_HANDOFF.md",
+    "GENERATIONS_V300_REVIEW_AND_QA.md"
+  ],
+  "protectedSystems": [
+    "Preserve per-character aging and relationship state across save cycles."
+  ],
+  "commands": {
+    "build": [],
+    "test": [
+      "node --test tests/life-seasons-v2536.test.cjs"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}

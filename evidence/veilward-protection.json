@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "sha": "e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+  "pass": true,
+  "results": [
+    {
+      "path": "assets/hero_approved_8way_v12.webp",
+      "expected": "6c41591697ca4e5b39185b110f7332b676e3c25d",
+      "actual": "6c41591697ca4e5b39185b110f7332b676e3c25d",
+      "status": "matches"
+    },
+    {
+      "path": "assets/hero_approved_8way_v12.json",
+      "expected": "030a88bae31c5c0f1b2db03767429b6c35949d3f",
+      "actual": "030a88bae31c5c0f1b2db03767429b6c35949d3f",
+      "status": "matches"
+    },
+    {
+      "path": "assets/warden_hal_v13.png",
+      "expected": "d9a4a505cfc1804b01ab31e9146b075a823b23e7",
+      "actual": "d9a4a505cfc1804b01ab31e9146b075a823b23e7",
+      "status": "matches"
+    },
+    {
+      "path": "assets/warden_hal_v13.json",
+      "expected": "01e6756023833861158300185274e7f36c9b3791",
+      "actual": "01e6756023833861158300185274e7f36c9b3791",
+      "status": "matches"
+    }
+  ]
+}

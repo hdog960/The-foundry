@@ -1,0 +1,150 @@
+{
+  "mythwrought": {
+    "engine": "Web game with modular JavaScript and separate stage service workers.",
+    "tools": [
+      {
+        "path": "perf/issue-291/mining-save-replay-parity.mjs",
+        "classification": "adaptable",
+        "reason": "Reference for comparing mining state before and after replay.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "scripts/ci/run-isolated.mjs",
+        "classification": "adaptable",
+        "reason": "Inspect isolation rules before extracting a test runner.",
+        "qualification": "inspected only"
+      }
+    ]
+  },
+  "runegrave": {
+    "engine": "TypeScript authored sources and checked-in JavaScript for the browser.",
+    "tools": [
+      {
+        "path": "tests/firstSoul.test.mjs",
+        "classification": "project-specific",
+        "reason": "Seeded authored rooms and functional relics provide a simulation oracle.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "scripts/input_browser_audit.py",
+        "classification": "adaptable",
+        "reason": "Review the browser input fixture before generalizing touch coverage.",
+        "qualification": "inspected only"
+      }
+    ]
+  },
+  "fold-farer": {
+    "engine": "Plain JavaScript with inline SVG scenes and a service worker.",
+    "tools": [
+      {
+        "path": "tools/mobile-qa.mjs",
+        "classification": "adaptable",
+        "reason": "Recover the landscape QA scenarios with game-specific selectors.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "tools/capture-screenshots.mjs",
+        "classification": "adaptable",
+        "reason": "Review capture setup before extracting viewport plumbing.",
+        "qualification": "inspected only"
+      }
+    ]
+  },
+  "hearth-and-harbor": {
+    "engine": "Browser JavaScript with versioned systems and Node fixture regressions.",
+    "tools": [
+      {
+        "path": "life-seasons-v2536.js",
+        "classification": "project-specific",
+        "reason": "Keep the actual aging rules as the simulation hook.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "tests/life-seasons-v2536.test.cjs",
+        "classification": "adaptable",
+        "reason": "Reuse its household fixture design for long-duration rehydration checks.",
+        "qualification": "inspected only"
+      }
+    ]
+  },
+  "vielward": {
+    "engine": "Static browser JavaScript with staged geometry and art regression tests.",
+    "tools": [
+      {
+        "path": "scripts/visual_capture.mjs",
+        "classification": "adaptable",
+        "reason": "Review capture workflow with game-specific camera positions.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "docs/overworld/protected_assets.json",
+        "classification": "project-specific",
+        "reason": "Use as the authority for preservation checks.",
+        "qualification": "inspected only"
+      }
+    ]
+  },
+  "the-bit-bazaar": {
+    "engine": "Versioned static JavaScript game with append-only art catalogs and historical builds.",
+    "tools": [
+      {
+        "path": "tests/phase4-v049.test.cjs",
+        "classification": "adaptable",
+        "reason": "Recover isolated corruption, quarantine and recovery cases.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "tests/browser-visual-integrity-v062.mjs",
+        "classification": "adaptable",
+        "reason": "Use disposable profiles and preserve game-specific art assertions.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "assets/decor-art-v0.37.js",
+        "classification": "project-specific",
+        "reason": "Final layer of the runtime decoration registry at this pin.",
+        "qualification": "inspected only"
+      }
+    ]
+  },
+  "aether-tactics-dominion": {
+    "engine": "Browser JavaScript with versioned tactical engine and network protocol.",
+    "tools": [
+      {
+        "path": "tools/v471_network_qa.mjs",
+        "classification": "adaptable",
+        "reason": "Reuse the lost-ack and duplicate-delivery cases.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "tools/v456_save_compatibility_qa.mjs",
+        "classification": "project-specific",
+        "reason": "Retain as historical profile-compatibility oracle.",
+        "qualification": "inspected only"
+      }
+    ]
+  },
+  "primal-knight": {
+    "engine": "Browser JavaScript with Python artwork preparation and seeded Node cohorts.",
+    "tools": [
+      {
+        "path": "tests/progression-economy-cohorts.js",
+        "classification": "project-specific",
+        "reason": "Use its seeded spending policies as baseline scenarios.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "menu_art.py",
+        "classification": "adaptable",
+        "reason": "Reuse Pillow-based cropping workflow with project-owned composition.",
+        "qualification": "inspected only"
+      },
+      {
+        "path": "tests/save-checkpoint-recovery.js",
+        "classification": "adaptable",
+        "reason": "Reuse recovery cases with a game-specific namespace.",
+        "qualification": "inspected only"
+      }
+    ]
+  }
+}

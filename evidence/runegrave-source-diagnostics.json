@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "sha": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+  "prefix": "src",
+  "scanned": 85,
+  "bytes": 406303,
+  "skipped": [],
+  "suppressed": 0,
+  "findings": [],
+  "completeWithinLimits": true,
+  "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+}

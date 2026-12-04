@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "the-bit-bazaar",
+  "name": "The Bit Bazaar",
+  "repository": "hdog960/The-Bit-Bazaar",
+  "source": [
+    "game-v0.62.0.js"
+  ],
+  "assets": [
+    "assets"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [
+    "assets/decor-art-v0.37.js"
+  ],
+  "saveFixtures": [],
+  "simulationHooks": [],
+  "authority": [
+    "MASTER_ROADMAP_LOCKED.md",
+    "QA_AUTOMATION_POLICY.md"
+  ],
+  "protectedSystems": [
+    "Preserve bit-bazaar-save-v3 and historical backups.",
+    "Decorations use earned perfected rows; no commercial feature activation."
+  ],
+  "commands": {
+    "build": [],
+    "test": [
+      "node --test tests/phase4-v049.test.cjs"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}

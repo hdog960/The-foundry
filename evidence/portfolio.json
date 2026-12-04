@@ -1,0 +1,1719 @@
+{
+  "formatVersion": 1,
+  "method": "Read-only committed-tree audit, reviewed candidates and entry-page static checks. Size comparison uses compact JSON. Timings exclude cloning and tree enumeration.",
+  "projects": [
+    {
+      "id": "mythwrought",
+      "repository": "hdog960/Mythwrought",
+      "sha": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+      "branch": "main",
+      "engine": "Web game with modular JavaScript and separate stage service workers.",
+      "files": 1592,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 60,
+        ".md": 167,
+        ".svg": 1,
+        ".json": 80,
+        ".png": 234,
+        ".tsv": 1,
+        ".html": 21,
+        ".webmanifest": 1,
+        ".mjs": 1012,
+        ".css": 2,
+        ".js": 2,
+        ".py": 10,
+        ".sh": 1
+      },
+      "capabilities": {
+        "authority": {
+          "count": 8,
+          "examples": [
+            "AGENTS.md",
+            "README.md",
+            "docs/nonblock-integration/README.md",
+            "docs/world-height/H4_CROSS_PACK_AUTHORITY_20261125.md",
+            "src/block-packs/pack-1/README.md",
+            "src/block-packs/pack-3/README.md",
+            "src/block-packs/pack-5/README.md",
+            "src/pack5-integration/README.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 78,
+          "examples": [
+            "VEILREACH_HANDOFF.md",
+            "docs/07_ROADMAP.md",
+            "docs/AUTODEV_HANDOFF.md",
+            "docs/BIOME130_ALL130_BUILDER_HANDOFF.md",
+            "docs/INTEGRATION_CHECKPOINTS.md",
+            "docs/RELEASE_LEDGER.md",
+            "docs/block-packs/MANUAL_FIVE_PACK_BUILDER_HANDOFF.md",
+            "docs/block-packs/pack-5/COORDINATED_FINAL_HANDOFF.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 619,
+          "examples": [
+            "tests/app-update-browser.mjs",
+            "tests/app-update.test.mjs",
+            "tests/auto-biome130-071-080-live.test.mjs",
+            "tests/auto-biome130.test.mjs",
+            "tests/auto-block-catalog/biome130/ancient-ruin-details.test.mjs",
+            "tests/auto-block-catalog/biome130/ancient-ruin-foundations.test.mjs",
+            "tests/auto-block-catalog/biome130/ancient-ruin-fragments.test.mjs",
+            "tests/auto-block-catalog/biome130/architecture-091-093.test.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 99,
+          "examples": [
+            ".github/workflows/shared-world-height-browser-corrected.yml",
+            ".github/workflows/shared-world-height-h3-browser.yml",
+            "docs/enchanted-forest/PHASE2_VERSIONED_RELEASE_BROWSER_RETRY_CHECKPOINT_20261124.md",
+            "docs/world-height/H3_BROWSER_RECOVERY_20261125.md",
+            "docs/world-height/H3_BUDGET_BROWSER_20261125.md",
+            "perf/issue-291/mining-save-replay-upgrade-browser.mjs",
+            "scripts/ci/enchanted-versioned-release-browser.mjs",
+            "tests/app-update-browser.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 39,
+          "examples": [
+            "perf/issue-291/mining-save-replay-parity.mjs",
+            "perf/issue-291/mining-save-replay-upgrade-browser.mjs",
+            "scripts/ci/build-stage-cache-manifest.mjs",
+            "scripts/ci/creative-shared-height-upgrade.mjs",
+            "scripts/ci/desert-p3-release-integration.gate.mjs",
+            "scripts/ci/enchanted-versioned-release-browser.mjs",
+            "scripts/ci/manual-biomes-m2-live-webgl2.mjs",
+            "scripts/ci/manual-biomes-m3-desert-live-webgl2.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 13,
+          "examples": [
+            "assets/icon.svg",
+            "docs/mob-ecosystem/FINAL_COMPLETION_VISUAL_NATIVE_OWNER_HANDOFF_20261125.md",
+            "docs/mob-ecosystem/phase2-mountain-v8-compatibility-p2-visual-run-20261125.md",
+            "mob-preview/renderer.mjs",
+            "src/builder-assets/pack3-palette.mjs",
+            "src/creative-integration/creative-thumbnails.mjs",
+            "src/mobs/live-render.mjs",
+            "src/render-budget.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 101,
+          "examples": [
+            "docs/nonblock-integration/catalog.md",
+            "docs/nonblock-integration/gallery/staged-catalog-manifest.json",
+            "src/auto-block-catalog/biome130/STATUS.md",
+            "src/auto-block-catalog/biome130/ancient-ruin-details.mjs",
+            "src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs",
+            "src/auto-block-catalog/biome130/ancient-ruin-fragments.mjs",
+            "src/auto-block-catalog/biome130/architecture-091-093.mjs",
+            "src/auto-block-catalog/biome130/architecture-094-096.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 10,
+          "examples": [
+            ".github/workflows/manual-v6-balanced-biomes.yml",
+            "docs/nonblock-integration/gallery/combined-qualification/combined-seed-cold-offline.png",
+            "src/manual-biomes/v6-balanced-biomes.mjs",
+            "src/mobs/combat.mjs",
+            "src/seeds.mjs",
+            "src/veilreach/generation.mjs",
+            "tests/manual-biomes/v6-balanced-biomes.test.mjs",
+            "tests/mob-ecosystem-original-m7-three-seed-real-births.test.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 28,
+          "examples": [
+            ".github/workflows/mining-save-replay-release-targeted.yml",
+            ".github/workflows/mining-save-replay-targeted.yml",
+            ".github/workflows/unified-post-save-qualification.yml",
+            "docs/nonblock-integration/gallery/install-rehearsal/rollback-offline.png",
+            "docs/nonblock-integration/gallery/install-v19/rollback-offline.png",
+            "docs/nonblock-integration/gallery/install-v20/rollback-offline.png",
+            "docs/nonblock-integration/gallery/install-v21/rollback-offline.png",
+            "docs/nonblock-integration/gallery/install-v22-rc11/rollback-offline.png"
+          ],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 21,
+          "examples": [
+            ".github/workflows/unified-single-profile-history.yml",
+            "perf/issue-291/mining-save-replay-parity.mjs",
+            "perf/issue-291/mining-save-replay-upgrade-browser.mjs",
+            "src/manual-biomes/profile-storage.mjs",
+            "src/manual-biomes/profile-world.mjs",
+            "src/manual-caves/profile-store.mjs",
+            "src/world-height-profile-world.mjs",
+            "tests/cave-roadmap-profile-store.test.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 9,
+          "examples": [
+            "docs/GATE_A_DEVICE_AUDIT.md",
+            "docs/unified-development/SESSION_15_IPHONE_BASELINE.md",
+            "docs/world-height/H9_RELEASE_REVIEW_IPHONE_GATE_20261125.md",
+            "manifest.webmanifest",
+            "src/navigation00/navigation-safe-area.mjs",
+            "src/navigation00/navigation-touch-guard.mjs",
+            "tests/navigation00-safe-area.test.mjs",
+            "tests/navigation00-touch-guard.test.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 3,
+          "examples": [
+            "src/interactions/shape-edit-transaction.mjs",
+            "tests/creative-integration/historical-xeric-transaction.test.mjs",
+            "tests/interactions/shape-edit-transaction.test.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 60,
+          "examples": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/compact-menu-release.yml",
+            ".github/workflows/depth-acceptance.yml",
+            ".github/workflows/desert-p3-main-release-gate.yml",
+            ".github/workflows/developer-toolkit.yml",
+            ".github/workflows/enchanted-p2-clean-integration-native.yml",
+            ".github/workflows/enchanted-p2-versioned-release-native.yml",
+            ".github/workflows/gameplay-recorder.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 6,
+          "examples": [
+            ".github/workflows/compact-menu-release.yml",
+            ".github/workflows/desert-p3-main-release-gate.yml",
+            ".github/workflows/enchanted-p2-versioned-release-native.yml",
+            ".github/workflows/mining-save-replay-release-targeted.yml",
+            ".github/workflows/mountain-v8-production-release.yml",
+            ".github/workflows/pages.yml"
+          ],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": {
+        "scripts": [
+          "test"
+        ],
+        "dependencies": [],
+        "devDependencies": []
+      },
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "perf/issue-291/mining-save-replay-parity.mjs",
+          "classification": "adaptable",
+          "reason": "Reference for comparing mining state before and after replay.",
+          "qualification": "inspected only",
+          "gitBlob": "e1241bd5ce6c5d879f1ff6b5b81ca76cf79d595c"
+        },
+        {
+          "path": "scripts/ci/run-isolated.mjs",
+          "classification": "adaptable",
+          "reason": "Inspect isolation rules before extracting a test runner.",
+          "qualification": "inspected only",
+          "gitBlob": "a5a6bd95d387d6569ff6bf6d99b9596d6c559832"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 67331,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 85.62,
+        "allPathsJsonBytes": 78374,
+        "contextJsonBytes": 953
+      }
+    },
+    {
+      "id": "runegrave",
+      "repository": "hdog960/Runegrave",
+      "sha": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+      "branch": "main",
+      "engine": "TypeScript authored sources and checked-in JavaScript for the browser.",
+      "files": 319,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 2,
+        "(none)": 2,
+        ".md": 17,
+        ".svg": 2,
+        ".txt": 1,
+        ".png": 6,
+        ".html": 1,
+        ".js": 87,
+        ".webmanifest": 2,
+        ".json": 3,
+        ".py": 50,
+        ".mjs": 60,
+        ".ts": 85,
+        ".css": 1
+      },
+      "capabilities": {
+        "authority": {
+          "count": 1,
+          "examples": [
+            "README.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 2,
+          "examples": [
+            "docs/NEW_CHAT_HANDOFF_PROMPT.txt",
+            "docs/ROADMAP.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 58,
+          "examples": [
+            "tests/art.test.mjs",
+            "tests/combat.test.mjs",
+            "tests/enemies.test.mjs",
+            "tests/familyArt.test.mjs",
+            "tests/firstSoul.test.mjs",
+            "tests/foundation.test.mjs",
+            "tests/gateA0100.test.mjs",
+            "tests/gateA0101.test.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 42,
+          "examples": [
+            "scripts/browser_audit.py",
+            "scripts/combat_browser_audit.py",
+            "scripts/guide_browser_audit.py",
+            "scripts/health_browser_audit.py",
+            "scripts/input_browser_audit.py",
+            "scripts/v008_browser_audit.py",
+            "scripts/v00917_browser_audit.py",
+            "scripts/v00918_browser_audit.py"
+          ],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 52,
+          "examples": [
+            "scripts/browser_audit.py",
+            "scripts/build.mjs",
+            "scripts/combat_browser_audit.py",
+            "scripts/create_icons.py",
+            "scripts/export-root.mjs",
+            "scripts/guide_browser_audit.py",
+            "scripts/health_browser_audit.py",
+            "scripts/input_browser_audit.py"
+          ],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 18,
+          "examples": [
+            "icons/runegrave-180.png",
+            "icons/runegrave-192.png",
+            "icons/runegrave-512.png",
+            "js/enemies/visualMotion.js",
+            "js/scene/pixelSpriteAtlas.js",
+            "js/scene/sagaArtwork.js",
+            "js/scene/sagaWeaponAtlas.js",
+            "public/icons/runegrave-180.png"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 15,
+          "examples": [
+            "docs/CONTENT_LEDGER.md",
+            "docs/RELICS.md",
+            "js/content/realmCatalog.js",
+            "js/platform/relicDiscovery.js",
+            "js/run/relicBattleArt.js",
+            "js/run/relicCrests.js",
+            "js/run/relicImpact.js",
+            "js/run/sagaEarnedRelicSeals.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 18,
+          "examples": [
+            "js/combat/combatArt.js",
+            "js/combat/sagaImpactCarvings.js",
+            "js/combat/sagaPracticeCarvings.js",
+            "js/combat/sagaSoulboltRuneInk.js",
+            "js/combat/soulbolts.js",
+            "js/run/firstSoul.js",
+            "js/scene/combatFeedback.js",
+            "scripts/combat_browser_audit.py"
+          ],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 2,
+          "examples": [
+            "js/scene/wayfarerProfileArt.js",
+            "src/scene/wayfarerProfileArt.ts"
+          ],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 5,
+          "examples": [
+            "manifest.webmanifest",
+            "public/manifest.webmanifest",
+            "public/sw.js",
+            "scripts/v0099_mobile_browser_audit.py",
+            "sw.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 2,
+          "examples": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/pages.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 1,
+          "examples": [
+            ".github/workflows/pages.yml"
+          ],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": {
+        "scripts": [
+          "build",
+          "typecheck",
+          "test",
+          "export:pages"
+        ],
+        "dependencies": [],
+        "devDependencies": [
+          "typescript"
+        ]
+      },
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "tests/firstSoul.test.mjs",
+          "classification": "project-specific",
+          "reason": "Seeded authored rooms and functional relics provide a simulation oracle.",
+          "qualification": "inspected only",
+          "gitBlob": "3b774a357d5cdef4eceda045e17d0c184ca22f6d"
+        },
+        {
+          "path": "scripts/input_browser_audit.py",
+          "classification": "adaptable",
+          "reason": "Review the browser input fixture before generalizing touch coverage.",
+          "qualification": "inspected only",
+          "gitBlob": "b7cf2bbf5eefe8b6f4fa35636929648ac458f49a"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "9a7ec72d6d83414141ff2c02aa20f22484afcb17",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 13009,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 69.8,
+        "allPathsJsonBytes": 9031,
+        "contextJsonBytes": 1160
+      }
+    },
+    {
+      "id": "fold-farer",
+      "repository": "hdog960/Fold-farer",
+      "sha": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+      "branch": "main",
+      "engine": "Plain JavaScript with inline SVG scenes and a service worker.",
+      "files": 86,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 3,
+        ".md": 11,
+        ".png": 60,
+        ".js": 2,
+        ".svg": 1,
+        ".html": 1,
+        ".webmanifest": 1,
+        ".json": 1,
+        ".css": 1,
+        ".mjs": 5
+      },
+      "capabilities": {
+        "authority": {
+          "count": 3,
+          "examples": [
+            "README.md",
+            "docs/00-PROJECT-AUTHORITY.md",
+            "docs/04-PROTECTED-SYSTEMS.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 4,
+          "examples": [
+            "docs/02-MILESTONE-ROADMAP.md",
+            "docs/BUILD_STATUS.md",
+            "docs/CURRENT_HANDOFF.md",
+            "docs/RELEASE_LEDGER.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 2,
+          "examples": [
+            "tests/simulation.mjs",
+            "tests/smoke.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 2,
+          "examples": [
+            ".github/workflows/mobile-qa.yml",
+            "tools/mobile-qa.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 3,
+          "examples": [
+            "tools/capture-screenshots.mjs",
+            "tools/generate-icons.mjs",
+            "tools/mobile-qa.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 8,
+          "examples": [
+            ".github/workflows/capture-screenshots.yml",
+            "apple-touch-icon.png",
+            "icon-192.png",
+            "icon-512.png",
+            "icon.svg",
+            "screenshots/27-tavi-front-walk-atlas.png",
+            "tools/capture-screenshots.mjs",
+            "tools/generate-icons.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 4,
+          "examples": [
+            "screenshots/02-dialogue-opening.png",
+            "screenshots/08-mila-courier-dialogue.png",
+            "screenshots/31-tavi-live-curious-dialogue.png",
+            "screenshots/34-morrow-live-dialogue-reaction.png"
+          ],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 2,
+          "examples": [
+            "screenshots/05-foldline-combat.png",
+            "tests/simulation.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 7,
+          "examples": [
+            ".github/workflows/mobile-qa.yml",
+            "apple-touch-icon.png",
+            "manifest.webmanifest",
+            "screenshots/15-mobile-landscape-emulation.png",
+            "screenshots/19-north-terrace-mobile.png",
+            "sw.js",
+            "tools/mobile-qa.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 3,
+          "examples": [
+            ".github/workflows/capture-screenshots.yml",
+            ".github/workflows/check.yml",
+            ".github/workflows/mobile-qa.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": {
+        "scripts": [
+          "test",
+          "start"
+        ],
+        "dependencies": [],
+        "devDependencies": []
+      },
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "tools/mobile-qa.mjs",
+          "classification": "adaptable",
+          "reason": "Recover the landscape QA scenarios with game-specific selectors.",
+          "qualification": "inspected only",
+          "gitBlob": "f3a79f9f1f55e476d3a412d62ab0f2f7b4fa5bc6"
+        },
+        {
+          "path": "tools/capture-screenshots.mjs",
+          "classification": "adaptable",
+          "reason": "Review capture setup before extracting viewport plumbing.",
+          "qualification": "inspected only",
+          "gitBlob": "05bda3bddac920325b50056f561b454e75065852"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "020caae8478deb0e8543355ae6f87d2efbe0917b",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 879388,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 71.45,
+        "allPathsJsonBytes": 3394,
+        "contextJsonBytes": 630
+      }
+    },
+    {
+      "id": "hearth-and-harbor",
+      "repository": "hdog960/Hearth-and-harbor",
+      "sha": "91c534a86aa86b8459e991627f2dcde66e7ffa18",
+      "branch": "main",
+      "engine": "Browser JavaScript with versioned systems and Node fixture regressions.",
+      "files": 284,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 2,
+        "(none)": 1,
+        ".md": 72,
+        ".css": 75,
+        ".js": 66,
+        ".svg": 1,
+        ".png": 2,
+        ".html": 1,
+        ".webmanifest": 1,
+        ".cjs": 63
+      },
+      "capabilities": {
+        "authority": {
+          "count": 1,
+          "examples": [
+            "README.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 39,
+          "examples": [
+            ".github/workflows/claude-handoff-archive.yml",
+            "ASPIRATIONS_V2511_QA_AND_ROADMAP.md",
+            "ATELIER_V2513_QA_AND_ROADMAP.md",
+            "CAFE_SERVICE_V2524_QA_AND_ROADMAP.md",
+            "CLAUDE_DEVELOPER_HANDOFF.md",
+            "COMMUNITY_V256_QA_AND_ROADMAP.md",
+            "DAYBOOK_BATON_V2528_QA_AND_ROADMAP.md",
+            "FAMILY_PORTRAITS_V270_QA_AND_GENERATIONS_HANDOFF.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 63,
+          "examples": [
+            "tests/aspirations-v2511.test.cjs",
+            "tests/atelier-v2513.test.cjs",
+            "tests/cafe-work-v2524.test.cjs",
+            "tests/care-circles-v2535.test.cjs",
+            "tests/community-v256.test.cjs",
+            "tests/family-atlas-v271.test.cjs",
+            "tests/family-portraits-v270.test.cjs",
+            "tests/family-roots-v2533.test.cjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 7,
+          "examples": [
+            "CONNECTIONS_ATLAS_V271_QA_AND_GENERATIONS.md",
+            "assets/favicon.svg",
+            "assets/icon-192.png",
+            "assets/icon-512.png",
+            "family-atlas-v271.css",
+            "family-atlas-v271.js",
+            "tests/family-atlas-v271.test.cjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 31,
+          "examples": [
+            "CONNECTIONS_ATLAS_V271_QA_AND_GENERATIONS.md",
+            "FAMILY_PORTRAITS_V270_QA_AND_GENERATIONS_HANDOFF.md",
+            "GENERATIONS_V300_REVIEW_AND_QA.md",
+            "LITTLE_HELPING_HANDS_V276_QA_AND_GENERATIONS.md",
+            "LITTLE_SPROUTS_V272_QA_AND_GENERATIONS_HANDOFF.md",
+            "MAPLEWOOD_LITTLE_GUIDES_V279_QA_AND_GENERATIONS.md",
+            "PIPS_COMPANION_PATHS_V286_QA_AND_GENERATIONS.md",
+            "PIPS_FAMILY_LEGACY_V282_QA_AND_GENERATIONS.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 2,
+          "examples": [
+            "manifest.webmanifest",
+            "sw.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 2,
+          "examples": [
+            ".github/workflows/claude-handoff-archive.yml",
+            ".github/workflows/cozy-qa.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": null,
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "life-seasons-v2536.js",
+          "classification": "project-specific",
+          "reason": "Keep the actual aging rules as the simulation hook.",
+          "qualification": "inspected only",
+          "gitBlob": "ae68e84d93f24667fe602283492b497c7df7ab38"
+        },
+        {
+          "path": "tests/life-seasons-v2536.test.cjs",
+          "classification": "adaptable",
+          "reason": "Reuse its household fixture design for long-duration rehydration checks.",
+          "qualification": "inspected only",
+          "gitBlob": "3bc806a56d21407d5facf3e663e6deecc82db634"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "91c534a86aa86b8459e991627f2dcde66e7ffa18",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 12048,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 33.59,
+        "allPathsJsonBytes": 8983,
+        "contextJsonBytes": 1709
+      }
+    },
+    {
+      "id": "vielward",
+      "repository": "hdog960/Vielward",
+      "sha": "e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+      "branch": "main",
+      "engine": "Static browser JavaScript with staged geometry and art regression tests.",
+      "files": 235,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 2,
+        ".md": 88,
+        ".webp": 7,
+        ".png": 12,
+        ".jpg": 9,
+        ".avif": 4,
+        ".json": 13,
+        ".js": 94,
+        ".svg": 2,
+        ".html": 1,
+        ".webmanifest": 1,
+        ".mjs": 1,
+        ".css": 1
+      },
+      "capabilities": {
+        "authority": {
+          "count": 3,
+          "examples": [
+            "AGENTS.md",
+            "README.md",
+            "docs/overworld/protected_assets.json"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 13,
+          "examples": [
+            "OVERWORLD_REBUILD_ROADMAP.md",
+            "OVERWORLD_REBUILD_ROADMAP_DRAFT.md",
+            "PROTOTYPE_ROADMAP.md",
+            "TWO_HOUR_SLICE_ROADMAP.md",
+            "docs/overworld/PHASE1_HANDOFF.md",
+            "docs/overworld/PHASE2_HANDOFF.md",
+            "docs/overworld/PHASE3_HANDOFF.md",
+            "docs/overworld/PHASE4_HANDOFF.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 79,
+          "examples": [
+            "tests/greenwood_authored_canopy_r28.test.js",
+            "tests/greenwood_bank_stream_r55.test.js",
+            "tests/greenwood_boughs_r31c.test.js",
+            "tests/greenwood_canopy_ground_r25.test.js",
+            "tests/greenwood_connected_habitat_r26.test.js",
+            "tests/greenwood_depth_r33.test.js",
+            "tests/greenwood_escarpment_polish_r35b.test.js",
+            "tests/greenwood_escarpment_r35.test.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 1,
+          "examples": [
+            "tests/phase2_mobile_qa.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 2,
+          "examples": [
+            "scripts/render_overworld_blueprint.js",
+            "scripts/visual_capture.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 14,
+          "examples": [
+            ".github/workflows/visual-qa.yml",
+            "assets/hollowreach_pilot_sprites_v1.png",
+            "docs/overworld/PHASE9_REGION_ATLAS.md",
+            "docs/overworld/VISUAL_RECOVERY_R1.md",
+            "docs/overworld/VISUAL_RECOVERY_R2.md",
+            "icon.svg",
+            "scripts/render_overworld_blueprint.js",
+            "scripts/visual_capture.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 3,
+          "examples": [
+            "quest.js",
+            "tests/phase5_quest.test.js",
+            "tests/phase5_quest_qa.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 3,
+          "examples": [
+            "combat.js",
+            "tests/phase4_combat.test.js",
+            "tests/phase4_combat_qa.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 1,
+          "examples": [
+            "docs/overworld/COORDINATES_AND_MIGRATION.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 2,
+          "examples": [
+            "ART_BENCHMARK.md",
+            "tests/greenwood_riverbank_profiles_r50.test.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 3,
+          "examples": [
+            "manifest.webmanifest",
+            "sw.js",
+            "tests/phase2_mobile_qa.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 2,
+          "examples": [
+            ".github/workflows/verify.yml",
+            ".github/workflows/visual-qa.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": {
+        "scripts": [
+          "test",
+          "check",
+          "audit:greenwood-r49",
+          "audit:greenwood-r50",
+          "audit:greenwood-r52",
+          "audit:greenwood-r55",
+          "audit:greenwood-r57",
+          "audit:world",
+          "audit:topology",
+          "render:world-map",
+          "audit:streaming",
+          "audit:geometry",
+          "audit:art",
+          "audit:footprint",
+          "audit:climate",
+          "audit:routes",
+          "audit:review",
+          "audit:recovery",
+          "audit:setpieces",
+          "audit:raster-pilot",
+          "audit:winter-materials",
+          "audit:composition",
+          "audit:winter-plate",
+          "audit:neighborhood-art",
+          "audit:terraces",
+          "audit:shelterbelt",
+          "audit:architecture",
+          "audit:snowpaths",
+          "audit:landscape",
+          "audit:architecture-art",
+          "audit:contours",
+          "audit:environment",
+          "audit:snow-fans",
+          "audit:greenwood",
+          "audit:greenwood-painted",
+          "audit:greenwood-verges",
+          "audit:greenwood-floor",
+          "audit:hermit-refuge",
+          "audit:hermit-framing",
+          "audit:hearth-cottage",
+          "audit:greenwood-habitat",
+          "audit:greenwood-r25",
+          "audit:greenwood-r26",
+          "audit:greenwood-r27",
+          "audit:greenwood-r28",
+          "audit:greenwood-r29",
+          "audit:greenwood-r30",
+          "audit:greenwood-r31",
+          "audit:greenwood-r31b",
+          "audit:greenwood-r31c",
+          "audit:greenwood-r32",
+          "audit:greenwood-r33",
+          "audit:greenwood-r33b",
+          "audit:greenwood-r34",
+          "audit:greenwood-r34b",
+          "audit:greenwood-r35",
+          "audit:greenwood-r35b",
+          "audit:greenwood-r35c",
+          "audit:greenwood-r35d",
+          "audit:greenwood-r36",
+          "audit:greenwood-r36b",
+          "audit:greenwood-r37",
+          "audit:greenwood-r38",
+          "audit:greenwood-r39",
+          "audit:greenwood-r40"
+        ],
+        "dependencies": [],
+        "devDependencies": []
+      },
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "scripts/visual_capture.mjs",
+          "classification": "adaptable",
+          "reason": "Review capture workflow with game-specific camera positions.",
+          "qualification": "inspected only",
+          "gitBlob": "a3fc6e8033277191099a65293cb3e228ae04ed8a"
+        },
+        {
+          "path": "docs/overworld/protected_assets.json",
+          "classification": "project-specific",
+          "reason": "Use as the authority for preservation checks.",
+          "qualification": "inspected only",
+          "gitBlob": "a411c893eb3609b2e2eb61651c87fbbe4a4a53d8"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "e9fb2f03c6f34c4202e555e7ed0346f84113dd20",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 17732,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 69.28,
+        "allPathsJsonBytes": 8704,
+        "contextJsonBytes": 598
+      }
+    },
+    {
+      "id": "the-bit-bazaar",
+      "repository": "hdog960/The-Bit-Bazaar",
+      "sha": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+      "branch": "main",
+      "engine": "Versioned static JavaScript game with append-only art catalogs and historical builds.",
+      "files": 475,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 2,
+        "(none)": 1,
+        ".md": 23,
+        ".js": 221,
+        ".png": 2,
+        ".html": 121,
+        ".webmanifest": 1,
+        ".css": 59,
+        ".mjs": 11,
+        ".cjs": 34
+      },
+      "capabilities": {
+        "authority": {
+          "count": 3,
+          "examples": [
+            "MASTER_ROADMAP_LOCKED.md",
+            "QA_AUTOMATION_POLICY.md",
+            "README.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 4,
+          "examples": [
+            "MASTER_ROADMAP_LOCKED.md",
+            "POSTROADMAP_v0.61_RELEASE.md",
+            "POST_ROADMAP_DEV_LOG.md",
+            "tests/postroadmap-v061.test.cjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 45,
+          "examples": [
+            "tests/browser-phase4.mjs",
+            "tests/browser-phase5.mjs",
+            "tests/browser-phase6-achievements.mjs",
+            "tests/browser-phase6-encore.mjs",
+            "tests/browser-phase6-finale.mjs",
+            "tests/browser-phase6-journeys.mjs",
+            "tests/browser-phase6-showcase.mjs",
+            "tests/browser-phase6.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 12,
+          "examples": [
+            ".github/workflows/bit-bazaar-webkit.yml",
+            "tests/browser-phase4.mjs",
+            "tests/browser-phase5.mjs",
+            "tests/browser-phase6-achievements.mjs",
+            "tests/browser-phase6-encore.mjs",
+            "tests/browser-phase6-finale.mjs",
+            "tests/browser-phase6-journeys.mjs",
+            "tests/browser-phase6-showcase.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 5,
+          "examples": [
+            "VISUAL_INTEGRITY_v0.62_AUDIT.md",
+            "assets/optimized-sprites.js",
+            "icon.png",
+            "tests/browser-visual-integrity-v062.mjs",
+            "tests/visual-integrity-v062.test.cjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 60,
+          "examples": [
+            "assets/decor-art-v0.28.js",
+            "assets/decor-art-v0.29.js",
+            "assets/decor-art-v0.32.js",
+            "assets/decor-art-v0.33.js",
+            "assets/decor-art-v0.34.js",
+            "assets/decor-art-v0.35.js",
+            "assets/decor-art-v0.36.js",
+            "assets/decor-art-v0.37.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 23,
+          "examples": [
+            "assets/save-manager-v0.17.js",
+            "assets/save-manager-v0.18.js",
+            "assets/save-manager-v0.19.js",
+            "assets/save-manager-v0.20.js",
+            "assets/save-manager-v0.21.js",
+            "assets/save-manager-v0.22.js",
+            "assets/save-manager-v0.23.js",
+            "assets/save-manager-v0.24.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 4,
+          "examples": [
+            "assets/device-qa-v0.44.js",
+            "assets/device-qa-v0.52.js",
+            "manifest.webmanifest",
+            "sw.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 2,
+          "examples": [
+            ".github/workflows/bit-bazaar-qa.yml",
+            ".github/workflows/bit-bazaar-webkit.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": null,
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "tests/phase4-v049.test.cjs",
+          "classification": "adaptable",
+          "reason": "Recover isolated corruption, quarantine and recovery cases.",
+          "qualification": "inspected only",
+          "gitBlob": "366517daf212ffe5d81220c5750094435e19c0f0"
+        },
+        {
+          "path": "tests/browser-visual-integrity-v062.mjs",
+          "classification": "adaptable",
+          "reason": "Use disposable profiles and preserve game-specific art assertions.",
+          "qualification": "inspected only",
+          "gitBlob": "3f37119eed645dc785eb9d34aa3b39a5ed16af02"
+        },
+        {
+          "path": "assets/decor-art-v0.37.js",
+          "classification": "project-specific",
+          "reason": "Final layer of the runtime decoration registry at this pin.",
+          "qualification": "inspected only",
+          "gitBlob": "8823af6261c30ae22cac26fdb0c02d2c0b0bdab7"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "426b534372affd7e3f2ca8f0b674cb12ab7bec1c",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 18064,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 32.83,
+        "allPathsJsonBytes": 11963,
+        "contextJsonBytes": 592
+      }
+    },
+    {
+      "id": "aether-tactics-dominion",
+      "repository": "hdog960/aether-tactics-dominion",
+      "sha": "a327b2c48ff2f579035de8c0aaefafab7b6fdb36",
+      "branch": "main",
+      "engine": "Browser JavaScript with versioned tactical engine and network protocol.",
+      "files": 305,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 31,
+        "(none)": 1,
+        ".md": 51,
+        ".png": 21,
+        ".webp": 17,
+        ".jpg": 2,
+        ".svg": 7,
+        ".json": 6,
+        ".html": 21,
+        ".webmanifest": 1,
+        ".js": 62,
+        ".mjs": 44,
+        ".py": 6,
+        ".css": 35
+      },
+      "capabilities": {
+        "authority": {
+          "count": 1,
+          "examples": [
+            "README.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 2,
+          "examples": [
+            "CLAUDE_HANDOFF.md",
+            "DOMINION_ROADMAP.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 28,
+          "examples": [
+            ".github/workflows/v453-browser-qa.yml",
+            ".github/workflows/v454-browser-qa.yml",
+            ".github/workflows/v455-browser-qa.yml",
+            ".github/workflows/v456-browser-safety.yml",
+            ".github/workflows/v457-art-browser.yml",
+            ".github/workflows/v460-browser-qa.yml",
+            ".github/workflows/v461-browser-qa.yml",
+            ".github/workflows/v462-browser-qa.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 50,
+          "examples": [
+            "tools/v453_browser_qa.mjs",
+            "tools/v453_build_art.py",
+            "tools/v454_browser_qa.mjs",
+            "tools/v454_build_art.py",
+            "tools/v454_rules_qa.mjs",
+            "tools/v454_staging_check.mjs",
+            "tools/v455_browser_qa.mjs",
+            "tools/v455_build_spell_art.py"
+          ],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 8,
+          "examples": [
+            "V32_VISUAL_OVERHAUL.md",
+            "V432_SPRITE_FRAMES.md",
+            "apple-touch-icon.png",
+            "art/riftfront-atlas-v41.webp",
+            "icon-192.png",
+            "icon-512.png",
+            "v41-campaign-atlas.css",
+            "v41-campaign-atlas.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 3,
+          "examples": [
+            "BALANCE_AUDIT_v22.md",
+            "V444_BALANCE_AUDIT.md",
+            "v22-balance.css"
+          ],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 1,
+          "examples": [
+            "tools/v456_save_compatibility_qa.mjs"
+          ],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 4,
+          "examples": [
+            "V47_REAL_IPHONE_ACCEPTANCE.md",
+            "apple-touch-icon.png",
+            "manifest.webmanifest",
+            "sw.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 31,
+          "examples": [
+            ".github/workflows/claude-transfer-package.yml",
+            ".github/workflows/v453-browser-qa.yml",
+            ".github/workflows/v454-browser-qa.yml",
+            ".github/workflows/v454-rules-qa.yml",
+            ".github/workflows/v455-browser-qa.yml",
+            ".github/workflows/v455-rules-qa.yml",
+            ".github/workflows/v456-browser-safety.yml",
+            ".github/workflows/v456-build-from-source.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": null,
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "tools/v471_network_qa.mjs",
+          "classification": "adaptable",
+          "reason": "Reuse the lost-ack and duplicate-delivery cases.",
+          "qualification": "inspected only",
+          "gitBlob": "2c3935ccb9f81784fe8a65f95241c23abddc23c3"
+        },
+        {
+          "path": "tools/v456_save_compatibility_qa.mjs",
+          "classification": "project-specific",
+          "reason": "Retain as historical profile-compatibility oracle.",
+          "qualification": "inspected only",
+          "gitBlob": "72f176471b83cb9a00549eed355a64ba7c5a03ae"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "a327b2c48ff2f579035de8c0aaefafab7b6fdb36",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 25784,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 32.86,
+        "allPathsJsonBytes": 7579,
+        "contextJsonBytes": 655
+      }
+    },
+    {
+      "id": "primal-knight",
+      "repository": "hdog960/Primal-Knight",
+      "sha": "684f4233d98ee829006303b6f071daa9c82d3583",
+      "branch": "main",
+      "engine": "Browser JavaScript with Python artwork preparation and seeded Node cohorts.",
+      "files": 274,
+      "excluded": 0,
+      "extensions": {
+        ".yml": 6,
+        ".md": 112,
+        ".png": 25,
+        ".svg": 13,
+        ".webp": 9,
+        ".py": 5,
+        ".js": 100,
+        ".html": 1,
+        ".css": 1,
+        ".zb64": 1,
+        ".br64": 1
+      },
+      "capabilities": {
+        "authority": {
+          "count": 2,
+          "examples": [
+            "README.md",
+            "docs/LOCKED_ROADMAP_010_TO_015.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "continuity": {
+          "count": 3,
+          "examples": [
+            "docs/LOCKED_ROADMAP_010_TO_015.md",
+            "docs/ROADMAP.md",
+            "tests/save-checkpoint-recovery.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "regression": {
+          "count": 101,
+          "examples": [
+            "tests/adaptive-mobile-render.js",
+            "tests/ancestral-keepsakes.js",
+            "tests/asset-version.js",
+            "tests/atlas-art-compare.js",
+            "tests/atlas-boss-inspection.js",
+            "tests/atlas-image-export.js",
+            "tests/atlas-inspection.js",
+            "tests/atlas-keyboard-focus.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "automation": {
+          "count": 1,
+          "examples": [
+            "tests/browser_armory.py"
+          ],
+          "detection": "filename candidates"
+        },
+        "tooling": {
+          "count": 7,
+          "examples": [
+            "chamber_art.py",
+            "extract_clean.py",
+            "menu_art.py",
+            "tests/browser_armory.py",
+            "tests/hero_hall_qa.py",
+            "tools/alpha05_art.zb64",
+            "tools/alpha05_css.br64"
+          ],
+          "detection": "filename candidates"
+        },
+        "visual": {
+          "count": 26,
+          "examples": [
+            ".github/workflows/build-menu-icons.yml",
+            "assets/icon.png",
+            "assets/menu_icons.png",
+            "docs/ALPHA_01210_ATLAS_PINCH.md",
+            "docs/ALPHA_01212_VISUAL_PROFILES.md",
+            "docs/ALPHA_01217_ATLAS_BOSS_INSPECTOR.md",
+            "docs/ALPHA_01218_ATLAS_EXPORT.md",
+            "docs/ALPHA_01219_ATLAS_WEATHER.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "content": {
+          "count": 2,
+          "examples": [
+            "docs/ALPHA_0123_REGION_RELICS_AND_BOSS_STAGING.md",
+            "tests/territory-relics.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "simulation": {
+          "count": 12,
+          "examples": [
+            "docs/ALPHA_0110_COMBAT_DOCTRINES.md",
+            "docs/ALPHA_0113_COMBAT_BALANCE.md",
+            "docs/ALPHA_0114_PROGRESSION_MATCHED_BALANCE.md",
+            "docs/ALPHA_01220_LOW_ALLOCATION_COMBAT.md",
+            "docs/ALPHA_0152_DEFENSIVE_BALANCE.md",
+            "tests/balance.js",
+            "tests/combat-balance-matrix.js",
+            "tests/combat-builds.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "persistence": {
+          "count": 10,
+          "examples": [
+            "docs/ALPHA_0107_SAVE_INTEGRITY.md",
+            "docs/ALPHA_0140_SAVE_RECOVERY.md",
+            "docs/ALPHA_0144_PORTABLE_SAVE_MIGRATION.md",
+            "docs/ALPHA_0145_SAVE_WRITE_ROLLBACK.md",
+            "docs/ALPHA_0147_LIVE_SAVE_CONTINUITY.md",
+            "tests/portable-backup-migration.js",
+            "tests/save-checkpoint-recovery.js",
+            "tests/save-live-continuity.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "performance": {
+          "count": 1,
+          "examples": [
+            "docs/ALPHA_01212_VISUAL_PROFILES.md"
+          ],
+          "detection": "filename candidates"
+        },
+        "mobile": {
+          "count": 8,
+          "examples": [
+            "docs/ALPHA_0108_IPHONE_FRAME_PACING.md",
+            "docs/ALPHA_01211_DEVICE_CHECK.md",
+            "docs/ALPHA_01224_IPHONE_ENDURANCE.md",
+            "docs/ALPHA_0128_ADAPTIVE_IPHONE_RENDERING.md",
+            "tests/adaptive-mobile-render.js",
+            "tests/device-perf.js",
+            "tests/iphone-endurance.js",
+            "tests/mobile-render.js"
+          ],
+          "detection": "filename candidates"
+        },
+        "native": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "commerce": {
+          "count": 0,
+          "examples": [],
+          "detection": "filename candidates"
+        },
+        "ci": {
+          "count": 6,
+          "examples": [
+            ".github/workflows/alpha02-art.yml",
+            ".github/workflows/alpha03-menu-art.yml",
+            ".github/workflows/alpha05-release.yml",
+            ".github/workflows/build-menu-icons.yml",
+            ".github/workflows/import-game.yml",
+            ".github/workflows/primal-fast-checks.yml"
+          ],
+          "detection": "filename candidates"
+        },
+        "deployment": {
+          "count": 1,
+          "examples": [
+            ".github/workflows/alpha05-release.yml"
+          ],
+          "detection": "filename candidates"
+        }
+      },
+      "manifest": null,
+      "identicalTools": [],
+      "recovery": [
+        {
+          "path": "tests/progression-economy-cohorts.js",
+          "classification": "project-specific",
+          "reason": "Use its seeded spending policies as baseline scenarios.",
+          "qualification": "inspected only",
+          "gitBlob": "c91b4731f6666bfd184395648be1a0810485813d"
+        },
+        {
+          "path": "menu_art.py",
+          "classification": "adaptable",
+          "reason": "Reuse Pillow-based cropping workflow with project-owned composition.",
+          "qualification": "inspected only",
+          "gitBlob": "6b39f127780c110e4eb433620a39d2341c4c6e2d"
+        },
+        {
+          "path": "tests/save-checkpoint-recovery.js",
+          "classification": "adaptable",
+          "reason": "Reuse recovery cases with a game-specific namespace.",
+          "qualification": "inspected only",
+          "gitBlob": "42ca314824d75b3703df00608e17a62b91e5f3bd"
+        }
+      ],
+      "pageDiagnostics": {
+        "formatVersion": 1,
+        "sha": "684f4233d98ee829006303b6f071daa9c82d3583",
+        "prefix": "index.html",
+        "scanned": 1,
+        "bytes": 20112,
+        "skipped": [],
+        "suppressed": 0,
+        "findings": [],
+        "completeWithinLimits": true,
+        "coverage": "Static parse and conventional import/resource checks. Semantic type checking and browser execution are separate gates."
+      },
+      "measurement": {
+        "auditAndContextMs": 32.6,
+        "allPathsJsonBytes": 8937,
+        "contextJsonBytes": 949
+      }
+    }
+  ]
+}

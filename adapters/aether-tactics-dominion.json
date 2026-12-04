@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "aether-tactics-dominion",
+  "name": "Aether Tactics: Dominion",
+  "repository": "hdog960/aether-tactics-dominion",
+  "source": [
+    "v45-engine.js",
+    "v30-net.js"
+  ],
+  "assets": [
+    "art"
+  ],
+  "entrypoints": [
+    "index.html"
+  ],
+  "contentRegistries": [
+    "v30-campaign-data.js"
+  ],
+  "saveFixtures": [],
+  "simulationHooks": [
+    "tools/v471_network_qa.mjs"
+  ],
+  "authority": [
+    "CLAUDE_HANDOFF.md",
+    "V471_LOST_ACK_RECOVERY_QA.md"
+  ],
+  "protectedSystems": [
+    "Preserve host-authoritative processing, duplicate acknowledgement handling and profile namespaces."
+  ],
+  "commands": {
+    "build": [],
+    "test": [
+      "node tools/v471_network_qa.mjs"
+    ]
+  },
+  "devices": [
+    "mobile browser"
+  ],
+  "performance": {},
+  "permissions": {
+    "discovery": "read-only",
+    "executeProjectCommands": false,
+    "commerce": "disabled"
+  }
+}
