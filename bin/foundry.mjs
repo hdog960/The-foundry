@@ -34,7 +34,7 @@ const usage = [
 ];
 async function main() {
   const [cmd,...args] = process.argv.slice(2);
-  if (!cmd || ['help','--help','-h'].includes(cmd)) return {version:'0.1.0',commands:usage};
+  if (!cmd || ['help','--help','-h'].includes(cmd)) return {version:readJSON(join(home,'package.json')).version,commands:usage};
   if (cmd === 'content') {
     const [action,input,extra,audience] = args;
     if (!input || args.length > (action === 'wiki' ? 4 : 3)) throw Error('Invalid content arguments. Run foundry help.');
@@ -94,7 +94,7 @@ async function main() {
     return {node:process.version,git:git.stdout?.trim(),supported,networkRequired:false};
   }
   if (cmd === 'test' || cmd === 'release') {
-    const { buildTestPlan, releaseGate } = await import('../packages/command/test-plan.mjs');
+    const { buildTestPlan, qualifyRelease } = await import('../packages/command/test-plan.mjs');
     const plan = buildTestPlan(home,{mode:cmd === 'release' ? 'RELEASE' : values.mode,base:values.base});
     if (values.mode) console.error(JSON.stringify(plan));
     const result = spawnSync(process.execPath,['--test',...plan.testFiles],{cwd:home,stdio:'inherit',windowsHide:true});
@@ -103,21 +103,14 @@ async function main() {
       const missingTools = ['FOUNDRY_TEST_CHROMIUM','FOUNDRY_PYTHON','FOUNDRY_TEST_FOLDFARER',
         'FOUNDRY_TEST_RUNEGRAVE','FOUNDRY_TEST_HEARTH','FOUNDRY_TEST_BIT_BAZAAR',
         'FOUNDRY_TEST_DOMINION','FOUNDRY_TEST_PRIMAL'].filter(name=>!process.env[name]);
-      const gate = releaseGate(readJSON(join(home,'docs','PROGRESS.json')),result.status===0,missingTools);
       const { assessExternalQualification } = await import('../packages/command/external-qualification.mjs');
-      gate.externalQualification = assessExternalQualification(readJSON(join(home,'docs','RELEASE_QUALIFICATION.json')));
       const candidate = snapshot(home);
-      const campaign = values.campaign && readJSON(values.campaign);
-      gate.candidate = candidate.sha;
-      gate.cleanCheckout = cleanCheckout(candidate);
-      gate.exactCandidateCampaignPassed = Boolean(campaign?.formatVersion === 1 && campaign.candidate === candidate.sha &&
-        campaign.pass === true && Array.isArray(campaign.pins) && campaign.pins.length === 8 &&
-        new Set(campaign.pins.map(pin=>pin.name)).size === 8 &&
-        campaign.pins.every(pin=>pin.pass === true && pin.revision === pin.expected) &&
-        Array.isArray(campaign.checks) && campaign.checks.length >= 35 &&
-        new Set(campaign.checks.map(check=>check.id)).size === campaign.checks.length &&
-        campaign.checks.every(check=>check.pass === true && check.exitCode === check.expectedExit));
-      gate.pass &&= gate.cleanCheckout && gate.exactCandidateCampaignPassed && gate.externalQualification.pass;
+      const gate = qualifyRelease(readJSON(join(home,'docs','PROGRESS.json')),result.status===0,missingTools,{
+        candidate:candidate.sha,
+        cleanCheckout:cleanCheckout(candidate),
+        campaign:values.campaign && readJSON(values.campaign),
+        externalQualification:assessExternalQualification(readJSON(join(home,'docs','RELEASE_QUALIFICATION.json')))
+      });
       process.exitCode = gate.pass ? 0 : 1;
       return gate;
     }

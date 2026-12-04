@@ -50,7 +50,7 @@ The [pilot guide](docs/CONTENT_AND_VISUAL.md) covers versioned content import an
 
 ## Command-system, persistence, mobile and commerce pilots
 
-`test --mode FAST --base <sha>` selects reviewed Foundry suites from committed changes in a clean checkout. Shared changes fall back to FULL. FULL is the default. `release` runs the full Foundry suites and reports unmet readiness gates. It reports a failing exit code while a phase or qualification prerequisite remains open.
+`test --mode FAST --base <sha>` selects reviewed Foundry suites from committed changes in a clean checkout. Shared changes fall back to FULL. FULL is the default. `release` runs the full Foundry suites and reports unmet readiness gates. A failing exit code indicates an unmet toolkit requirement. The report also lists separate device and provider checks that game owners can use for deployment.
 
 See [Persistence Guardian](docs/PERSISTENCE_GUARDIAN.md), [Mobile Workshop](docs/MOBILE_WORKSHOP.md), and [Commerce Engine](docs/COMMERCE_ENGINE.md) for their verified commands and remaining platform work.
 

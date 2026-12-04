@@ -3,10 +3,10 @@
   "asOf": "2026-12-04",
   "repository": "hdog960/The-Foundry",
   "branch": "development/toolkit",
-  "qualifiedImplementationSha": "197968be295cbaf700677a2dad525be9951fdcd3",
+  "qualifiedImplementationSha": "694ba9aab0abd4c1b3c58c4544ffeb66fb0db40f",
   "candidateRevisionSource": "Verified external checkpoint for the exact documentation-inclusive candidate",
   "overallVerifiedPercent": 100,
-  "method": "Weights track the master roadmap toolkit acceptance criteria. Independent hardware, storefront sandbox and ad provider release gates remain recorded in RELEASE_QUALIFICATION.json.",
+  "method": "Weights track the master roadmap toolkit acceptance criteria. RELEASE_QUALIFICATION.json records separate device, storefront and ad-provider checks for game deployment.",
   "phases": [
     {
       "name": "Foundation and portfolio audit",

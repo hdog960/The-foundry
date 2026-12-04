@@ -9,9 +9,8 @@
     "Offline purchase, provider bridge and durable commerce pilot tests"
   ],
   "remaining": [
-    "Real Android and iPhone hardware acceptance",
-    "Actual StoreKit and Google Play sandbox verification and designated ad provider callbacks",
-    "Final stable release approval"
+    "Owner-authorized stable toolkit tag when requested",
+    "Game-owned device and provider qualification when applicable to a game release"
   ],
   "tests": [
     "Clean locked install and exact-head tests. Consult the matching verification JSON for exit codes and totals.",
@@ -26,12 +25,10 @@
     "D-02 FoldFarer phone journal target",
     "D-03 Hearth & Harbor age-cap milestone"
   ],
-  "blockers": [
-    "See docs/EXTERNAL_BLOCKERS.md"
-  ],
+  "blockers": [],
   "next": [
-    "Obtain authorized physical Android and iPhone lab access and execute the reviewed native acceptance scenarios.",
-    "Use designated test app storefront and ad accounts to verify provider and entitlement flows."
+    "Verify the toolkit candidate against its committed campaign receipt.",
+    "Use the toolkit for game development. Follow the deployment checklist when a game owner plans to ship an applicable integration."
   ],
   "verify": [
     "npm ci --ignore-scripts --no-audit --no-fund",

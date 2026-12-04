@@ -18,5 +18,5 @@ export function assessExternalQualification(record) {
       typeof value === 'string' && value.trim().length > 0))) throw Error('Accepted external qualification requires evidence.');
     return {id:entry.id,name:requiredGates[entry.id],status:entry.status};
   });
-  return {pass:gates.every(gate=>gate.status==='accepted'),gates};
+  return {scope:'game-deployment',pass:gates.every(gate=>gate.status==='accepted'),gates};
 }

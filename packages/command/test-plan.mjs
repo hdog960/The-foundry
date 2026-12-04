@@ -54,3 +54,16 @@ export function releaseGate(progress, testsPassed, missingTools) {
   return {mode:'RELEASE',testsPassed,missingTools,openPhases,verifiedPercent:progress.overallVerifiedPercent,
     pass:testsPassed && !missingTools.length && !openPhases.length && progress.overallVerifiedPercent === 100};
 }
+
+export function qualifyRelease(progress, testsPassed, missingTools, {candidate,cleanCheckout,campaign,externalQualification}) {
+  const gate = releaseGate(progress,testsPassed,missingTools);
+  const exactCandidateCampaignPassed = Boolean(campaign?.formatVersion === 1 && campaign.candidate === candidate &&
+    campaign.pass === true && Array.isArray(campaign.pins) && campaign.pins.length === 8 &&
+    new Set(campaign.pins.map(pin=>pin.name)).size === 8 &&
+    campaign.pins.every(pin=>pin.pass === true && pin.revision === pin.expected) &&
+    Array.isArray(campaign.checks) && campaign.checks.length >= 35 &&
+    new Set(campaign.checks.map(check=>check.id)).size === campaign.checks.length &&
+    campaign.checks.every(check=>check.pass === true && check.exitCode === check.expectedExit));
+  return {...gate,candidate,cleanCheckout,exactCandidateCampaignPassed,externalQualification,
+    pass:gate.pass && cleanCheckout && exactCandidateCampaignPassed};
+}

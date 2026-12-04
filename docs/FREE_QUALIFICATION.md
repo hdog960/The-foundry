@@ -1,6 +1,6 @@
 # Free qualification paths
 
-The Foundry tracks toolkit phase acceptance separately from external release qualification. The Mobile Workshop requires representative browser testing, reproducible native packaging, compilation and simulator testing where available. Commerce Engine acceptance uses representative, isolated integrations for The Bit Bazaar, Dominion and Primal Knight. The release command also requires every external gate in `RELEASE_QUALIFICATION.json`.
+The Foundry qualifies its Mobile Workshop through representative browser runs, reproducible native packaging, compilation and simulator testing where available. Commerce Engine acceptance uses representative isolated integrations for The Bit Bazaar, Dominion and Primal Knight. Each game team can use the [external checklist](RELEASE_QUALIFICATION.json) to qualify its own device targets and provider configuration.
 
 | What can be run without a phone or store account | Evidence and boundaries |
 | --- | --- |

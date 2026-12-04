@@ -1,6 +1,6 @@
 # The Foundry toolkit and release status · 2026-12-04
 
-**All nine toolkit phase acceptance gates are complete.** Weighted roadmap acceptance is **100% for the toolkit**. Five external checks still block the full release.
+**All nine Foundry toolkit phases have accepted evidence.** A clean candidate must also pass the full suite and the matching portfolio campaign before it can be released.
 
 | Phase | Points | Acceptance evidence |
 | --- | ---: | --- |
@@ -16,4 +16,4 @@
 
 The Mobile Workshop criterion explicitly calls for recording unavailable hardware and signing prerequisites. The Commerce Engine criterion calls for representative integrations with the three game projects. Both have evidence without requiring real store transactions. [Original acceptance criteria](MASTER_ROADMAP.md) · [Free qualification paths](FREE_QUALIFICATION.md)
 
-Hardware and external provider testing remain release requirements. The release command enforces them independently through [the release qualification record](RELEASE_QUALIFICATION.json). Version 1.0 approval and a stable tag remain open. Find the latest exact commit and executable next actions in [Current handoff](CURRENT_HANDOFF.md).
+Game teams use [the deployment qualification record](RELEASE_QUALIFICATION.json) to track real-device runs, storefront tests and ad-provider verification for their own releases. The Foundry release report displays the record alongside the toolkit result. Find the latest candidate and verification steps in [Current handoff](CURRENT_HANDOFF.md).

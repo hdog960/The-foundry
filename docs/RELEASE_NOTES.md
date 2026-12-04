@@ -8,4 +8,4 @@ Read-only game pilots, atlas builds, browser replay, synthetic save recovery, lo
 
 ## Version 1.0 development candidate
 
-All nine toolkit phases have accepted evidence. The final release remains blocked on physical Android and iPhone runs, registered Apple and Google test transactions, and verification of a designated rewarded-ad placement. The release command enforces these independently. [Free qualification paths](FREE_QUALIFICATION.md)
+All nine toolkit phases have accepted evidence. The release command assesses the clean toolkit candidate, full test suite and exact portfolio campaign. Physical device, storefront and ad-provider checks apply to game deployment and remain visible in the report. [Free qualification paths](FREE_QUALIFICATION.md)

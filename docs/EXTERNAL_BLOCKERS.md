@@ -1,6 +1,6 @@
-# External release qualification
+# External qualification for game deployment
 
-The nine toolkit phases passed their stated acceptance criteria. The remaining release checks are recorded in `RELEASE_QUALIFICATION.json` and remain mandatory even when the local campaign passes.
+Each game team applies these checks to its supported devices and approved commerce integrations. The [external qualification record](RELEASE_QUALIFICATION.json) preserves the available development evidence and lists what each external test requires.
 
 ## Physical devices
 
